@@ -644,83 +644,90 @@ const DEFAULT_DEPARA_TEMPLATE = [
 ];
 
 // ── Checklists de Ponto: transição do Nexus e novos clientes ──
+// Versão de 03/12/2026 (VERSAO_PONTO = 11), gerada da planilha "Cronograma_Cliente_ponto.xlsx" (abas EXTERNO e NEXUS).
+// Responsável: "Analista" → Consultor;Analista (Ponto não divide os papéis); com "Cliente" → Consultor;Analista;Cliente.
 const DEFAULT_CHECKLIST_TASKS_PONTO_NEXUS = [
   {fase:"Fase 1 - Diagnóstico",tema:"Ponto",tarefa:"Solicitar Criação da Base de Ponto",responsavel:"Consultor;Analista",esforco:"",help:""},
-  {fase:"Fase 1 - Diagnóstico",tema:"Ponto",tarefa:"Carga Inicial de dados: cargo, verba, centro de custo, feriados e empresa",responsavel:"Consultor;Analista",esforco:"",help:""},
-  {fase:"Fase 1 - Diagnóstico",tema:"Ponto",tarefa:"Preenchimento Caderno de Implantação Conforme NEXUS (relógios, horários, escalas, regras, protocolo comunicação e particularidades)",responsavel:"Consultor;Analista",esforco:"",help:""},
-  {fase:"Fase 1 - Diagnóstico",tema:"Ponto",tarefa:"Envio para Validação: Caderno de ponto",responsavel:"Consultor;Analista;Cliente",esforco:"",help:""},
-  {fase:"Fase 1 - Diagnóstico",tema:"Ponto",tarefa:"Envio para Validação: horarios, escalas, motivos de afastamentos, motivos de justificativa de inclusão de marcação manual, justificade de HE (Caso justifiquem), local de trabalho quando houver, Gestor e Sindicato",responsavel:"Consultor;Analista;Cliente",esforco:"",help:""},
-  {fase:"Fase 1 - Diagnóstico",tema:"Ponto",tarefa:"Validação Caderno de implantação - Devolutiva Cliente",responsavel:"Consultor;Analista",esforco:"",help:""},
-  {fase:"Fase 1 - Diagnóstico",tema:"Ponto",tarefa:"Assinatura do Caderno de Implantação Ponto",responsavel:"Consultor;Analista;Cliente",esforco:"",help:""},
-  {fase:"Fase 1 - Diagnóstico",tema:"Ponto",tarefa:"Enviar planilha de associação de funcionários: escalas, sindicatos, tipo de ponto.",responsavel:"Consultor;Analista",esforco:"",help:""},
-  {fase:"Fase 1 - Diagnóstico",tema:"Ponto",tarefa:"Devolutiva da planilha de associação dos funcionários",responsavel:"Consultor;Analista;Cliente",esforco:"",help:""},
-  {fase:"Fase 1 - Diagnóstico",tema:"Ponto",tarefa:"Validação dos usuários gestores e funcionários e criação dos usuários de RH",responsavel:"Consultor;Analista",esforco:"",help:""},
-  {fase:"Fase 1 - Diagnóstico",tema:"Ponto",tarefa:"Validação da visão dos acessos Gestores, RH e Funcionários",responsavel:"Consultor;Analista",esforco:"",help:""},
-  {fase:"Fase 2 - Configuração do Sistema",tema:"Ponto",tarefa:"Cadastro das Acordo Coletivo x Sindicatos",responsavel:"Consultor;Analista",esforco:"",help:""},
-  {fase:"Fase 2 - Configuração do Sistema",tema:"Ponto",tarefa:"Cadastro horários x escalas",responsavel:"Consultor;Analista",esforco:"",help:""},
-  {fase:"Fase 2 - Configuração do Sistema",tema:"Ponto",tarefa:"Cadastro do grupo e rotas WorkFlow (Solicitação e Aprovação)",responsavel:"Consultor;Analista",esforco:"",help:""},
-  {fase:"Fase 2 - Configuração do Sistema",tema:"Ponto",tarefa:"Abertura de chamado solicitando a carga da planilha e integração funcionários",responsavel:"Consultor;Analista",esforco:"",help:""},
-  {fase:"Fase 2 - Configuração do Sistema",tema:"Ponto",tarefa:"Cadastro dos relógios físicos e APP - Caso possua",responsavel:"Consultor;Analista",esforco:"",help:""},
-  {fase:"Fase 2 - Configuração do Sistema",tema:"Ponto",tarefa:"Enviar planilha funcionários x terminais de coletas (relógio físico ou/APP)",responsavel:"Consultor;Analista",esforco:"",help:""},
-  {fase:"Fase 2 - Configuração do Sistema",tema:"Ponto",tarefa:"Devolutiva da planilha funcionários x terminais de coleta (relógio físico)",responsavel:"Consultor;Analista;Cliente",esforco:"",help:""},
-  {fase:"Fase 3 - Paralelo Oficial",tema:"Ponto",tarefa:"Simulação dos exemplos de ponto sistema Sinergy (paralelo de cálculo)",responsavel:"Consultor;Analista",esforco:"",help:""},
-  {fase:"Fase 3 - Paralelo Oficial",tema:"Ponto",tarefa:"Parametrização dos grupos de usuários (RH, Gestor e Funcionários)",responsavel:"Consultor;Analista",esforco:"",help:""},
-  {fase:"Fase 3 - Paralelo Oficial",tema:"Ponto",tarefa:"Treinamento do Ponto Eletrônico time RH e Gestores",responsavel:"Consultor;Analista",esforco:"",help:""},
-  {fase:"Fase 3 - Paralelo Oficial",tema:"Ponto",tarefa:"Liberação link externo do ponto Nexus para o time de RH",responsavel:"Consultor;Analista",esforco:"",help:""},
-  {fase:"Fase 3 - Paralelo Oficial",tema:"Ponto",tarefa:"Atualizar referência do Ponto",responsavel:"Consultor;Analista",esforco:"",help:""},
-  {fase:"Fase 4 - Go live",tema:"Ponto",tarefa:"Ativar Integração Folha x Ponto Sinergy",responsavel:"Consultor;Analista",esforco:"",help:""},
-  {fase:"Fase 4 - Go live",tema:"Ponto",tarefa:"Criar/Ligar Agendamento de Cálculo Automático (Na data do go live)",responsavel:"Consultor;Analista",esforco:"",help:"",_goLiveMarker:true},
-  {fase:"Fase 4 - Go live",tema:"Ponto",tarefa:"Envio saldo do banco de horas para importação",responsavel:"Consultor;Analista;Cliente",esforco:"",help:""},
-  {fase:"Fase 4 - Go live",tema:"Ponto",tarefa:"Chamado para importação saldo de horas",responsavel:"Consultor;Analista",esforco:"",help:""},
-  {fase:"Fase 4 - Go live",tema:"Ponto",tarefa:"Validação Importação saldo do banco de horas",responsavel:"Consultor;Analista",esforco:"",help:""},
-  {fase:"Fase 5 - Operação assistida",tema:"Ponto",tarefa:"Acompanhamento do primeiro fechamento do ponto",responsavel:"Consultor;Analista;Cliente",esforco:"",help:""},
-  {fase:"Fase 5 - Operação assistida",tema:"Ponto",tarefa:"Revisão X Assinatura do caderno de ponto",responsavel:"Consultor;Analista",esforco:"",help:""},
-  {fase:"Fase 5 - Operação assistida",tema:"Ponto",tarefa:"Transição para Operação - Passagem de Bastão",responsavel:"Consultor;Analista",esforco:"",help:""}
-];
-const DEFAULT_DEPARA_PONTO_NEXUS = [
-  {macroKey:"DIAGNOSTICO",macroNameLabel:"Diagnóstico",checklistTaskIds:["ct0","ct1","ct2","ct3","ct4","ct5","ct6","ct7","ct8","ct9","ct10"]},
-  {macroKey:"CONFIGURACAO_DO_SISTEMA",macroNameLabel:"Configuração do Sistema",checklistTaskIds:["ct11","ct12","ct13","ct14","ct15","ct16","ct17"]},
-  {macroKey:"PARALELO_OFICIAL",macroNameLabel:"Paralelo Oficial",checklistTaskIds:["ct18","ct19","ct20","ct21","ct22"]},
-  {macroKey:"GO_LIVE",macroNameLabel:"Go live",checklistTaskIds:["ct23","ct24","ct25","ct26","ct27"]},
-  {macroKey:"OPERACAO_ASSISTIDA",macroNameLabel:"Operação assistida",checklistTaskIds:["ct28","ct29","ct30"]}
-];
-const DEFAULT_CHECKLIST_TASKS_PONTO_NOVOS = [
-  {fase:"Fase 1 - Diagnóstico",tema:"Ponto",tarefa:"Solicitar Criação da Base de Ponto",responsavel:"Consultor;Analista",esforco:"",help:""},
-  {fase:"Fase 1 - Diagnóstico",tema:"Ponto",tarefa:"Carga Inicial de dados: cargo, verba, centro de custo, feriados e empresa",responsavel:"Consultor;Analista",esforco:"",help:""},
-  {fase:"Fase 1 - Diagnóstico",tema:"Ponto",tarefa:"Envio do caderno de ponto e planilha de cadastro horarios, escalas, motivos de afastamentos, motivos de justificativa de inclusão de marcação manual, justificade de HE (Caso justifiquem), local de trabalho quando houver, Gestor e Sindicato",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 1 - Diagnóstico",tema:"Ponto",tarefa:"Carga Inicial de dados: cargo, usuários, verbas, centro de custo, feriados e empresa",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 1 - Diagnóstico",tema:"Ponto",tarefa:"Envio do caderno de ponto e planilha de cadastro horarios, escalas, motivos de afastamentos, motivos de justificativa de inclusão de marcação manual, justificade de HE (Caso justifiquem)",responsavel:"Consultor;Analista",esforco:"",help:""},
   {fase:"Fase 1 - Diagnóstico",tema:"Ponto",tarefa:"Preenchimento: Caderno de Implantação ponto - (relógios, horários, escalas, regras, protocolo comunicação e particularidades).",responsavel:"Consultor;Analista;Cliente",esforco:"",help:""},
   {fase:"Fase 1 - Diagnóstico",tema:"Ponto",tarefa:"Preenchimento: Planilha Horarios, escalas, motivos de afastamentos, motivos de justificativa de inclusão de marcação manual, justificade de HE (Caso justifiquem), local de trabalho quando houver, Gestor e Sindicato",responsavel:"Consultor;Analista;Cliente",esforco:"",help:""},
   {fase:"Fase 1 - Diagnóstico",tema:"Ponto",tarefa:"Envio da CCT atualizada",responsavel:"Consultor;Analista;Cliente",esforco:"",help:""},
-  {fase:"Fase 1 - Diagnóstico",tema:"Ponto",tarefa:"Assinatura do Caderno de Implantação Ponto",responsavel:"Consultor;Analista;Cliente",esforco:"",help:""},
   {fase:"Fase 1 - Diagnóstico",tema:"Ponto",tarefa:"Enviar planilha de associação de funcionários: escalas, sindicatos, tipo de ponto.",responsavel:"Consultor;Analista",esforco:"",help:""},
   {fase:"Fase 1 - Diagnóstico",tema:"Ponto",tarefa:"Devolutiva da planilha de associação dos funcionários",responsavel:"Consultor;Analista;Cliente",esforco:"",help:""},
   {fase:"Fase 2 - Configuração do Sistema",tema:"Ponto",tarefa:"Validação dos usuários gestores e funcionários e criação dos usuários de RH",responsavel:"Consultor;Analista",esforco:"",help:""},
   {fase:"Fase 2 - Configuração do Sistema",tema:"Ponto",tarefa:"Validação da visão dos acessos Gestores, RH e Funcionários",responsavel:"Consultor;Analista",esforco:"",help:""},
-  {fase:"Fase 2 - Configuração do Sistema",tema:"Ponto",tarefa:"Cadastro das Acordo Coletivo x Sindicatos",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 2 - Configuração do Sistema",tema:"Ponto",tarefa:"Cadastro dos Acordos Coletivos x Sindicatos",responsavel:"Consultor;Analista",esforco:"",help:""},
   {fase:"Fase 2 - Configuração do Sistema",tema:"Ponto",tarefa:"Cadastro horários x escalas",responsavel:"Consultor;Analista",esforco:"",help:""},
   {fase:"Fase 2 - Configuração do Sistema",tema:"Ponto",tarefa:"Cadastro do grupo e rotas WorkFlow (Solicitação e Aprovação)",responsavel:"Consultor;Analista",esforco:"",help:""},
-  {fase:"Fase 2 - Configuração do Sistema",tema:"Ponto",tarefa:"Abertura de chamado solicitando a carga da planilha e integração funcionários",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 2 - Configuração do Sistema",tema:"Ponto",tarefa:"Abertura de chamado solicitando a carga apenas no ponto da planilha de associação e integração funcionários",responsavel:"Consultor;Analista",esforco:"",help:""},
   {fase:"Fase 2 - Configuração do Sistema",tema:"Ponto",tarefa:"Cadastro dos relógios físicos e APP - Caso possua",responsavel:"Consultor;Analista",esforco:"",help:""},
   {fase:"Fase 2 - Configuração do Sistema",tema:"Ponto",tarefa:"Enviar check-list com as evidencias de comunicação do relógio e associação de colaborador para cada terminal",responsavel:"Consultor;Analista",esforco:"",help:""},
   {fase:"Fase 2 - Configuração do Sistema",tema:"Ponto",tarefa:"Devolutiva check-list com as evidencias de comunicação do relógio e associação de colaborador para cada terminal",responsavel:"Consultor;Analista;Cliente",esforco:"",help:""},
   {fase:"Fase 3 - Paralelo Oficial",tema:"Ponto",tarefa:"Simulação dos exemplos de ponto sistema Sinergy (paralelo de cálculo)",responsavel:"Consultor;Analista",esforco:"",help:""},
   {fase:"Fase 3 - Paralelo Oficial",tema:"Ponto",tarefa:"Parametrização dos grupos de usuários (RH, Gestor e Funcionários)",responsavel:"Consultor;Analista",esforco:"",help:""},
-  {fase:"Fase 3 - Paralelo Oficial",tema:"Ponto",tarefa:"Treinamento do Ponto Eletrônico time RH e Gestores",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 3 - Paralelo Oficial",tema:"Ponto",tarefa:"Treinamento do Ponto Eletrônico time RH",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 3 - Paralelo Oficial",tema:"Ponto",tarefa:"Treinamento do Ponto Eletrônico Gestores",responsavel:"Consultor;Analista",esforco:"",help:""},
   {fase:"Fase 3 - Paralelo Oficial",tema:"Ponto",tarefa:"Atualizar referência do Ponto",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 3 - Paralelo Oficial",tema:"Ponto",tarefa:"Limpeza de base",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 4 - Go live",tema:"Ponto",tarefa:"Liberação link externo do ponto Nexus para o time de RH",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 4 - Go live",tema:"Ponto",tarefa:"Ativar Integração Folha x Ponto Sinergy após cliente fechar ponto Nexus",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 4 - Go live",tema:"Ponto",tarefa:"Criar/Ligar Agendamento de Cálculo Automático (Na data do go live)",responsavel:"Consultor;Analista",esforco:"",help:"",_goLiveMarker:true},
+  {fase:"Fase 4 - Go live",tema:"Ponto",tarefa:"Abertura de chamado solicitando a carga apenas na folha da planilha de associação e integração funcionários (após ativar integração)",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 4 - Go live",tema:"Ponto",tarefa:"Assinatura do Caderno de Implantação Ponto",responsavel:"Consultor;Analista;Cliente",esforco:"",help:""},
+  {fase:"Fase 5 - Operação assistida",tema:"Ponto",tarefa:"Envio saldo do banco de horas para importação",responsavel:"Consultor;Analista;Cliente",esforco:"",help:""},
+  {fase:"Fase 5 - Operação assistida",tema:"Ponto",tarefa:"Chamado para importação saldo de horas",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 5 - Operação assistida",tema:"Ponto",tarefa:"Validação Importação saldo do banco de horas",responsavel:"Consultor;Analista;Cliente",esforco:"",help:""},
+  {fase:"Fase 5 - Operação assistida",tema:"Ponto",tarefa:"Acompanhamento do primeiro fechamento do ponto",responsavel:"Consultor;Analista;Cliente",esforco:"",help:""},
+  {fase:"Fase 5 - Operação assistida",tema:"Ponto",tarefa:"Transição para Operação - Passagem de Bastão",responsavel:"Consultor;Analista",esforco:"",help:""}
+];
+const DEFAULT_DEPARA_PONTO_NEXUS = [
+  {macroKey:"DIAGNOSTICO",macroNameLabel:"Diagnóstico",checklistTaskIds:["ct0","ct1","ct2","ct3","ct4","ct5","ct6","ct7"]},
+  {macroKey:"CONFIGURACAO_DO_SISTEMA",macroNameLabel:"Configuração do Sistema",checklistTaskIds:["ct8","ct9","ct10","ct11","ct12","ct13","ct14","ct15","ct16"]},
+  {macroKey:"PARALELO_OFICIAL",macroNameLabel:"Paralelo Oficial",checklistTaskIds:["ct17","ct18","ct19","ct20","ct21","ct22"]},
+  {macroKey:"GO_LIVE",macroNameLabel:"Go live",checklistTaskIds:["ct23","ct24","ct25","ct26","ct27"]},
+  {macroKey:"OPERACAO_ASSISTIDA",macroNameLabel:"Operação assistida",checklistTaskIds:["ct28","ct29","ct30","ct31","ct32"]}
+];
+const DEFAULT_CHECKLIST_TASKS_PONTO_NOVOS = [
+  {fase:"Fase 1 - Diagnóstico",tema:"Ponto",tarefa:"Solicitar Criação da Base de Ponto",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 1 - Diagnóstico",tema:"Ponto",tarefa:"Carga Inicial de dados: cargo, usuários, verbas, centro de custo, feriados e empresa",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 1 - Diagnóstico",tema:"Ponto",tarefa:"Envio do caderno de ponto e planilha de cadastro horarios, escalas, motivos de afastamentos, motivos de justificativa de inclusão de marcação manual, justificade de HE (Caso justifiquem)",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 1 - Diagnóstico",tema:"Ponto",tarefa:"Preenchimento: Caderno de Implantação ponto - (relógios, horários, escalas, regras, protocolo comunicação e particularidades).",responsavel:"Consultor;Analista;Cliente",esforco:"",help:""},
+  {fase:"Fase 1 - Diagnóstico",tema:"Ponto",tarefa:"Preenchimento: Planilha Horarios, escalas, motivos de afastamentos, motivos de justificativa de inclusão de marcação manual, justificade de HE (Caso justifiquem), local de trabalho quando houver, Gestor e Sindicato",responsavel:"Consultor;Analista;Cliente",esforco:"",help:""},
+  {fase:"Fase 1 - Diagnóstico",tema:"Ponto",tarefa:"Envio da CCT atualizada",responsavel:"Consultor;Analista;Cliente",esforco:"",help:""},
+  {fase:"Fase 1 - Diagnóstico",tema:"Ponto",tarefa:"Enviar planilha de associação de funcionários: escalas, sindicatos, tipo de ponto.",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 1 - Diagnóstico",tema:"Ponto",tarefa:"Devolutiva da planilha de associação dos funcionários",responsavel:"Consultor;Analista;Cliente",esforco:"",help:""},
+  {fase:"Fase 2 - Configuração do Sistema",tema:"Ponto",tarefa:"Validação dos usuários gestores e funcionários e criação dos usuários de RH",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 2 - Configuração do Sistema",tema:"Ponto",tarefa:"Validação da visão dos acessos Gestores, RH e Funcionários",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 2 - Configuração do Sistema",tema:"Ponto",tarefa:"Cadastro dos Acordos Coletivos x Sindicatos",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 2 - Configuração do Sistema",tema:"Ponto",tarefa:"Cadastro horários x escalas",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 2 - Configuração do Sistema",tema:"Ponto",tarefa:"Cadastro do grupo e rotas WorkFlow (Solicitação e Aprovação)",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 2 - Configuração do Sistema",tema:"Ponto",tarefa:"Abertura de chamado solicitando a carga da planilha de associação e integração funcionários",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 2 - Configuração do Sistema",tema:"Ponto",tarefa:"Cadastro dos relógios físicos e APP - Caso possua",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 2 - Configuração do Sistema",tema:"Ponto",tarefa:"Enviar check-list com as evidencias de comunicação do relógio e associação de colaborador para cada terminal",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 2 - Configuração do Sistema",tema:"Ponto",tarefa:"Devolutiva check-list com as evidencias de comunicação do relógio e associação de colaborador para cada terminal",responsavel:"Consultor;Analista;Cliente",esforco:"",help:""},
+  {fase:"Fase 2 - Configuração do Sistema",tema:"Ponto",tarefa:"Abertura de chamado ativação regra de beneficio ponto (Caso cliente realiza importação de dias da folha)",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 3 - Paralelo Oficial",tema:"Ponto",tarefa:"Simulação dos exemplos de ponto sistema Sinergy (paralelo de cálculo)",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 3 - Paralelo Oficial",tema:"Ponto",tarefa:"Parametrização dos grupos de usuários (RH, Gestor e Funcionários)",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 3 - Paralelo Oficial",tema:"Ponto",tarefa:"Treinamento do Ponto Eletrônico time RH",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 3 - Paralelo Oficial",tema:"Ponto",tarefa:"Treinamento do Ponto Eletrônico Gestores",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 3 - Paralelo Oficial",tema:"Ponto",tarefa:"Atualizar referência do Ponto",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 3 - Paralelo Oficial",tema:"Ponto",tarefa:"Limpeza de base",responsavel:"Consultor;Analista",esforco:"",help:""},
   {fase:"Fase 4 - Go live",tema:"Ponto",tarefa:"Ativar Integração Folha x Ponto Sinergy",responsavel:"Consultor;Analista",esforco:"",help:""},
   {fase:"Fase 4 - Go live",tema:"Ponto",tarefa:"Criar/Ligar Agendamento de Cálculo Automático (Na data do go live)",responsavel:"Consultor;Analista",esforco:"",help:"",_goLiveMarker:true},
-  {fase:"Fase 4 - Go live",tema:"Ponto",tarefa:"Envio saldo do banco de horas para importação",responsavel:"Consultor;Analista;Cliente",esforco:"",help:""},
-  {fase:"Fase 4 - Go live",tema:"Ponto",tarefa:"Chamado para importação saldo de horas",responsavel:"Consultor;Analista",esforco:"",help:""},
-  {fase:"Fase 4 - Go live",tema:"Ponto",tarefa:"Validação Importação saldo do banco de horas",responsavel:"Consultor;Analista",esforco:"",help:""},
-  {fase:"Fase 5 - Operação assistida",tema:"Ponto",tarefa:"Acompanhamento do primeiro fechamento do ponto",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 4 - Go live",tema:"Ponto",tarefa:"Assinatura do Caderno de Implantação Ponto",responsavel:"Consultor;Analista;Cliente",esforco:"",help:""},
+  {fase:"Fase 5 - Operação assistida",tema:"Ponto",tarefa:"Envio saldo do banco de horas para importação",responsavel:"Consultor;Analista;Cliente",esforco:"",help:""},
+  {fase:"Fase 5 - Operação assistida",tema:"Ponto",tarefa:"Chamado para importação saldo de horas",responsavel:"Consultor;Analista",esforco:"",help:""},
+  {fase:"Fase 5 - Operação assistida",tema:"Ponto",tarefa:"Validação Importação saldo do banco de horas",responsavel:"Consultor;Analista;Cliente",esforco:"",help:""},
+  {fase:"Fase 5 - Operação assistida",tema:"Ponto",tarefa:"Acompanhamento do primeiro fechamento do ponto",responsavel:"Consultor;Analista;Cliente",esforco:"",help:""},
   {fase:"Fase 5 - Operação assistida",tema:"Ponto",tarefa:"Transição para Operação - Passagem de Bastão",responsavel:"Consultor;Analista",esforco:"",help:""}
 ];
 const DEFAULT_DEPARA_PONTO_NOVOS = [
-  {macroKey:"DIAGNOSTICO",macroNameLabel:"Diagnóstico",checklistTaskIds:["ct0","ct1","ct2","ct3","ct4","ct5","ct6","ct7","ct8"]},
-  {macroKey:"CONFIGURACAO_DO_SISTEMA",macroNameLabel:"Configuração do Sistema",checklistTaskIds:["ct9","ct10","ct11","ct12","ct13","ct14","ct15","ct16","ct17"]},
-  {macroKey:"PARALELO_OFICIAL",macroNameLabel:"Paralelo Oficial",checklistTaskIds:["ct18","ct19","ct20","ct21"]},
-  {macroKey:"GO_LIVE",macroNameLabel:"Go live",checklistTaskIds:["ct22","ct23","ct24","ct25","ct26"]},
-  {macroKey:"OPERACAO_ASSISTIDA",macroNameLabel:"Operação assistida",checklistTaskIds:["ct27","ct28"]}
+  {macroKey:"DIAGNOSTICO",macroNameLabel:"Diagnóstico",checklistTaskIds:["ct0","ct1","ct2","ct3","ct4","ct5","ct6","ct7"]},
+  {macroKey:"CONFIGURACAO_DO_SISTEMA",macroNameLabel:"Configuração do Sistema",checklistTaskIds:["ct8","ct9","ct10","ct11","ct12","ct13","ct14","ct15","ct16","ct17"]},
+  {macroKey:"PARALELO_OFICIAL",macroNameLabel:"Paralelo Oficial",checklistTaskIds:["ct18","ct19","ct20","ct21","ct22","ct23"]},
+  {macroKey:"GO_LIVE",macroNameLabel:"Go live",checklistTaskIds:["ct24","ct25","ct26"]},
+  {macroKey:"OPERACAO_ASSISTIDA",macroNameLabel:"Operação assistida",checklistTaskIds:["ct27","ct28","ct29","ct30","ct31"]}
 ];
 
 // ── Checklist de projetos de Customização (fluxo de desenvolvimento) ──
@@ -1057,7 +1064,7 @@ const DEFAULT_DEPARA_RH_AD = [
 // nesta etapa; a sincronização com o Supabase é a Fase 3.
 // Marcador de build: permite confirmar qual versão está publicada.
 // Aparece no console ao abrir e em window.DOS_BUILD.
-const DOS_BUILD = '2026-11-28-barra-lateral-recolhivel';
+const DOS_BUILD = '2026-12-03-checklists-ponto-v11';
 try { console.log('%cDOS build: ' + DOS_BUILD, 'color:#2e6ef7;font-weight:bold'); } catch(e) {}
 window.DOS_BUILD = DOS_BUILD;
 
@@ -1140,8 +1147,9 @@ function loadState() {
   // CHECKLIST_VERSION incrementa quando o checklist padrão muda. Usuários que já
   // têm o portal aberto recebem a versão nova automaticamente, SEM perder projetos.
   const CHECKLIST_VERSION = 10;
+  const VERSAO_PONTO = 11;   // tpl5 e tpl6: versão de 03/12/2026 (planilha Cronograma_Cliente_ponto)
   // Versão própria dos checklists de Folha (padrão e consolidado): ao mudar, só esses dois são refeitos nos navegadores.
-  const VERSAO_FOLHA = 11;
+  const VERSAO_FOLHA = 12;   // 12: parte de Ponto do consolidado (tpl7) acompanha a nova versão do Ponto novos clientes
   const buildDefaultTemplate = () => ({
     id: 'tpl1',
     nome: 'Checklist Padrão de Implantação',
@@ -1203,16 +1211,16 @@ function loadState() {
   const buildTemplatePontoNexus = () => ({
     id: 'tpl5',
     nome: 'Checklist Ponto - Transição Nexus',
-    descricao: 'Migração de clientes do Nexus para o Ponto Sinergy — 31 atividades, 5 fases',
-    versao: CHECKLIST_VERSION,
+    descricao: `Migração de clientes do Nexus para o Ponto Sinergy — ${DEFAULT_CHECKLIST_TASKS_PONTO_NEXUS.length} atividades, 5 fases`,
+    versao: VERSAO_PONTO,
     tasks: DEFAULT_CHECKLIST_TASKS_PONTO_NEXUS.map((t,i) => ({id:'ct'+i, status:'pendente', prazo:null, help:'', ...t})),
     deParaTemplate: JSON.parse(JSON.stringify(DEFAULT_DEPARA_PONTO_NEXUS))
   });
   const buildTemplatePontoNovos = () => ({
     id: 'tpl6',
     nome: 'Checklist Ponto novos clientes',
-    descricao: 'Implantação do Ponto Sinergy para novos clientes — 29 atividades, 5 fases',
-    versao: CHECKLIST_VERSION,
+    descricao: `Implantação do Ponto Sinergy para novos clientes — ${DEFAULT_CHECKLIST_TASKS_PONTO_NOVOS.length} atividades, 5 fases`,
+    versao: VERSAO_PONTO,
     tasks: DEFAULT_CHECKLIST_TASKS_PONTO_NOVOS.map((t,i) => ({id:'ct'+i, status:'pendente', prazo:null, help:'', ...t})),
     deParaTemplate: JSON.parse(JSON.stringify(DEFAULT_DEPARA_PONTO_NOVOS))
   });
@@ -1274,8 +1282,8 @@ function loadState() {
   const CONSTRUTORES_TEMPLATE = [
     { id:'tpl1', build: buildDefaultTemplate, versao: VERSAO_FOLHA },
     { id:'tpl7', build: buildTemplateFolhaPonto, versao: VERSAO_FOLHA },
-    { id:'tpl5', build: buildTemplatePontoNexus },
-    { id:'tpl6', build: buildTemplatePontoNovos },
+    { id:'tpl5', build: buildTemplatePontoNexus, versao: VERSAO_PONTO },
+    { id:'tpl6', build: buildTemplatePontoNovos, versao: VERSAO_PONTO },
     { id:'tpl3', build: buildTemplateRH },
     { id:'tpl8', build: buildTemplateRHRS, versao: VERSAO_RH_SUBMODULOS },
     { id:'tpl9', build: buildTemplateRHAD, versao: VERSAO_RH_SUBMODULOS },
@@ -5241,15 +5249,34 @@ function instanciarMacrosDoTemplate(projeto, tpl) {
 // Substitui o checklist de um projeto em andamento. Como os nomes das tarefas
 // mudam entre templates, não há casamento automático: a lista é substituída.
 // Por isso oferecemos preservar o que já foi concluído.
+// Atualização para a versão mais recente do MESMO checklist: segue a regra da troca, mas a tarefa nova com o
+// mesmo nome de uma já concluída entra concluída (reaproveita a linha existente, com data e comentário), sem duplicar.
+function _trocaNomeNorm(s) {
+  return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+function _trocaCasarConcluidas(atuais, tpl) {
+  const livres = atuais.filter(t => t.status === 'concluida');
+  const casamento = new Map();   // id da tarefa do template (ct…) → tarefa concluída do projeto
+  (tpl.tasks || []).forEach(nt => {
+    const n = _trocaNomeNorm(nt.tarefa);
+    const i = livres.findIndex(t => _trocaNomeNorm(t.tarefa) === n);
+    if (i >= 0) { casamento.set(nt.id, livres[i]); livres.splice(i, 1); }
+  });
+  return casamento;
+}
 function _trocaSimular(p, tplId, preservar) {
   const tpl = (state.checklistTemplates || []).find(t => t.id === tplId);
   if (!tpl) return null;
   const atuais = Array.isArray(p.tasks) ? p.tasks : [];
-  const concluidas = atuais.filter(t => t.status === 'concluida');
+  const mesmo = tplId === p.templateId;
+  const casamento = (mesmo && preservar) ? _trocaCasarConcluidas(atuais, tpl) : new Map();
+  const reaproveitadas = new Set(casamento.values());
+  const concluidas = atuais.filter(t => t.status === 'concluida' && !reaproveitadas.has(t));
   const removidas = preservar ? atuais.filter(t => t.status !== 'concluida') : atuais;
   return {
-    tpl,
+    tpl, mesmo, casamento,
     novas: (tpl.tasks || []).length,
+    aproveitadas: casamento.size,
     removidas: removidas.length,
     removidasConcluidas: removidas.filter(t => t.status === 'concluida').length,
     preservadas: preservar ? concluidas.length : 0,
@@ -5263,8 +5290,10 @@ function modalTrocarChecklist(pId) {
   const p = state.projetos.find(x => x.id === pId);
   if (!p) return;
   const atual = (state.checklistTemplates || []).find(t => t.id === p.templateId);
-  const opcoes = (state.checklistTemplates || []).filter(t => t.id !== p.templateId);
-  if (!opcoes.length) { notificar('Não há outro checklist disponível.', 'erro'); return; }
+  // O checklist atual também aparece (primeiro da lista): permite atualizar um projeto em andamento para a versão
+  // mais recente do mesmo checklist, com a mesma regra da troca.
+  const opcoes = [...(atual ? [atual] : []), ...(state.checklistTemplates || []).filter(t => t.id !== p.templateId)];
+  if (!opcoes.length) { notificar('Não há checklist disponível.', 'erro'); return; }
   openModal(`<div class="modal-header">
     <div class="modal-title"><i class="ti ti-replace" style="margin-right:8px;color:var(--accent)"></i>Trocar checklist — ${p.nome}</div>
     <button class="btn btn-ghost" onclick="closeModal()"><i class="ti ti-x"></i></button>
@@ -5278,7 +5307,7 @@ function modalTrocarChecklist(pId) {
       <label class="form-label">Novo checklist <span class="req-star">*</span></label>
       <select class="form-input form-select" id="tcTpl" onchange="previewTrocaChecklist('${pId}')">
         <option value="">Selecione...</option>
-        ${opcoes.map(t=>`<option value="${t.id}">${t.nome} (${(t.tasks||[]).length} tarefas)</option>`).join('')}
+        ${opcoes.map(t=>`<option value="${t.id}">${t.id === p.templateId ? `Atualizar para a versão mais recente: ${t.nome}` : t.nome} (${(t.tasks||[]).length} tarefas)</option>`).join('')}
       </select>
     </div>
     <div class="form-group">
@@ -5311,9 +5340,10 @@ function previewTrocaChecklist(pId) {
       <i class="ti ti-arrow-bounce" style="font-size:13px;vertical-align:-2px"></i> O que vai acontecer
     </div>
     <div style="font-size:12px;color:${perde?'#7f1d1d':'var(--gray-600)'};line-height:1.7">
-      · <strong>${s.novas}</strong> tarefa(s) do novo checklist serão adicionadas<br>
+      ${s.mesmo ? `· atualização para a versão mais recente do mesmo checklist<br>` : ''}
+      · <strong>${s.novas}</strong> tarefa(s) do ${s.mesmo ? 'checklist atualizado' : 'novo checklist'} serão adicionadas${s.aproveitadas ? ` — <strong>${s.aproveitadas} já entram concluídas</strong> (mesmo nome de uma tarefa concluída)` : ''}<br>
       · <strong>${s.removidas}</strong> tarefa(s) atuais serão removidas${s.removidasConcluidas?` — <strong>incluindo ${s.removidasConcluidas} já concluída(s)</strong>`:''}<br>
-      ${s.preservadas?`· <strong>${s.preservadas}</strong> concluída(s) serão mantidas como registro<br>`:''}
+      ${s.preservadas?`· <strong>${s.preservadas}</strong> concluída(s) ${s.mesmo ? 'que não existem mais (ou mudaram de nome) ' : ''}serão mantidas como registro<br>`:''}
       ${s.macrosNovas === 0
         ? `· este checklist <strong>não usa cronograma macro</strong>: ${s.macrosAtuais ? `as ${s.macrosAtuais} atividade(s) macro atuais serão removidas, <strong>perdendo as datas já preenchidas</strong>` : 'o projeto seguirá sem atividades macro'}`
         : `· o cronograma macro será refeito (${s.macrosAtuais} atividade(s) atual(is) → ${s.macrosNovas} nova(s)), <strong>perdendo as datas já preenchidas</strong>`}
@@ -5334,7 +5364,7 @@ async function executarTrocaChecklist(pId) {
   const preservar = el('tcPreservar')?.checked !== false;
   const s = _trocaSimular(p, tplId, preservar);
   if (!s) { erro('Checklist não encontrado.'); return; }
-  if (!confirm(`Trocar o checklist de "${p.nome}"?\n\n${s.novas} tarefa(s) serão adicionadas e ${s.removidas} removidas${s.removidasConcluidas?` (${s.removidasConcluidas} concluídas)`:''}.\nO cronograma macro será refeito e as datas atuais serão perdidas.\n\nEsta ação não pode ser desfeita.`)) return;
+  if (!confirm(`${s.mesmo ? 'Atualizar o checklist de' : 'Trocar o checklist de'} "${p.nome}"${s.mesmo ? ' para a versão mais recente' : ''}?\n\n${s.novas} tarefa(s) serão adicionadas${s.aproveitadas ? ` (${s.aproveitadas} já concluídas)` : ''} e ${s.removidas} removidas${s.removidasConcluidas?` (${s.removidasConcluidas} concluídas)`:''}.\nO cronograma macro será refeito e as datas atuais serão perdidas.\n\nEsta ação não pode ser desfeita.`)) return;
 
   const btn = el('tcBtn');
   const lbl = btn ? btn.innerHTML : '';
@@ -5345,14 +5375,27 @@ async function executarTrocaChecklist(pId) {
   const antesMaps = JSON.parse(JSON.stringify(p.macroMappings || []));
   const antesTpl = p.templateId;
 
-  const manter = preservar ? antesTasks.filter(t => t.status === 'concluida') : [];
-  const remover = antesTasks.filter(t => !manter.includes(t));
-  const novas = (s.tpl.tasks || []).map(t => ({
-    ...t, id: uid(), templateTaskId: t.id, status: 'pendente',
-    prazo: null, prazoOrigem: null, _prazoManual: false,
-    comentario: '', concluidaEm: null, macroActivityId: null,
-    bloqueioCom: '', bloqueioDesde: null, bloqueioObs: ''
-  }));
+  const reaproveitar = new Set(s.casamento.values());   // concluídas que viram a tarefa equivalente da versão nova
+  const manter = preservar ? antesTasks.filter(t => t.status === 'concluida' && !reaproveitar.has(t)) : [];
+  const remover = antesTasks.filter(t => !manter.includes(t) && !reaproveitar.has(t));
+  const reusadas = [];
+  const novas = (s.tpl.tasks || []).map(t => {
+    const nt = {
+      ...t, id: uid(), templateTaskId: t.id, status: 'pendente',
+      prazo: null, prazoOrigem: null, _prazoManual: false,
+      comentario: '', concluidaEm: null, macroActivityId: null,
+      bloqueioCom: '', bloqueioDesde: null, bloqueioObs: ''
+    };
+    const velha = s.casamento.get(t.id);
+    if (velha) {   // mesma linha no banco (mantém o histórico), com os dados da versão nova e a conclusão de antes
+      Object.assign(nt, { id: velha.id, status: 'concluida', concluidaEm: velha.concluidaEm || null,
+        comentario: velha.comentario || '', prazo: velha.prazo || null,
+        prazoOrigem: velha.prazoOrigem || null, _prazoManual: !!velha._prazoManual });
+      reusadas.push(nt);
+    }
+    return nt;
+  });
+  const inserir = novas.filter(t => !reusadas.includes(t));
 
   // Concluídas preservadas ficam ao final, desvinculadas do novo cronograma.
   // O templateTaskId precisa ser limpo: senão colide com o das tarefas novas
@@ -5371,10 +5414,14 @@ async function executarTrocaChecklist(pId) {
           if (error) throw new Error(error.message);
         }
       }
-      const rows = novas.map((t, i) => _tarefaParaRow(t, p.id, i));
+      const rows = inserir.map(t => _tarefaParaRow(t, p.id, novas.indexOf(t)));
       for (let i = 0; i < rows.length; i += 200) {
         const { error } = await sbClient.from('tasks').insert(rows.slice(i, i + 200));
         if (error) throw new Error(error.message);
+      }
+      if (reusadas.length) {
+        const rr = await persistirTarefasEmLote(p, reusadas);
+        if (!rr.ok) throw new Error(rr.error);
       }
       if (preservadas.length) {
         // As concluídas preservadas ficam depois das tarefas novas. Regravar a ordem delas evita que o número
@@ -5402,7 +5449,7 @@ async function executarTrocaChecklist(pId) {
   closeModal();
   renderProjetoDetail(p);
   renderSidebar();
-  notificar(`Checklist trocado para "${s.tpl.nome}". ${novas.length} tarefa(s) adicionada(s)${manter.length?`, ${manter.length} concluída(s) preservada(s)`:''}.`, 'sucesso');
+  notificar(`${s.mesmo ? 'Checklist atualizado para a versão mais recente' : `Checklist trocado para "${s.tpl.nome}"`}. ${novas.length} tarefa(s)${reusadas.length ? ` (${reusadas.length} já concluída(s))` : ''}${manter.length?`, ${manter.length} concluída(s) mantida(s) como registro`:''}.`, 'sucesso');
 }
 
 // ==================== PROJETOS SEM CRONOGRAMA MACRO ====================
