@@ -1286,7 +1286,7 @@ const DEFAULT_DEPARA_RH_AD = [
 // nesta etapa; a sincronização com o Supabase é a Fase 3.
 // Marcador de build: permite confirmar qual versão está publicada.
 // Aparece no console ao abrir e em window.DOS_BUILD.
-const DOS_BUILD = '2026-12-19-central-tech-lead-beta-5';   // base: 2026-12-03-checklists-ponto-v11 + Central do Tech Lead (Beta)
+const DOS_BUILD = '2026-12-19-central-gestao-beta-6';   // base: 2026-12-03-checklists-ponto-v11 + Central de Gestão (Beta)
 try { console.log('%cDOS build: ' + DOS_BUILD, 'color:#2e6ef7;font-weight:bold'); } catch(e) {}
 window.DOS_BUILD = DOS_BUILD;
 
@@ -2494,7 +2494,7 @@ function renderSidebar() {
     ${!gestor ? item('minhas-tarefas', 'tarefas', 'Minhas tarefas', pendentes > 0 ? `<span class="sb-badge">${pendentes}</span>` : '') : ''}
     ${gestor ? `
     <div class="nav-section">Gestão</div>
-    ${item('central-tl', 'radar', 'Central do TL', '<span class="sb-badge sb-beta">Beta</span>')}
+    ${item('central-tl', 'radar', 'Central de Gestão', '<span class="sb-badge sb-beta">Beta</span>')}
     ${item('matriz-alocacao', 'matriz', 'Matriz de alocação')}
     <div class="nav-section">Configuração</div>
     ${item('checklists', 'checklists', 'Templates Checklist')}
@@ -2592,7 +2592,7 @@ function nav(page) {
     'meu-dia': 'Meu dia',
     'minhas-tarefas': 'Minhas tarefas',
     'matriz-alocacao': 'Matriz de alocação',
-    'central-tl': 'Central do Tech Lead',
+    'central-tl': 'Central de Gestão',
     checklists: 'Templates de Checklist', usuarios: 'Usuários'
   };
   document.getElementById('page-title').textContent =
@@ -13156,7 +13156,7 @@ function abrirCompleta(){ const t = EDIT[0]; if (!t) return; closeModal(); abrir
 function gerarPautaDaily(){
   const ps = projetosFiltrados(), L = [];
   L.push(`PAUTA DA DAILY · ${fmtD(HOJE)}${F.tl && F.tl !== '__sem' ? ' · Tech lead: ' + F.tl : ''}`);
-  L.push(`Fonte: DOS · Central do Tech Lead (${new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })})`, '');
+  L.push(`Fonte: DOS · Central de Gestão (${new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })})`, '');
   const comItens = ps.map(p => ({ p, itens: itensDoProjeto(p) })).filter(x => x.itens.length)
     .sort((a, b) => Math.max(...b.itens.map(i => i.dias)) - Math.max(...a.itens.map(i => i.dias)));
   if (!comItens.length) L.push('Nada a destravar no recorte.');
