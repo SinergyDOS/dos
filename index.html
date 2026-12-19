@@ -304,6 +304,228 @@ tr.tk-alvo-antes>td{box-shadow:inset 0 3px 0 var(--accent)}
 tr.tk-alvo-depois>td{box-shadow:inset 0 -3px 0 var(--accent)}
 tr.tk-arrastando{opacity:.35}
 tr.tk-nova-linha>td{background:#eff6ff;vertical-align:top}
+/* ===== Central do Tech Lead (Beta) — escopo .ctl ===== */
+.ctl{--navy:#0f2044;--teal:#17a2b8;--teal-dark:#138496;--teal-light:#e3f6f9;--accent:#2e6ef7;--accent-light:#e8f0fe;--accent-mid:#4f87f9;--success:#16a34a;--success-bg:#dcfce7;--warn:#d97706;--warn-bg:#fef3c7;--orange:#ea580c;--orange-bg:#ffedd5;--danger:#dc2626;--danger-bg:#fee2e2;--purple:#7c3aed;--purple-bg:#ede9fe;--g50:#f8fafc;--g100:#f1f5f9;--g200:#e2e8f0;--g300:#cbd5e1;--g400:#94a3b8;--g500:#64748b;--g600:#475569;--g700:#334155;--g800:#1e293b;--g900:#0f172a;--r:8px;--sh:0 1px 3px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.06);font-size:13px;color:var(--g800)}
+.ctl .num{font-variant-numeric:tabular-nums}
+.ctl svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.ctl button{font:inherit;cursor:pointer;border-radius:var(--r);border:1px solid var(--g300);background:#fff;color:var(--g700);padding:7px 14px;font-size:13px;font-weight:500;white-space:nowrap;transition:.15s;display:inline-flex;align-items:center;gap:6px}
+.ctl button:hover{background:var(--g50)}
+.ctl button.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.ctl button.pri:hover{background:var(--accent-mid)}
+.ctl button.sm{padding:4px 10px;font-size:12px}
+.ctl button.lnk{border:none;background:none;color:var(--accent);padding:2px 4px;font-weight:600}
+.ctl button.lnk:hover{text-decoration:underline;background:none}
+.ctl .oculto{display:none!important}
+.ctl .falta{color:var(--danger);font-weight:600}
+.ctl .muted{color:var(--g400)}
+.ctl .badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600}
+.ctl .badge-warn{background:var(--warn-bg);color:var(--warn)}
+/* indicadores = stat-card do portal */
+.ctl .monitor{padding:16px 24px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.ctl .cnt-box{background:#fff;border:1px solid var(--g200);border-radius:12px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px;text-align:left;cursor:pointer;color:var(--g800);font-weight:400;white-space:normal}
+.ctl .cnt-box:hover{background:#fff;border-color:var(--g300);box-shadow:var(--sh)}
+.ctl .cnt-box.on{border-color:var(--teal);box-shadow:0 0 0 3px rgba(23,162,184,.15)}
+.ctl .cnt-box .ico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ctl .cnt-box .ico svg.ic{width:20px;height:20px}
+.ctl .cnt-box .t{font-size:11px;color:var(--g500);font-weight:500;margin-bottom:2px}
+.ctl .cnt-box .n{font-size:22px;font-weight:700;color:var(--g900);line-height:1.1}
+.ctl .cnt-box .s{font-size:11px;color:var(--g400);margin-top:2px}
+.ctl main{padding:12px 24px 30px}
+.ctl .aviso{background:var(--warn-bg);border:1px solid #f5d38a;color:#7a4a04;border-radius:var(--r);padding:8px 12px;font-size:12px;margin-bottom:10px}
+/* filtros = card + filter-select do portal */
+.ctl .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--g200);border-radius:12px;box-shadow:var(--sh);padding:12px 16px;margin-bottom:12px}
+.ctl .toolbar select,.ctl .toolbar input[type=search]{font:inherit;font-size:12px;padding:6px 10px;border:1px solid var(--g300);border-radius:6px;background:#fff;color:var(--g700);max-width:210px}
+.ctl .toolbar input[type=search]:focus,.ctl .toolbar select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(46,110,247,.1)}
+.ctl .toolbar .rot{font-size:11px;color:var(--g500);font-weight:600;margin-right:-2px}
+.ctl .toolbar .sep{width:1px;height:24px;background:var(--g200);margin:0 4px}
+.ctl .toolbar label.chk{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--g700)}
+.ctl .toolbar .dir{margin-left:auto;display:flex;gap:8px}
+/* .tabs do portal */
+.ctl .seg,.ctl .abas-t{display:inline-flex;gap:2px;background:var(--g100);padding:3px;border-radius:var(--r)}
+.ctl .seg button,.ctl .abas-t button{border:none;background:transparent;border-radius:6px;padding:5px 12px;font-size:12.5px;font-weight:500;color:var(--g600)}
+.ctl .seg button:hover,.ctl .abas-t button:hover{background:rgba(255,255,255,.6)}
+.ctl .seg button.on,.ctl .abas-t button.on{background:#fff;color:var(--g900);box-shadow:var(--sh)}
+.ctl .abas{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.ctl .abas .resumo{margin-left:auto;font-size:11.5px;color:var(--g500)}
+.ctl .cnt{display:inline-block;min-width:18px;padding:0 6px;border-radius:20px;background:var(--g200);font-size:10.5px;font-weight:600;color:var(--g700)}
+.ctl .abas-t button.on .cnt{background:var(--teal-light);color:var(--teal-dark)}
+/* lista = card + tabela do portal */
+.ctl .lista-wrap{background:#fff;border:1px solid var(--g200);border-radius:12px;box-shadow:var(--sh);overflow:auto;max-height:calc(100vh - 330px);min-height:300px}
+.ctl table.mon{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;min-width:1180px}
+.ctl table.mon th{position:sticky;top:0;z-index:2;background:var(--g50);text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--g500);padding:10px 8px;border-bottom:1px solid var(--g200);font-weight:600;white-space:nowrap}
+.ctl table.mon th[data-sort]{cursor:pointer}
+.ctl table.mon th[data-sort]:hover{color:var(--g900)}
+.ctl table.mon th .ord{color:var(--teal)}
+.ctl table.mon td{padding:0 8px;height:38px;border-bottom:1px solid var(--g100);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+.ctl table.mon tbody tr.lin{cursor:pointer}
+.ctl table.mon tbody tr.lin:hover td{background:var(--g50)}
+.ctl table.mon tbody tr.sel td{background:var(--teal-light)!important}
+.ctl td.sv{padding:0!important;width:4px}
+.ctl .sv-crit{background:var(--danger)}.ctl .sv-alta{background:var(--orange)}.ctl .sv-media{background:#f2c94c}.ctl .sv-baixa{background:var(--g300)}
+.ctl .heat{display:inline-flex;align-items:baseline;justify-content:center;gap:2px;min-width:46px;padding:2px 8px;border-radius:20px;font-weight:700;font-size:12.5px}
+.ctl .heat small{font-size:9.5px;font-weight:600;opacity:.8}
+.ctl .h0{background:var(--g100);color:var(--g600)}.ctl .h1{background:#fef9c3;color:#a16207}.ctl .h2{background:var(--orange-bg);color:var(--orange)}.ctl .h3{background:var(--danger-bg);color:var(--danger)}
+.ctl .tipo{display:inline-flex;align-items:center;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px}
+.ctl .tipo.bloq{background:var(--danger-bg);color:var(--danger)}
+.ctl .tipo.atr{background:var(--warn-bg);color:var(--warn)}
+.ctl .tipo.par{background:var(--purple-bg);color:var(--purple)}
+.ctl .cli{font-weight:600;color:var(--g800)}
+.ctl .mod{font-size:10.5px;font-weight:600;color:#1d4ed8;background:var(--accent-light);padding:1px 7px;border-radius:20px;margin-left:5px}
+.ctl .it{font-weight:600;color:var(--g900)}
+.ctl .it-f{color:var(--g400);font-size:11px;margin-left:5px}
+.ctl .vol{display:inline-flex;gap:3px}
+.ctl .vol span{font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:20px}
+.ctl .vol .b{background:var(--danger-bg);color:var(--danger)}.ctl .vol .a{background:var(--warn-bg);color:var(--warn)}.ctl .vol .p{background:var(--purple-bg);color:var(--purple)}
+.ctl .reg{color:var(--danger);font-weight:600;font-size:12px}
+.ctl .reg::before{content:"● "}
+.ctl .gl-p{font-size:11px;color:var(--g500);margin-left:4px}
+.ctl .gl-v{color:var(--danger);font-weight:700}
+.ctl .gl-q{color:var(--orange);font-weight:700}
+.ctl td.ac{text-align:right;overflow:visible}
+.ctl td.ac button{margin-left:4px}
+.ctl tr.micro td{background:var(--g50);height:34px;font-size:12.5px}
+.ctl tr.micro td.it-c{padding-left:22px}
+.ctl tr.micro .tar{color:var(--g700)}
+.ctl tr.micro .tar::before{content:"↳ ";color:var(--g400)}
+.ctl tr.grp td{background:#f4fbfc;height:48px;border-top:1px solid var(--g200);border-bottom:1px solid var(--g200);font-size:12.5px}
+.ctl tr.grp td.sv{width:4px}
+.ctl tr.grp td.sv.sv-crit{background:var(--danger)}.ctl tr.grp td.sv.sv-alta{background:var(--orange)}.ctl tr.grp td.sv.sv-media{background:#f2c94c}.ctl tr.grp td.sv.sv-baixa{background:var(--g300)}
+.ctl tr.grp .g-nm{font-weight:700;color:var(--g900);font-size:13px}
+.ctl tr.grp .g-sub{display:block;font-size:11px;color:var(--g500);margin-top:2px;overflow:hidden;text-overflow:ellipsis}
+.ctl tr.grp .g-sub b{color:var(--g600);font-weight:600}
+.ctl tr.grp + tr.lin td,.ctl tr.grp + tr.micro td{border-top:none}
+.ctl td.rep{color:var(--g300)}
+.ctl .mini{display:inline-block;width:64px;height:6px;background:var(--g200);border-radius:3px;overflow:hidden;vertical-align:middle}
+.ctl .mini i{display:block;height:100%;background:var(--success);border-radius:3px}
+.ctl .sit{font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px}
+.ctl .sit.Crítico{background:var(--danger-bg);color:var(--danger)}
+.ctl .sit.Atenção{background:var(--warn-bg);color:var(--warn)}
+.ctl .sit.Em,.ctl .sit.Planejado{background:var(--accent-light);color:#1d4ed8}
+.ctl .sit.Concluído{background:var(--success-bg);color:var(--success)}
+.ctl .sim{background:var(--success-bg);color:var(--success);font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:20px;margin-left:5px}
+.ctl .vazio-lista{padding:40px;text-align:center;color:var(--g400)}
+.ctl .rodape{display:flex;gap:14px;font-size:11px;color:var(--g500);margin-top:8px;flex-wrap:wrap}
+.ctl .rodape i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+/* painel lateral (padrão dos modais do portal) */
+.ctl.painel{position:fixed;top:0;right:0;bottom:0;width:min(480px,96vw);background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.2);transform:translateX(105%);transition:transform .2s;z-index:20;display:flex;flex-direction:column;border-left:1px solid var(--g200)}
+.ctl.painel.aberto{transform:none}
+.ctl .pn-h{background:#fff;border-bottom:1px solid var(--g200);padding:18px 20px 14px;display:flex;gap:10px;align-items:start;border-top:4px solid var(--teal)}
+.ctl .pn-h .t{font-weight:700;font-size:16px;color:var(--g900)}
+.ctl .pn-h .s{font-size:12px;color:var(--g500);margin-top:3px}
+.ctl .pn-h button{margin-left:auto}
+.ctl .pn-b{padding:16px 20px;overflow:auto;flex:1}
+.ctl .pn-sec{margin-bottom:16px}
+.ctl .pn-sec h4{margin:0 0 8px;font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--g500);font-weight:600}
+.ctl .kv{display:grid;grid-template-columns:130px 1fr;gap:4px 10px;font-size:12.5px}
+.ctl .kv .k{color:var(--g500)}
+.ctl .pn-t{border:1px solid var(--g200);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:12.5px}
+.ctl .pn-t .tt{font-weight:600;color:var(--g900);display:flex;gap:8px;align-items:start}
+.ctl .pn-t .tt span:first-child{flex:1}
+.ctl .pn-t .ln{color:var(--g600);margin-top:4px}
+.ctl .pn-t .ln b{color:var(--g700);font-weight:600}
+.ctl .pn-f{padding:14px 20px;border-top:1px solid var(--g200);display:flex;gap:8px;justify-content:end}
+/* qualidade = cards do portal */
+.ctl .q-sec{background:#fff;border:1px solid var(--g200);border-radius:12px;box-shadow:var(--sh);margin-bottom:10px;padding:14px 18px}
+.ctl .q-sec h3{margin:0 0 2px;font-size:14px;font-weight:600;color:var(--g900)}
+.ctl .q-sec p.d{margin:0 0 8px;font-size:12px;color:var(--g500)}
+.ctl .q-sec ul{margin:0;padding-left:18px;font-size:12.5px;line-height:1.6}
+.ctl .q-num{float:right;font-weight:700;font-size:20px}
+/* pauta de sexta */
+.ctl .badge-green{background:var(--success-bg);color:var(--success)}.ctl .badge-blue{background:var(--accent-light);color:#1d4ed8}.ctl .badge-gray{background:var(--g100);color:var(--g600)}
+.ctl .pt-top{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ctl .pt-k{background:#fff;border:1px solid var(--g200);border-radius:12px;padding:12px 16px;min-width:170px;flex:1}
+.ctl .pt-k .t{font-size:11px;color:var(--g500);font-weight:500}
+.ctl .pt-k .n{font-size:20px;font-weight:700;color:var(--g900);line-height:1.2}
+.ctl .pt-k .n small{font-size:11px;font-weight:600;color:var(--g500)}
+.ctl .pt-k .s{font-size:11px;color:var(--g400);margin-top:2px}
+.ctl .pt-k select{font:inherit;font-size:12px;padding:6px 10px;border:1px solid var(--g300);border-radius:6px;margin-top:4px;width:100%}
+.ctl .pt-k .rot{font-size:11px;color:var(--g500);font-weight:500}
+.ctl .pt-sec{margin-bottom:16px}
+.ctl .pt-sec-h{display:flex;align-items:baseline;gap:10px;margin:0 2px 8px}
+.ctl .pt-sec-h h3{margin:0;font-size:14px;font-weight:600;color:var(--g900)}
+.ctl .pt-sec-h .muted{font-size:11.5px}
+.ctl .pt-card{background:#fff;border:1px solid var(--g200);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.ctl .pt-card.aberto{box-shadow:var(--sh);border-color:var(--g300)}
+.ctl .pt-h{display:flex;align-items:center;gap:12px;padding:10px 14px;cursor:pointer}
+.ctl .pt-card.enc .pt-h{cursor:default}
+.ctl .pt-h:hover{background:var(--g50)}
+.ctl .pt-tit{flex:1;min-width:0}
+.ctl .pt-tit .nm{font-weight:700;color:var(--g900);font-size:13.5px}
+.ctl .pt-tit .mt{font-size:11.5px;color:var(--g600);margin-top:3px}
+.ctl .pt-tit .mt b{color:var(--g700)}
+.ctl .pt-dir{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.ctl .tm{font-size:11px;font-weight:700;color:var(--teal-dark);background:var(--teal-light);padding:2px 8px;border-radius:20px}
+.ctl .chip-r{display:inline-block;font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:20px;background:var(--danger-bg);color:var(--danger);margin-left:4px}
+.ctl .chip-c{display:inline-block;font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:20px;background:var(--g100);color:var(--g600);margin-left:4px}
+.ctl .pt-b{display:grid;grid-template-columns:minmax(240px,1fr) 2.2fr;gap:18px;padding:12px 16px;border-top:1px solid var(--g100)}
+.ctl .pt-b h4{margin:0 0 6px;font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--g500);font-weight:600}
+.ctl .ant-h{font-size:12.5px}
+.ctl ul.ant{margin:4px 0 0;padding-left:16px;font-size:12px;line-height:1.55;color:var(--g700)}
+.ctl ul.ant li.ok{color:var(--success)}.ctl ul.ant li.no{color:var(--g700)}
+.ctl .rm{border:1px solid var(--g200);border-radius:8px;margin-bottom:6px}
+.ctl .rm-h{display:flex;align-items:center;gap:8px;padding:6px 10px;font-size:12.5px}
+.ctl .rm-n{font-weight:600;color:var(--g900)}
+.ctl .rm-t{border-top:1px solid var(--g100);padding:4px 10px 6px 30px}
+.ctl .rt{display:flex;align-items:center;gap:8px;font-size:12px;padding:3px 0;cursor:pointer}
+.ctl .rt-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--g700)}
+.ctl .rt.nova{padding:5px 10px;border:1px dashed var(--teal);border-radius:8px;margin-bottom:6px;background:#f4fbfc}
+.ctl .tipo.sem{background:var(--teal-light);color:var(--teal-dark)}
+.ctl .tipo.nova{background:var(--teal);color:#fff}
+.ctl .nova-f{display:flex;gap:6px;margin-top:6px}
+.ctl .nova-f input,.ctl .nova-f select{font:inherit;font-size:12px;padding:6px 8px;border:1px solid var(--g300);border-radius:6px}
+.ctl .nova-f input[data-f=txt]{flex:1}
+.ctl .pt-f{display:flex;align-items:center;gap:14px;padding:10px 16px;border-top:1px solid var(--g200);background:var(--g50)}
+.ctl .pt-f label.chk{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--g700)}
+.ctl button:disabled{opacity:.5;cursor:not-allowed}
+.ctl .selo-m{font-size:10px;font-weight:700;padding:1px 7px;border-radius:20px;margin-left:5px;background:var(--teal);color:#fff}
+.ctl .selo-m.rasc{background:var(--teal-light);color:var(--teal-dark)}
+/* ajustes da Central dentro do portal */
+.ctl .monitor{padding:0;margin-bottom:12px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.ctl.painel{z-index:60}
+.ctl .beta-aviso{display:flex;align-items:center;gap:8px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:8px 12px;font-size:12px;margin-bottom:12px}
+.ctl .beta-aviso b.selo{background:#f59e0b;color:#fff;font-size:10px;padding:1px 7px;border-radius:20px;letter-spacing:.3px}
+.ctl .lista-wrap{max-height:calc(100vh - 300px)}
+.ctl .tipo.mac{background:var(--accent-light);color:#1d4ed8}
+.ctl .tipo.comp{background:var(--g100);color:var(--g700)}
+.ctl .tipo.ok{background:var(--success-bg);color:var(--success)}
+.ctl .rm.fora{opacity:.6}
+.ctl .rm-h .rt-n{flex:1}
+.ctl .rm-h .rm-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctl .rm-meta{font-size:11px;color:var(--g500);white-space:nowrap}
+.ctl .nova-sug{font-size:10px;font-weight:700;padding:1px 7px;border-radius:20px;background:#fef9c3;color:#a16207}
+.ctl .pt-grp{font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--g500);font-weight:600;margin:10px 0 6px}
+.ctl .pt-grp:first-child{margin-top:0}
+.ctl .nova-f select[data-f=mac]{max-width:180px}
+.ctl .ok-por{font-size:11px;color:var(--g500);font-weight:400}
+.ctl .adiados{font-size:11.5px;color:var(--g500);margin:4px 0 8px}
+.ctl ul.ant,.ctl .q-sec ul{list-style:disc}
+.ctl .mi-l{display:flex;align-items:center;gap:8px;padding:6px 8px;border-left:3px solid var(--g200);border-radius:0 6px 6px 0;margin-top:5px;font-size:12.5px;background:#fff}
+.ctl .mi-l.atrasado{border-left-color:var(--danger);background:#fff7f7}
+.ctl .mi-l.risco{border-left-color:var(--warn);background:#fffbf0}
+.ctl .mi-l.feito{border-left-color:var(--success);opacity:.7}
+.ctl .mi-l.feito .mi-t{text-decoration:line-through}
+.ctl .mi-s{min-width:70px;justify-content:center}
+.ctl .mi-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--g800);font-weight:600}
+.ctl .mi-m{font-size:11px;color:var(--g500);white-space:nowrap}
+.ctl table.mi-tl{width:100%;border-collapse:collapse;font-size:12px}
+.ctl table.mi-tl th{text-align:left;font-size:10.5px;text-transform:uppercase;color:var(--g500);padding:4px 6px;border-bottom:1px solid var(--g200)}
+.ctl table.mi-tl td{padding:5px 6px;border-bottom:1px solid var(--g100)}
+.ctl .tmr{font:700 13px/1 Consolas,monospace;padding:5px 8px;border-radius:6px;background:var(--g100);color:var(--g700);min-width:62px;text-align:center}
+.ctl .tmr.rodando{background:var(--teal-light);color:var(--teal-dark)}
+.ctl .tmr.fim{background:var(--warn-bg);color:var(--warn)}
+.ctl .tmr.estourou{background:var(--danger-bg);color:var(--danger)}
+.ctl .pt-card.tmr-ativo{border-color:var(--teal);box-shadow:0 0 0 3px rgba(23,162,184,.15)}
+.ctl .pt-card.tmr-estourou{border-color:var(--danger);box-shadow:0 0 0 3px rgba(220,38,38,.18)}
+.ctl .pt-crono .n{font-variant-numeric:tabular-nums}
+.ctl .tipo.leg{background:#fef3c7;color:#92400e}
+.ctl .chip-leg{display:inline-block;font-size:10.5px;font-weight:600;padding:1px 8px;border-radius:10px;background:#fef3c7;color:#92400e;margin-left:4px}
+.ctl .leg-aviso{margin:8px 14px 0;padding:8px 10px;border-radius:7px;background:#fffbeb;border:1px solid #fde68a;font-size:12px;color:#92400e;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ctl .leg-aviso button{margin-left:auto}
+.ctl .nova-f select[data-f=tar]{max-width:220px}
+.sb-badge.sb-beta{background:#f59e0b;color:#fff;font-size:9px;letter-spacing:.2px;padding:1px 5px;min-width:0;flex-shrink:0}
+#nav-central-tl{gap:8px}
+#nav-central-tl .sb-txt{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.nav-item.active .sb-badge.sb-beta{background:#f59e0b;color:#fff}
 </style>
 </head>
 <body>
@@ -1064,7 +1286,7 @@ const DEFAULT_DEPARA_RH_AD = [
 // nesta etapa; a sincronização com o Supabase é a Fase 3.
 // Marcador de build: permite confirmar qual versão está publicada.
 // Aparece no console ao abrir e em window.DOS_BUILD.
-const DOS_BUILD = '2026-12-03-checklists-ponto-v11';
+const DOS_BUILD = '2026-12-19-central-tech-lead-beta-5';   // base: 2026-12-03-checklists-ponto-v11 + Central do Tech Lead (Beta)
 try { console.log('%cDOS build: ' + DOS_BUILD, 'color:#2e6ef7;font-weight:bold'); } catch(e) {}
 window.DOS_BUILD = DOS_BUILD;
 
@@ -1500,7 +1722,11 @@ function enterApp() {
 
 // ==================== FASE 3 — LEITURA (Supabase) ====================
 // Converte uma linha da tabela `tasks` no formato de tarefa usado pelo app.
+// A próxima ação do bloqueio (bloqueio_acao*) só existe depois do SQL central-tech-lead.sql.
+// Enquanto a coluna não vier do banco, o portal não envia esses campos (a gravação não quebra).
+let _bloqueioAcaoNoBanco = null;
 function _mapTaskRow(r) {
+  if (r && 'bloqueio_acao' in r) _bloqueioAcaoNoBanco = true; else if (_bloqueioAcaoNoBanco !== true) _bloqueioAcaoNoBanco = false;
   return {
     id: r.id,
     tarefa: r.tarefa,
@@ -1521,6 +1747,12 @@ function _mapTaskRow(r) {
     bloqueioCom: r.bloqueio_com || '',
     bloqueioDesde: r.bloqueio_desde || null,
     bloqueioObs: r.bloqueio_obs || '',
+    bloqueioAcao: r.bloqueio_acao || '',
+    bloqueioAcaoResp: r.bloqueio_acao_resp || '',
+    bloqueioAcaoPrazo: r.bloqueio_acao_prazo || null,
+    alteradoEm: r.alterado_em || null,
+    alteradoPor: r.alterado_por || '',
+    atualizadoEm: r.updated_at || null,
     _ordem: r.ordem
   };
 }
@@ -1944,7 +2176,7 @@ function _sincRedesenhar() {
   if (document.getElementById('task-view') && state.currentProjetoId) {
     const p = state.projetos.find(x => x.id === state.currentProjetoId);
     if (p) renderProjetoDetail(p); else { state.currentProjetoId = null; nav('projetos'); }
-  } else if (['dashboard', 'projetos', 'meu-dia', 'minhas-tarefas', 'matriz-alocacao'].includes(state.currentPage)) {
+  } else if (['dashboard', 'projetos', 'meu-dia', 'minhas-tarefas', 'matriz-alocacao', 'central-tl'].includes(state.currentPage)) {
     nav(state.currentPage);
   }
   rolagem.forEach(([el, topo]) => { el.scrollTop = topo; });
@@ -1977,7 +2209,7 @@ function _projetoParaRow(p) {
 }
 // Converte uma tarefa do app em linha da tabela `tasks`.
 function _tarefaParaRow(t, projectId, ordem) {
-  return {
+  const row = {
     id: t.id,
     project_id: projectId,
     tarefa: t.tarefa || '',
@@ -2000,6 +2232,12 @@ function _tarefaParaRow(t, projectId, ordem) {
     bloqueio_obs: t.bloqueioObs || null,
     ordem: (ordem !== undefined ? ordem : (t._ordem ?? null))
   };
+  if (_bloqueioAcaoNoBanco === true) {
+    row.bloqueio_acao = t.bloqueioAcao || null;
+    row.bloqueio_acao_resp = t.bloqueioAcaoResp || null;
+    row.bloqueio_acao_prazo = t.bloqueioAcaoPrazo || null;
+  }
+  return row;
 }
 
 // Insere um projeto NOVO e todas as suas tarefas no banco. Retorna {ok, error}.
@@ -2235,7 +2473,7 @@ function selectUser() {
 
 // Ícones da barra lateral em SVG embutido (Tabler Icons, licença MIT): não dependem da fonte de ícones da CDN,
 // que não carrega no Edge da equipe. Assim a barra recolhida (só ícones) funciona em qualquer navegador.
-const SB_ICONES = {"dashboard": "<path d=\"M5 4h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1\"/><path d=\"M5 16h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1\"/><path d=\"M15 12h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1\"/><path d=\"M15 4h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1\"/>", "projetos": "<path d=\"M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2\"/>", "dia": "<path d=\"M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\"/><path d=\"M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7\"/>", "tarefas": "<path d=\"M3.5 5.5l1.5 1.5l2.5 -2.5\"/><path d=\"M3.5 11.5l1.5 1.5l2.5 -2.5\"/><path d=\"M3.5 17.5l1.5 1.5l2.5 -2.5\"/><path d=\"M11 6l9 0\"/><path d=\"M11 12l9 0\"/><path d=\"M11 18l9 0\"/>", "matriz": "<path d=\"M12 21h-6a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4.5\"/><path d=\"M16 3v4\"/><path d=\"M8 3v4\"/><path d=\"M4 11h16\"/><path d=\"M19 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\"/><path d=\"M22 22a2 2 0 0 0 -2 -2h-2a2 2 0 0 0 -2 2\"/>", "checklists": "<path d=\"M9.615 20h-2.615a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8\"/><path d=\"M14 19l2 2l4 -4\"/><path d=\"M9 8h4\"/><path d=\"M9 12h2\"/>", "usuarios": "<path d=\"M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\"/><path d=\"M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/><path d=\"M21 21v-2a4 4 0 0 0 -3 -3.85\"/>", "atualizar": "<path d=\"M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4\"/><path d=\"M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4\"/>", "sair": "<path d=\"M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2\"/><path d=\"M9 12h12l-3 -3\"/><path d=\"M18 15l3 -3\"/>", "logo": "<path d=\"M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3 -5a9 9 0 0 0 6 -8a3 3 0 0 0 -3 -3a9 9 0 0 0 -8 6a6 6 0 0 0 -5 3\"/><path d=\"M7 14a6 6 0 0 0 -3 6a6 6 0 0 0 6 -3\"/><path d=\"M15 9m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\"/>"};
+const SB_ICONES = {"dashboard": "<path d=\"M5 4h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1\"/><path d=\"M5 16h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1\"/><path d=\"M15 12h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1\"/><path d=\"M15 4h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1\"/>", "projetos": "<path d=\"M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2\"/>", "dia": "<path d=\"M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\"/><path d=\"M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7\"/>", "tarefas": "<path d=\"M3.5 5.5l1.5 1.5l2.5 -2.5\"/><path d=\"M3.5 11.5l1.5 1.5l2.5 -2.5\"/><path d=\"M3.5 17.5l1.5 1.5l2.5 -2.5\"/><path d=\"M11 6l9 0\"/><path d=\"M11 12l9 0\"/><path d=\"M11 18l9 0\"/>", "matriz": "<path d=\"M12 21h-6a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4.5\"/><path d=\"M16 3v4\"/><path d=\"M8 3v4\"/><path d=\"M4 11h16\"/><path d=\"M19 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\"/><path d=\"M22 22a2 2 0 0 0 -2 -2h-2a2 2 0 0 0 -2 2\"/>", "checklists": "<path d=\"M9.615 20h-2.615a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8\"/><path d=\"M14 19l2 2l4 -4\"/><path d=\"M9 8h4\"/><path d=\"M9 12h2\"/>", "usuarios": "<path d=\"M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\"/><path d=\"M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/><path d=\"M21 21v-2a4 4 0 0 0 -3 -3.85\"/>", "atualizar": "<path d=\"M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4\"/><path d=\"M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4\"/>", "sair": "<path d=\"M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2\"/><path d=\"M9 12h12l-3 -3\"/><path d=\"M18 15l3 -3\"/>", "radar": "<path d=\"M21 12h-8a1 1 0 1 0 -1 1v8a9 9 0 0 0 9 -9\"/><path d=\"M16 9a5 5 0 1 0 -7 7\"/><path d=\"M20.5 10a9 9 0 1 0 -10.5 10.5\"/>", "logo": "<path d=\"M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3 -5a9 9 0 0 0 6 -8a3 3 0 0 0 -3 -3a9 9 0 0 0 -8 6a6 6 0 0 0 -5 3\"/><path d=\"M7 14a6 6 0 0 0 -3 6a6 6 0 0 0 6 -3\"/><path d=\"M15 9m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\"/>"};
 function sbIcone(n) { return `<svg class="sb-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SB_ICONES[n] || ''}</svg>`; }
 
 function renderSidebar() {
@@ -2256,6 +2494,7 @@ function renderSidebar() {
     ${!gestor ? item('minhas-tarefas', 'tarefas', 'Minhas tarefas', pendentes > 0 ? `<span class="sb-badge">${pendentes}</span>` : '') : ''}
     ${gestor ? `
     <div class="nav-section">Gestão</div>
+    ${item('central-tl', 'radar', 'Central do TL', '<span class="sb-badge sb-beta">Beta</span>')}
     ${item('matriz-alocacao', 'matriz', 'Matriz de alocação')}
     <div class="nav-section">Configuração</div>
     ${item('checklists', 'checklists', 'Templates Checklist')}
@@ -2341,7 +2580,8 @@ async function logout() {
 function nav(page) {
   if (page !== 'checklists') state.checklistAberto = null;
   // Guard: apenas gestor acessa configuração
-  if ((page === 'checklists' || page === 'usuarios' || page === 'matriz-alocacao') && !isGestor()) page = 'dashboard';
+  if ((page === 'checklists' || page === 'usuarios' || page === 'matriz-alocacao' || page === 'central-tl') && !isGestor()) page = 'dashboard';
+  if (page !== 'central-tl') CentralTL.fecharPainel();
   // Guard: minhas tarefas só para não-gestores
   if (page === 'minhas-tarefas' && isGestor()) page = 'dashboard';
   state.currentPage = page;
@@ -2352,6 +2592,7 @@ function nav(page) {
     'meu-dia': 'Meu dia',
     'minhas-tarefas': 'Minhas tarefas',
     'matriz-alocacao': 'Matriz de alocação',
+    'central-tl': 'Central do Tech Lead',
     checklists: 'Templates de Checklist', usuarios: 'Usuários'
   };
   document.getElementById('page-title').textContent =
@@ -2361,6 +2602,7 @@ function nav(page) {
     'meu-dia': renderMeuDia,
     'minhas-tarefas': renderMinhasTarefas,
     'matriz-alocacao': renderAllocationMatrix,
+    'central-tl': renderCentralTL,
     checklists: renderChecklists, usuarios: renderUsuarios
   };
   (pages[page] || renderDashboard)();
@@ -4302,6 +4544,7 @@ function editarProjeto(id) {
 function abrirProjeto(id) {
   const p = state.projetos.find(x=>x.id===id);
   if (!p) return;
+  CentralTL.fecharPainel();
   // Segurança: não-gestores só acessam seus próprios projetos
   if (!isGestor() && !projetosVisiveis().find(x=>x.id===id)) return;
   state.currentProjetoId = id;
@@ -5846,14 +6089,29 @@ async function confirmarExcluirProjeto(pId) {
 // Um texto por projeto por semana, escrito na reunião de sexta.
 // O texto é guardado como veio; os itens são derivados dele.
 
+// Itens gravados antes da correção do _lerPrazoDoItem: "até 15/12" na missão de 18/12 virou 15/12 do ano seguinte.
+// Só na leitura (não grava): se o prazo ficou a mais de 300 dias da semana e o texto não traz o ano, volta um ano.
+function _corrigirPrazosAnoSeguinte(itens, semanaRef) {
+  if (!semanaRef) return itens;
+  const lim = _somaDias(semanaRef, 300);
+  return itens.map(it => {
+    if (!it || !it.prazo || it.prazo <= lim || /\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}/.test(it.texto || '')) return it;
+    const ant = (+it.prazo.slice(0,4) - 1) + it.prazo.slice(4);
+    return ant >= _somaDias(semanaRef, -60) ? { ...it, prazo: ant } : it;
+  });
+}
 function _mapMissaoRow(r) {
   return {
     id: r.id, projectId: r.project_id,
     semanaRef: r.semana_ref || null,
     texto: r.texto || '',
-    itens: Array.isArray(r.itens) ? r.itens : [],
+    itens: _corrigirPrazosAnoSeguinte(Array.isArray(r.itens) ? r.itens : [], r.semana_ref),
     createdBy: r.created_by || '', createdAt: r.created_at || null,
-    updatedAt: r.updated_at || null, atualizadoPor: r.atualizado_por || ''
+    updatedAt: r.updated_at || null, atualizadoPor: r.atualizado_por || '',
+    // Pauta de sexta (Central do Tech Lead): confirmação do tech lead, validação da PMO e aprovação
+    tlOkEm: r.tl_ok_em || null, tlOkPor: r.tl_ok_por || '',
+    pmoOkEm: r.pmo_ok_em || null, pmoOkPor: r.pmo_ok_por || '',
+    aprovadaEm: r.aprovada_em || null, aprovadaPor: r.aprovada_por || ''
   };
 }
 
@@ -5887,9 +6145,10 @@ function _lerPrazoDoItem(texto, semanaRef) {
   if (m) {
     const dia = +m[1], mes = +m[2];
     let ano = m[3] ? (+m[3] < 100 ? 2000 + (+m[3]) : +m[3]) : new Date(semanaRef + 'T00:00:00').getFullYear();
-    // se a data cair bem antes da semana, assume o ano seguinte
+    // só assume o ano seguinte na virada do ano (data mais de 60 dias antes da semana);
+    // um prazo de poucos dias atrás é item atrasado, não do ano que vem
     let iso = `${ano}-${String(mes).padStart(2,'0')}-${String(dia).padStart(2,'0')}`;
-    if (iso < semanaRef && !m[3]) iso = `${ano+1}-${String(mes).padStart(2,'0')}-${String(dia).padStart(2,'0')}`;
+    if (iso < _somaDias(semanaRef, -60) && !m[3]) iso = `${ano+1}-${String(mes).padStart(2,'0')}-${String(dia).padStart(2,'0')}`;
     return { prazo: iso, trecho: m[0] };
   }
   // até dia 5
@@ -5946,7 +6205,20 @@ function missoesAnteriores(p) {
   return _missoesDoProjeto(p).filter(m => m.semanaRef !== s)
     .sort((a,b) => String(b.semanaRef||'').localeCompare(String(a.semanaRef||'')));
 }
-function itensAbertos(m) { return (m?.itens || []).filter(i => !i.feito); }
+// Itens da Pauta de sexta (tipo macro/bloqueio) são dados como feitos pelas próprias tarefas:
+// macro = todas as tarefas ligadas concluídas; bloqueio = nenhuma delas ainda bloqueada.
+// Compromissos e itens de texto continuam marcados à mão.
+function _missaoItemEstruturado(it) { return !!it && (it.tipo === 'macro' || it.tipo === 'bloqueio'); }
+function _missaoItemFeito(m, it) {
+  if (!it) return false;
+  if (_missaoItemEstruturado(it) && Array.isArray(it.task_ids) && it.task_ids.length) {
+    const p = (state.projetos || []).find(x => x.id === m?.projectId);
+    const ts = p ? it.task_ids.map(id => (p.tasks || []).find(t => t.id === id)).filter(Boolean) : [];
+    if (ts.length) return it.tipo === 'macro' ? ts.every(t => t.status === 'concluida') : ts.every(t => t.status !== 'bloqueada');
+  }
+  return !!it.feito;
+}
+function itensAbertos(m) { return (m?.itens || []).filter(i => !_missaoItemFeito(m, i)); }
 
 // Urgência de um item em aberto
 function _itemUrgencia(it) {
@@ -5965,28 +6237,38 @@ function renderMissoesSemana(p) {
   const sexta = _ultimaSexta();
   const m = missaoDaSemana(p, sexta);
   const antigas = missoesAnteriores(p);
-  const feitos = m ? (m.itens || []).filter(i => i.feito).length : 0;
+  const feitos = m ? (m.itens || []).filter(i => _missaoItemFeito(m, i)).length : 0;
   const total = m ? (m.itens || []).length : 0;
+  const estruturada = !!m && (m.itens || []).some(i => i.tipo);
+  const proxima = _missoesDoProjeto(p).find(x => x.semanaRef > sexta);
 
   const cabecalho = `<div style="display:flex;align-items:center;gap:9px;padding:12px 15px;background:#f5f9ff;border-bottom:1px solid var(--gray-100);flex-wrap:wrap">
       <i class="ti ti-target" style="color:#2563eb;font-size:17px"></i>
       <span style="font-size:14px;font-weight:700;color:var(--gray-800)">Missão da semana</span>
       <span style="font-size:11.5px;color:var(--gray-500)">semana de ${fmt(sexta)}</span>
       ${total ? `<span class="badge" style="background:${feitos===total?'#dcfce7':'#dbeafe'};color:${feitos===total?'#166534':'#1e40af'};font-size:10px">${feitos} de ${total} feitos</span>` : ''}
-      ${isGestor() ? `<button class="btn ${m?'btn-secondary':'btn-primary'} btn-sm" style="margin-left:auto" onclick="modalEscreverMissao('${p.id}')">
-          <i class="ti ti-${m?'edit':'pencil-plus'}"></i> ${m?'Editar missão':'Escrever missão'}</button>` : ''}
+      ${m && m.aprovadaEm ? `<span class="badge" style="background:#dcfce7;color:#166534;font-size:10px">Aprovada</span>` : ''}
+      ${m && !estruturada && total ? `<span class="badge" style="background:#fef3c7;color:#92400e;font-size:10px" title="Escrita em texto, sem ligação com as tarefas do cronograma">Modelo antigo · texto</span>` : ''}
+      ${isGestor() ? (estruturada
+        ? `<button class="btn btn-secondary btn-sm" style="margin-left:auto" onclick="CentralTL.abrirPauta('${p.id}')"><i class="ti ti-radar"></i> Abrir na Pauta de sexta</button>`
+        : `<span style="margin-left:auto;display:flex;gap:6px">
+          <button class="btn btn-secondary btn-sm" onclick="modalEscreverMissao('${p.id}')"><i class="ti ti-${m?'edit':'pencil-plus'}"></i> ${m?'Editar texto':'Escrever em texto'}</button>
+          <button class="btn btn-primary btn-sm" onclick="CentralTL.abrirPauta('${p.id}')"><i class="ti ti-radar"></i> Montar pelas tarefas na Pauta</button></span>`) : ''}
     </div>`;
 
   const corpo = m
     ? `<div style="padding:11px 15px">
         ${(m.itens||[]).map(it => _itemMissaoLinha(p, m, it)).join('') || '<div style="font-size:12.5px;color:var(--gray-400)">A missão desta semana está sem itens.</div>'}
         <div style="font-size:11px;color:var(--gray-400);margin-top:9px">
-          Escrita por ${m.createdBy || '—'}${m.atualizadoPor && m.atualizadoPor !== m.createdBy ? ` · editada por ${m.atualizadoPor}` : ''}
+          Escrita por ${m.createdBy || '—'}${m.atualizadoPor && m.atualizadoPor !== m.createdBy ? ` · editada por ${m.atualizadoPor}` : ''}${m.tlOkEm ? ` · tech lead confirmou (${m.tlOkPor || '—'})` : ''}${m.pmoOkEm ? ` · PMO validou (${m.pmoOkPor || '—'})` : ''}${m.aprovadaEm ? ` · aprovada por ${m.aprovadaPor || '—'}` : ''}
         </div>
       </div>`
     : `<div style="padding:14px 15px;font-size:12.5px;color:var(--gray-400)">
-        Nenhuma missão escrita para esta semana.${isGestor() ? ' Use "Escrever missão" para registrar o que foi combinado na reunião.' : ''}
+        Nenhuma missão para esta semana.${isGestor() ? ' A missão é montada na Pauta de sexta a partir das tarefas do cronograma ("Montar pelas tarefas na Pauta").' : ''}
       </div>`;
+  const preparo = proxima ? `<div style="padding:8px 15px;border-top:1px solid var(--gray-100);font-size:11.5px;color:var(--gray-500)">
+      Missão da semana de ${fmt(proxima.semanaRef)} em preparação na Pauta de sexta (${(proxima.itens||[]).length} itens${proxima.aprovadaEm ? ', aprovada' : ''}).
+      ${isGestor() ? `<button class="btn btn-secondary btn-sm" style="padding:2px 8px;font-size:11px;margin-left:6px" onclick="CentralTL.abrirPauta('${p.id}')">Abrir na Pauta de sexta</button>` : ''}</div>` : '';
 
   const historico = antigas.length ? `<div style="border-top:1px solid var(--gray-100)">
       <div onclick="toggleMissoesAnteriores('${p.id}')" style="padding:9px 15px;cursor:pointer;display:flex;align-items:center;gap:7px;background:var(--gray-50)">
@@ -5995,19 +6277,19 @@ function renderMissoesSemana(p) {
         <span style="font-size:11px;color:var(--gray-400)">${antigas.length} semana${antigas.length!==1?'s':''}</span>
       </div>
       ${state.missoesHistAberto === p.id ? antigas.map(ma => {
-        const f = (ma.itens||[]).filter(i=>i.feito).length, t = (ma.itens||[]).length;
+        const f = (ma.itens||[]).filter(i=>_missaoItemFeito(ma, i)).length, t = (ma.itens||[]).length;
         return `<div style="padding:10px 15px 10px 32px;border-top:1px solid var(--gray-100)">
           <div style="font-size:12px;font-weight:600;color:var(--gray-700);margin-bottom:6px">
             Semana de ${fmt(ma.semanaRef)} <span style="font-weight:400;color:var(--gray-400)">— ${f} de ${t} feitos</span>
           </div>
-          ${(ma.itens||[]).map(it => `<div style="font-size:12px;color:${it.feito?'var(--gray-400)':'var(--gray-700)'};padding:2px 0;${it.feito?'text-decoration:line-through':''}">
-              <i class="ti ti-${it.feito?'circle-check':'circle'}" style="font-size:12px;color:${it.feito?'var(--success)':'var(--gray-300)'};vertical-align:-2px"></i> ${it.texto}
-            </div>`).join('')}
+          ${(ma.itens||[]).map(it => { const fe = _missaoItemFeito(ma, it); return `<div style="font-size:12px;color:${fe?'var(--gray-400)':'var(--gray-700)'};padding:2px 0;${fe?'text-decoration:line-through':''}">
+              <i class="ti ti-${fe?'circle-check':'circle'}" style="font-size:12px;color:${fe?'var(--success)':'var(--gray-300)'};vertical-align:-2px"></i> ${it.texto}
+            </div>`; }).join('')}
         </div>`;
       }).join('') : ''}
     </div>` : '';
 
-  return `<div class="card" style="margin-bottom:16px;padding:0;overflow:hidden">${cabecalho}${corpo}${historico}</div>`;
+  return `<div class="card" style="margin-bottom:16px;padding:0;overflow:hidden">${cabecalho}${corpo}${preparo}${historico}</div>`;
 }
 
 function toggleMissoesAnteriores(pId) {
@@ -6017,7 +6299,9 @@ function toggleMissoesAnteriores(pId) {
 }
 
 // Linha de um item, com caixa de marcar e rótulo de texto
-function _itemMissaoLinha(p, m, it, opts = {}) {
+function _itemMissaoLinha(p, m, it0, opts = {}) {
+  const it = { ...it0, feito: _missaoItemFeito(m, it0) };
+  if (_missaoItemEstruturado(it0)) return _itemMissaoLinhaEstruturado(p, m, it, opts);
   const u = _itemUrgencia(it);
   const quando = it.feito_em ? new Date(it.feito_em) : null;
   const marca = it.feito
@@ -6034,6 +6318,32 @@ function _itemMissaoLinha(p, m, it, opts = {}) {
     </div>
     <button class="btn btn-secondary btn-sm" style="padding:3px 9px;font-size:11px;flex-shrink:0" onclick="marcarItemMissao('${p.id}','${m.id}','${it.id}',${it.feito?'false':'true'})">
       <i class="ti ti-${it.feito?'arrow-back-up':'check'}"></i> ${it.feito?'Desfazer':'Feito'}</button>
+  </div>`;
+}
+
+// Item ligado a tarefas (Pauta de sexta): sem caixa de marcar, o andamento vem das tarefas
+function _itemMissaoLinhaEstruturado(p, m, it, opts = {}) {
+  const ts = (it.task_ids || []).map(id => (p.tasks || []).find(t => t.id === id)).filter(Boolean);
+  const pt = _prazoPelasTarefas(ts, it.tipo);
+  const u = _itemUrgencia({ ...it, prazo: pt ? pt.prox : it.prazo });
+  const andamento = it.tipo === 'macro'
+    ? `${ts.filter(t => t.status === 'concluida').length} de ${ts.length} tarefa${ts.length !== 1 ? 's' : ''} concluída${ts.length !== 1 ? 's' : ''}`
+    : `${ts.filter(t => t.status === 'bloqueada').length} de ${ts.length} ainda bloqueada${ts.length !== 1 ? 's' : ''}`;
+  const tag = it.tipo === 'macro'
+    ? '<span class="badge" style="background:#e8f0fe;color:#1d4ed8;font-size:10px">Macro</span>'
+    : '<span class="badge" style="background:#fee2e2;color:#b91c1c;font-size:10px">Bloqueio</span>';
+  return `<div style="display:flex;gap:9px;align-items:flex-start;padding:8px 10px;border-left:3px solid ${it.feito?'var(--success)':(u?u.cor:'var(--gray-200)')};background:${it.feito?'var(--gray-50)':(u&&u.bg?u.bg:'#fff')};border-radius:0 7px 7px 0;margin-bottom:6px">
+    <i class="ti ti-${it.feito?'circle-check':'circle-dashed'}" style="margin-top:3px;color:${it.feito?'var(--success)':'var(--gray-400)'}"></i>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:13px;color:${it.feito?'var(--gray-400)':'var(--gray-800)'};${it.feito?'text-decoration:line-through':''};line-height:1.4">${tag} ${String(it.texto||'').replace(/</g,'&lt;')}</div>
+      <div style="margin-top:2px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:11px;color:var(--gray-500)">
+        ${opts.mostrarProjeto ? `<span style="color:var(--accent);font-weight:600">${p.nome}</span>` : ''}
+        <span>${it.feito ? 'Feito pelas tarefas' : andamento}</span>
+        ${it.responsavel ? `<span>${String(it.responsavel).replace(/</g,'&lt;')}</span>` : ''}
+        ${!it.feito && u ? `<span style="color:${u.cor};font-weight:${u.nivel==='ok'?'400':'600'}">${pt ? 'cronograma ' + fmt(pt.prox) + (pt.ult !== pt.prox ? ' a ' + fmt(pt.ult) : '') : fmt(it.prazo)} · ${u.texto}</span>` : ''}
+      </div>
+    </div>
+    <button class="btn btn-secondary btn-sm" style="padding:3px 9px;font-size:11px;flex-shrink:0" onclick="abrirProjetoNaAba('${p.id}','lista')">Ver tarefas</button>
   </div>`;
 }
 
@@ -6067,6 +6377,7 @@ function _reRenderMissoes(p) {
   const naTelaDoProjeto = !!document.getElementById('task-view') && p && state.currentProjetoId === p.id;
   if (naTelaDoProjeto) { renderProjetoDetail(p); return; }
   if (state.currentPage === 'meu-dia') { renderMeuDia(); return; }
+  if (state.currentPage === 'central-tl' && document.getElementById('ctl')) { CentralTL.render(); return; }
   if (p) renderProjetoDetail(p);
 }
 
@@ -6212,6 +6523,84 @@ async function excluirMissaoSemana(pId) {
   closeModal();
   _reRenderMissoes(p);
   notificar('Missão excluída.', 'sucesso');
+}
+
+// Macro/bloqueio: a data que vale é a do cronograma (tarefas abertas da macro; próxima ação das bloqueadas).
+function _prazoPelasTarefas(ts, tipo) {
+  const ds = ts.filter(t => tipo === 'macro' ? t.status !== 'concluida' : t.status === 'bloqueada')
+    .map(t => tipo === 'bloqueio' ? (t.bloqueioAcaoPrazo || t.prazo) : t.prazo).filter(Boolean).sort();
+  return ds.length ? { prox: ds[0], ult: ds[ds.length - 1], atr: ds.filter(d => daysLeft(d) < 0).length } : null;
+}
+// ── Foco da semana: o que da missão vigente é desta pessoa (Meu dia / Dia da equipe filtrado) ──
+function _tarefaNaMissao(p, t) {
+  const m = missaoDaSemana(p, _ultimaSexta());
+  return !!m && (m.itens || []).some(it => (it.task_ids || []).includes(t.id));
+}
+function _nomeNaLista(txt, nome) {
+  const n = normalizePersonName(nome);
+  return !!n && String(txt || '').split(/[,;]/).map(x => normalizePersonName(x.replace(/\(TL\)/, ''))).includes(n);
+}
+function focoDaSemana(projetos, nome) {
+  const out = [];
+  (projetos || []).forEach(p => {
+    const m = missaoDaSemana(p, _ultimaSexta());
+    if (!m) return;
+    (m.itens || []).forEach(it => {
+      if (_missaoItemFeito(m, it)) return;
+      const ts = (it.task_ids || []).map(id => (p.tasks || []).find(t => t.id === id)).filter(Boolean);
+      const minhas = ts.filter(t => t.status !== 'concluida' && _mdClassificarTarefa(p, t, nome));
+      let motivo = '';
+      if (it.tipo === 'macro') { if (!minhas.length) return; motivo = `${minhas.length} tarefa${minhas.length > 1 ? 's' : ''} sua${minhas.length > 1 ? 's' : ''} nesta macro`; }
+      else if (it.tipo === 'bloqueio') {
+        const resp = _nomeNaLista(it.responsavel, nome);
+        if (!resp && !minhas.length) return;
+        motivo = resp ? 'você é responsável pela próxima ação' : 'tarefa sua bloqueada';
+      } else {
+        const resp = _nomeNaLista(it.responsavel, nome);
+        if (!resp && !minhas.length) return;
+        motivo = resp ? 'compromisso seu' : 'compromisso ligado a uma tarefa sua';
+      }
+      // macro e bloqueio: vale a data das suas tarefas no cronograma (ou das tarefas do item)
+      const pt = _missaoItemEstruturado(it) ? (_prazoPelasTarefas(minhas, it.tipo) || _prazoPelasTarefas(ts, it.tipo)) : null;
+      const prazoRef = pt ? pt.prox : (it.prazo || null);
+      const dl = prazoRef ? daysLeft(prazoRef) : null;
+      out.push({ p, m, it, minhas, motivo, dl, prazoRef, pt });
+    });
+  });
+  return out.sort((a, b) => (a.dl ?? 999) - (b.dl ?? 999));
+}
+function _focoBloco(itens, nome, deOutro) {
+  if (!itens.length) return '';
+  const linha = x => {
+    const u = _itemUrgencia({ ...x.it, prazo: x.prazoRef, feito: false });
+    const tag = x.it.tipo === 'macro' ? '<span class="badge" style="background:#e8f0fe;color:#1d4ed8;font-size:10px">Macro</span>'
+      : x.it.tipo === 'bloqueio' ? '<span class="badge" style="background:#fee2e2;color:#b91c1c;font-size:10px">Bloqueio</span>'
+      : '<span class="badge badge-gray" style="font-size:10px">Compromisso</span>';
+    const tarefas = x.minhas.slice(0, 4).map(t => `<span onclick="abrirTarefa('${x.p.id}','${t.id}')" style="cursor:pointer;font-size:11px;background:var(--gray-50);border:1px solid var(--gray-200);border-radius:20px;padding:1px 8px;color:var(--gray-700);white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis;display:inline-block">${String(t.tarefa).replace(/</g,'&lt;')}${t.prazo && daysLeft(t.prazo) < 0 ? ' <b style="color:var(--danger)">atrasada</b>' : ''}</span>`).join(' ') + (x.minhas.length > 4 ? ` <span style="font-size:11px;color:var(--gray-400)">+${x.minhas.length - 4}</span>` : '');
+    const botao = x.it.tipo === 'compromisso' || !x.it.tipo
+      ? `<button class="btn btn-secondary btn-sm" style="padding:3px 9px;font-size:11px;flex-shrink:0" onclick="marcarItemMissao('${x.p.id}','${x.m.id}','${x.it.id}',true)"><i class="ti ti-check"></i> Feito</button>` : '';
+    return `<div style="display:flex;gap:9px;align-items:flex-start;padding:8px 10px;border-left:3px solid ${u ? u.cor : 'var(--gray-200)'};background:${u && u.bg ? u.bg : '#fff'};border-radius:0 7px 7px 0;margin-bottom:6px">
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;color:var(--gray-800);line-height:1.4">${tag} ${String(x.it.texto || '').replace(/</g,'&lt;')}</div>
+        <div style="margin-top:3px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:11px;color:var(--gray-500)">
+          <span style="color:var(--accent);font-weight:600">${x.p.nome}</span><span>${x.motivo}</span>
+          ${u ? `<span style="color:${u.cor};font-weight:${u.nivel==='ok'?'400':'600'}">${x.pt ? 'cronograma ' : ''}${fmt(x.prazoRef)} · ${u.texto}</span>` : ''}
+        </div>
+        ${tarefas ? `<div style="margin-top:5px;display:flex;gap:5px;flex-wrap:wrap">${tarefas}</div>` : ''}
+      </div>${botao}
+    </div>`;
+  };
+  const atras = itens.filter(x => x.dl !== null && x.dl < 0).length;
+  return `<div class="card" style="margin-bottom:14px;padding:0;overflow:hidden;border:1px solid #bfdbfe">
+    <div style="display:flex;align-items:center;gap:9px;padding:11px 14px;background:linear-gradient(90deg,#eff6ff,#f5f9ff);border-bottom:1px solid #dbeafe;flex-wrap:wrap">
+      <i class="ti ti-target-arrow" style="color:#2563eb;font-size:16px"></i>
+      <span style="font-size:13.5px;font-weight:700;color:var(--gray-800)">Foco da semana${deOutro ? ' · ' + String(nome).replace(/</g,'&lt;') : ''}</span>
+      <span class="badge" style="background:#dbeafe;color:#1e40af;font-size:10px">${itens.length} ${itens.length === 1 ? 'item' : 'itens'}</span>
+      ${atras ? `<span class="badge" style="background:#fee2e2;color:#b91c1c;font-size:10px">${atras} atrasado${atras > 1 ? 's' : ''}</span>` : ''}
+      <span style="font-size:11px;color:var(--gray-500)">o que foi combinado na sexta (${fmt(_ultimaSexta())}) e depende ${deOutro ? 'desta pessoa' : 'de você'}</span>
+    </div>
+    <div style="padding:10px 14px">${itens.map(linha).join('')}</div>
+  </div>`;
 }
 
 // ── Itens abertos para o Meu dia / Dia da equipe ──
@@ -8551,9 +8940,22 @@ function toggleTask(pId, tId, checked) {
   }
 }
 
+// Troca rápida para "Bloqueada" (select da lista): abre o diálogo da tarefa para registrar
+// o bloqueio completo (origem, motivo e próxima ação), em vez de gravar só o status.
+function _bloquearPeloDialogo(pId, tId, status, redesenhar) {
+  if (status !== 'bloqueada') return false;
+  const p = state.projetos.find(x => x.id === pId);
+  const t = p?.tasks?.find(x => x.id === tId);
+  if (!t || t.status === 'bloqueada') return false;
+  if (typeof redesenhar === 'function') redesenhar(p);   // volta o select ao status atual
+  abrirTarefa(pId, tId, { bloquear: true });
+  return true;
+}
+
 function mudarStatus(pId, tId, status) {
   const p = state.projetos.find(x=>x.id===pId);
   const t = p?.tasks?.find(x=>x.id===tId);
+  if (_bloquearPeloDialogo(pId, tId, status, redesenharAposStatus)) return;
   if (t) {
     aplicarStatusTarefa(t, status);
     saveState();
@@ -8585,10 +8987,15 @@ function toggleBloqueioCampos() {
 let _prazoAcimaConfirmado = null;
 let _avisoNovaTarefa = null;
 
-function abrirTarefa(pId, tId) {
+function abrirTarefa(pId, tId, opts = {}) {
   const p = state.projetos.find(x=>x.id===pId);
   const t = p?.tasks?.find(x=>x.id===tId);
   if (!t) return;
+  // opts.bloquear: veio da troca rápida de status para "Bloqueada" — abre já com o bloqueio para preencher
+  const stInicial = opts.bloquear ? 'bloqueada' : t.status;
+  const escA = v => String(v || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+  const pessoasAcao = [...new Set([p.consultor, p.analista, p.techLead, p.analistaProjetos].flatMap(listaPessoas))];
+  if (t.bloqueioAcaoResp && !pessoasAcao.includes(t.bloqueioAcaoResp) && t.bloqueioAcaoResp !== 'Cliente') pessoasAcao.push(t.bloqueioAcaoResp);
   _prazoAcimaConfirmado = null;
   const fc = FASE_COLORS[t.fase]||{bg:'#f1f5f9',color:'#64748b'};
   openModal(`<div class="modal-header">
@@ -8624,14 +9031,14 @@ function abrirTarefa(pId, tId) {
     <div class="form-group">
       <label class="form-label">Status</label>
       <select class="form-input form-select" id="tStatus" onchange="toggleBloqueioCampos()">
-        ${Object.entries(STATUS_MAP).map(([k,v])=>`<option value="${k}" ${t.status===k?'selected':''}>${v.label}</option>`).join('')}
+        ${Object.entries(STATUS_MAP).map(([k,v])=>`<option value="${k}" ${stInicial===k?'selected':''}>${v.label}</option>`).join('')}
       </select>
     </div>
-    <div id="tBloqueioBox" style="${t.status==='bloqueada'?'':'display:none;'}border:1px solid #fed7aa;background:#fffbeb;border-radius:8px;padding:12px;margin-bottom:14px">
+    <div id="tBloqueioBox" style="${stInicial==='bloqueada'?'':'display:none;'}border:1px solid #fed7aa;background:#fffbeb;border-radius:8px;padding:12px;margin-bottom:14px">
       <div style="font-size:12px;font-weight:700;color:#92400e;margin-bottom:10px"><i class="ti ti-hand-stop" style="font-size:13px;vertical-align:-2px"></i> Detalhes do bloqueio</div>
       <div class="form-grid">
         <div class="form-group" style="margin-bottom:10px">
-          <label class="form-label">Parado com quem</label>
+          <label class="form-label">Parado com quem <span class="req-star">*</span></label>
           <select class="form-input form-select" id="tBloqueioCom">
             <option value="">— Não informado —</option>
             ${BLOQUEIO_ORIGENS.map(o=>`<option value="${o}" ${t.bloqueioCom===o?'selected':''}>${o}</option>`).join('')}
@@ -8639,13 +9046,31 @@ function abrirTarefa(pId, tId) {
         </div>
         <div class="form-group" style="margin-bottom:10px">
           <label class="form-label">Aguardando desde</label>
-          <input type="date" class="form-input" id="tBloqueioDesde" value="${t.bloqueioDesde||''}">
+          <input type="date" class="form-input" id="tBloqueioDesde" value="${t.bloqueioDesde||(opts.bloquear?new Date().toISOString().slice(0,10):'')}">
         </div>
       </div>
-      <div class="form-group" style="margin-bottom:0">
-        <label class="form-label">O que está pendente</label>
+      <div class="form-group" style="margin-bottom:10px">
+        <label class="form-label">O que está pendente <span class="req-star">*</span></label>
         <input class="form-input" id="tBloqueioObs" value="${(t.bloqueioObs||'').replace(/"/g,'&quot;')}" placeholder="Ex: aguardando retorno sobre o cálculo de insalubridade">
       </div>
+      <div class="form-group" style="margin-bottom:10px">
+        <label class="form-label">Próxima ação <span class="req-star">*</span></label>
+        <input class="form-input" id="tBloqueioAcao" value="${escA(t.bloqueioAcao)}" placeholder="Ex: cobrar o TI do cliente na reunião de quinta">
+      </div>
+      <div class="form-grid">
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">Responsável pela próxima ação <span class="req-star">*</span></label>
+          <select class="form-input form-select" id="tBloqueioAcaoResp">
+            <option value="">Selecione…</option>
+            ${[...pessoasAcao, 'Cliente'].map(n=>`<option ${t.bloqueioAcaoResp===n?'selected':''}>${escA(n)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">Prazo da próxima ação <span class="req-star">*</span></label>
+          <input type="date" class="form-input" id="tBloqueioAcaoPrazo" value="${t.bloqueioAcaoPrazo||''}">
+        </div>
+      </div>
+      <div id="tBloqueioMsg" style="display:none;margin-top:10px;font-size:12px;color:var(--danger);font-weight:600"></div>
     </div>
     <div class="form-group">
       <label class="form-label">Prazo</label>
@@ -8678,6 +9103,18 @@ function salvarTarefa(pId, tId) {
   const p = state.projetos.find(x=>x.id===pId);
   const t = p?.tasks?.find(x=>x.id===tId);
   if (!t) return;
+  // Bloqueio só é aceito com origem, motivo e próxima ação (com responsável e prazo)
+  if (document.getElementById('tStatus')?.value === 'bloqueada') {
+    const faltam = [['tBloqueioCom','parado com quem'],['tBloqueioObs','o que está pendente'],['tBloqueioAcao','próxima ação'],['tBloqueioAcaoResp','responsável pela próxima ação'],['tBloqueioAcaoPrazo','prazo da próxima ação']]
+      .filter(([id]) => { const el = document.getElementById(id); const vazio = !el || !String(el.value || '').trim(); if (el) el.style.borderColor = vazio ? 'var(--danger)' : ''; return vazio; })
+      .map(([, n]) => n);
+    if (faltam.length) {
+      const msg = document.getElementById('tBloqueioMsg');
+      if (msg) { msg.textContent = 'Para registrar o bloqueio, preencha: ' + faltam.join(', ') + '.'; msg.style.display = 'block'; }
+      notificar('Bloqueio sem ' + faltam.join(', ') + '.', 'erro');
+      return;
+    }
+  }
   // Prazo além do fim da macro: avisa e pede confirmação. A 1ª vez não salva nada; ao clicar de novo no
   // botão (agora "Confirmar e salvar"), o prazo é mantido. Mudar a data de novo pede nova confirmação.
   const campoPrazoW = document.getElementById('tPrazo');
@@ -8735,8 +9172,12 @@ function salvarTarefa(pId, tId) {
     t.bloqueioCom = document.getElementById('tBloqueioCom')?.value || '';
     t.bloqueioDesde = document.getElementById('tBloqueioDesde')?.value || null;
     t.bloqueioObs = (document.getElementById('tBloqueioObs')?.value || '').trim();
+    t.bloqueioAcao = (document.getElementById('tBloqueioAcao')?.value || '').trim();
+    t.bloqueioAcaoResp = document.getElementById('tBloqueioAcaoResp')?.value || '';
+    t.bloqueioAcaoPrazo = document.getElementById('tBloqueioAcaoPrazo')?.value || null;
   } else {
     t.bloqueioCom = ''; t.bloqueioDesde = null; t.bloqueioObs = '';
+    t.bloqueioAcao = ''; t.bloqueioAcaoResp = ''; t.bloqueioAcaoPrazo = null;
   }
   // Vínculo opcional com atividade macro do cronograma
   const macroSel = document.getElementById('tMacroActivity');
@@ -8758,6 +9199,8 @@ function salvarTarefa(pId, tId) {
   document.getElementById('nav-'+state.currentPage)?.classList.add('active');
   if (state.currentPage === 'minhas-tarefas') {
     renderMinhasTarefas();
+  } else if (state.currentPage === 'central-tl' && document.getElementById('ctl')) {
+    CentralTL.render();
   } else {
     renderProjetoDetail(p);
   }
@@ -9168,7 +9611,7 @@ function _mdLinha(item, modo) {
     ? `<div class="md-obs">${t.bloqueioObs}</div>` : '';
   return `<div class="md-r${feita?' md-done':''}" onclick="abrirTarefa('${p.id}','${t.id}')">
     <input type="checkbox" ${feita?'checked':''} onclick="event.stopPropagation();toggleTaskMeuDia('${p.id}','${t.id}',this.checked)">
-    <div style="min-width:0"><div class="md-tt">${t.tarefa}</div>${sub}${obs}</div>
+    <div style="min-width:0"><div class="md-tt">${t.tarefa}${_tarefaNaMissao(p, t) ? ' <span class="badge" style="background:#dbeafe;color:#1e40af;font-size:9.5px;vertical-align:1px" title="Faz parte da missão da semana">Missão</span>' : ''}</div>${sub}${obs}</div>
     <div class="md-u"><div class="md-un" style="color:${u.cor}">${u.num}</div>${u.lbl?`<div class="md-ul">${u.lbl}</div>`:''}</div>
   </div>`;
 }
@@ -9313,7 +9756,11 @@ function renderMeuDia() {
       É uma sugestão de foco — sua leitura do contexto continua valendo mais.
     </div>`;
 
-  page.innerHTML = filtros + blocoMissoes + strip + par + fazer + radar + legenda;
+  // Foco da semana: na visão própria, ou no Dia da equipe filtrado por consultor/analista
+  const fMd = normalizeMeuDiaFiltros();
+  const pessoaFoco = gestor ? (fMd.consultor || fMd.analista || '') : (state.currentUser?.name || '');
+  const blocoFoco = pessoaFoco ? _focoBloco(focoDaSemana(projetosVisiveis(), pessoaFoco), pessoaFoco, gestor) : '';
+  page.innerHTML = filtros + blocoFoco + blocoMissoes + strip + par + fazer + radar + legenda;
 }
 
 // ==================== MINHAS TAREFAS (drill-down: Projeto → Fase → Tarefas) ====================
@@ -9413,7 +9860,7 @@ function renderMinhasTarefasHierarquia(tabsHTML) {
       .filter(t => taskPertenceAoUsuario(t, nome))
       .map(t => ({ ...t, _pId: p.id, _pNome: p.nome, _pCliente: p.cliente }));
     const filtradas = minhas.filter(t =>
-      (!fStatus || t.status === fStatus) && (!fFase || t.fase === fFase)
+      (!fStatus || t.status === fStatus) && (!fFase || t.fase === fFase) && (!state.mtSoMissao || _tarefaNaMissao(p, t))
     );
     return { p, minhas, filtradas };
   }).filter(x => x.minhas.length > 0);
@@ -9449,7 +9896,7 @@ function renderMinhasTarefasHierarquia(tabsHTML) {
           onchange="toggleTaskMT('${t._pId}','${t.id}',this.checked)">
         <div style="cursor:pointer;min-width:0" onclick="abrirTarefa('${t._pId}','${t.id}')">
           <div style="font-size:13px;font-weight:600;color:var(--gray-900);${t.status==='concluida'?'text-decoration:line-through;color:var(--gray-400)':''};margin-bottom:4px;line-height:1.35">
-            ${t.tarefa} ${helpIconHTML(t)}
+            ${t.tarefa} ${helpIconHTML(t)}${(() => { const pp = state.projetos.find(x => x.id === t._pId); return pp && _tarefaNaMissao(pp, t) ? ' <span class="badge" style="background:#dbeafe;color:#1e40af;font-size:9.5px" title="Faz parte da missão da semana">Missão</span>' : ''; })()}
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
             <span class="badge" style="background:${tc}18;color:${tc};font-size:10px">${t.tema}</span>
@@ -9628,7 +10075,8 @@ function renderMinhasTarefasHierarquia(tabsHTML) {
         <option value="">Todas as fases</option>
         ${fasesGlobais.map(f=>`<option value="${f}" ${fFase===f?'selected':''}>${f}</option>`).join('')}
       </select>
-      ${(fStatus||fFase) ? `<button class="btn btn-ghost btn-sm" onclick="state.mtFiltroStatus='';state.mtFiltroFase='';renderMinhasTarefas()"><i class="ti ti-x"></i> Limpar filtros</button>` : ''}
+      <button class="btn ${state.mtSoMissao ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="state.mtSoMissao=!state.mtSoMissao;renderMinhasTarefas()"><i class="ti ti-target"></i> Só missão da semana</button>
+      ${(fStatus||fFase||state.mtSoMissao) ? `<button class="btn btn-ghost btn-sm" onclick="state.mtFiltroStatus='';state.mtFiltroFase='';state.mtSoMissao=false;renderMinhasTarefas()"><i class="ti ti-x"></i> Limpar filtros</button>` : ''}
       <div style="flex:1"></div>
       <span style="font-size:12px;color:var(--gray-500)">Agrupar por:</span>
       <select class="filter-select" onchange="mtSetAgrupar(this.value)">
@@ -9654,6 +10102,7 @@ function toggleTaskMT(pId, tId, checked) {
 }
 
 function mudarStatusMT(pId, tId, status) {
+  if (_bloquearPeloDialogo(pId, tId, status, () => renderMinhasTarefas())) return;
   const p = state.projetos.find(x => x.id === pId);
   const t = p?.tasks?.find(x => x.id === tId);
   if (t) { aplicarStatusTarefa(t, status); saveState(); persistirTarefa(pId, t); renderMinhasTarefas(); renderSidebar(); document.getElementById('nav-minhas-tarefas')?.classList.add('active'); }
@@ -9925,6 +10374,7 @@ function renderMyTasksDueTable(items) {
 
 // Ações da aba por vencimento (reutilizam a lógica de status existente)
 function updateTaskStatusFromDueView(pId, tId, status) {
+  if (_bloquearPeloDialogo(pId, tId, status, () => renderMinhasTarefas())) return;
   const p = state.projetos.find(x => x.id === pId);
   const t = p?.tasks?.find(x => x.id === tId);
   if (!t) return;
@@ -11681,6 +12131,1176 @@ function openModal(html, large) {
 }
 function closeModal() { document.getElementById('modal-overlay').classList.add('hidden'); }
 function closeModalOnOverlay(e) { if (e.target === document.getElementById('modal-overlay')) closeModal(); }
+
+// ==================== CENTRAL DO TECH LEAD (Beta) ====================
+// Tela do gestor: pendências (bloqueadas, atrasadas, sem movimento) por macro ou por tarefa,
+// Pauta de sexta (missão da semana ligada às tarefas: macro / bloqueio / compromisso,
+// confirmação do tech lead e da PMO, aprovação) e qualidade do registro.
+// Grava nas tabelas tasks (status e bloqueio) e weekly_missions (missão). Módulo isolado
+// para não colidir com nomes do portal; CSS sob a classe .ctl.
+const CentralTL = (() => {
+'use strict';
+const CARGOS = ['Consultor','Analista','Cliente','Gestor'];
+const LIM = { parada: 5, goLiveJanela: 30, bloqAlta: 2, bloqCrit: 5 };
+const STATUS_TXT = { pendente:'Pendente', em_andamento:'Em andamento', concluida:'Concluída', bloqueada:'Bloqueada' };
+const T_MIN = { disc: 7, leit: 1, enc: 2, fech: 8, total: 90 };
+/* ---------- temporizador da Pauta de sexta (só neste navegador; não grava) ---------- */
+const TMR = { ativo: null, inicio: 0, usado: new Map(), lim: new Map(), nome: new Map(), ordem: [], tick: null };
+const tmrUsado = pid => (TMR.usado.get(pid) || 0) + (TMR.ativo === pid ? Date.now() - TMR.inicio : 0);
+const tmrTotal = () => [...new Set([...TMR.usado.keys(), ...(TMR.ativo ? [TMR.ativo] : [])])].reduce((a, pid) => a + tmrUsado(pid), 0);
+function fmtT(ms){ const s = Math.floor(Math.abs(ms) / 1000); return (ms < 0 ? '+' : '') + String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+function tmrClasse(pid){ const r = (TMR.lim.get(pid) || 0) - tmrUsado(pid); return r < 0 ? 'estourou' : r <= 60000 ? 'fim' : ''; }
+function tmrHtml(pid, min){
+  TMR.lim.set(pid, min * 60000);
+  const at = TMR.ativo === pid, usado = tmrUsado(pid), r = min * 60000 - usado;
+  return `<span class="tmr ${tmrClasse(pid)} ${at ? 'rodando' : ''}" data-tmr="${esc(pid)}" title="Tempo restante da discussão (${min} min). Com + na frente: tempo que passou do previsto.">${fmtT(r < 0 ? r : r + 999)}</span>
+    <button type="button" class="sm ${at ? 'pri' : ''}" data-act="tmr" data-pid="${esc(pid)}">${at ? 'Pausar' : usado ? 'Continuar' : 'Iniciar'}</button>`;
+}
+function tmrPausar(){ if (TMR.ativo){ TMR.usado.set(TMR.ativo, tmrUsado(TMR.ativo)); TMR.ativo = null; } if (TMR.tick){ clearInterval(TMR.tick); TMR.tick = null; } }
+function tmrIniciar(pid){
+  tmrPausar(); TMR.ativo = pid; TMR.inicio = Date.now(); if (!TMR.usado.has(pid)) TMR.usado.set(pid, 0);
+  TMR.tick = setInterval(tmrAtualizar, 1000);
+}
+function tmrAtualizar(){
+  if (!document.getElementById('ctl-abaPauta')) return;
+  document.querySelectorAll('#ctl-abaPauta [data-tmr]').forEach(el => {
+    const pid = el.dataset.tmr, r = (TMR.lim.get(pid) || 0) - tmrUsado(pid), c = tmrClasse(pid);
+    el.textContent = fmtT(r < 0 ? r : r + 999);
+    el.classList.toggle('fim', c === 'fim'); el.classList.toggle('estourou', c === 'estourou');
+    el.closest('.pt-card')?.classList.toggle('tmr-estourou', TMR.ativo === pid && c === 'estourou');
+  });
+  const tot = document.getElementById('ctl-tmrTotal'); if (tot) tot.textContent = fmtT(tmrTotal());
+  const bar = document.getElementById('ctl-tmrBar'); if (bar){ const t = tmrTotal(), pc = Math.min(100, Math.round(100 * t / (T_MIN.total * 60000))); bar.style.width = pc + '%'; bar.style.background = t > T_MIN.total * 60000 ? 'var(--danger)' : 'var(--teal)'; }
+}
+
+
+/* ---------- utilidades ---------- */
+const q = id => document.getElementById('ctl-' + id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nomes = v => listaPessoas(v).filter(x => x.toLowerCase() !== 'null');
+const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+function dataSP(iso){
+  if (!iso) return null;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
+  const d = new Date(iso); if (isNaN(d)) return null;
+  return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+}
+const toD = s => { const [y,m,d] = s.split('-').map(Number); return new Date(Date.UTC(y,m-1,d)); };
+const fromD = d => d.toISOString().slice(0,10);
+const fmtD = s => { if (!s) return '—'; const [y,m,d] = String(s).slice(0,10).split('-'); return `${d}/${m}/${y}`; };
+const fmtC = s => { if (!s) return '—'; const [,m,d] = String(s).slice(0,10).split('-'); return `${d}/${m}`; };
+function pascoa(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(Date.UTC(y,mo-1,da));}
+const _fer = {};
+function feriados(y){
+  if (_fer[y]) return _fer[y];
+  const s = new Set(['01-01','04-21','05-01','09-07','10-12','11-02','11-15','11-20','12-25'].map(x=>`${y}-${x}`));
+  const p = pascoa(y), add = n => { const d = new Date(p); d.setUTCDate(d.getUTCDate()+n); s.add(fromD(d)); };
+  add(-48); add(-47); add(-2); add(60);
+  return (_fer[y] = s);
+}
+const util = s => { const d = toD(s), w = d.getUTCDay(); return w !== 0 && w !== 6 && !feriados(d.getUTCFullYear()).has(s); };
+function diasUteis(de, ate){
+  if (!de || !ate || de === ate) return 0;
+  const sinal = de < ate ? 1 : -1; const [a,b] = sinal > 0 ? [de,ate] : [ate,de];
+  let n = 0; const d = toD(a);
+  for (let i = 0; i < 4000; i++){ d.setUTCDate(d.getUTCDate()+1); const s = fromD(d); if (s > b) break; if (util(s)) n++; }
+  return n * sinal;
+}
+const diasCorridos = (de, ate) => Math.round((toD(ate) - toD(de)) / 864e5);
+function distintos(l){ const m = new Map(); l.forEach(v => { if (v) m.set(v, (m.get(v)||0)+1); }); return [...m].sort((a,b)=>b[1]-a[1]); }
+function hashTxt(s){ let h = 5381; for (const c of String(s)) h = ((h << 5) + h + c.charCodeAt(0)) | 0; return (h >>> 0).toString(36); }
+const ICONES = {"alvo":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>","lista":"<path d=\"M9 6h11M9 12h11M9 18h11M5 6v.01M5 12v.01M5 18v.01\"/>","alerta":"<path d=\"M12 9v4M12 17v.01\"/><path d=\"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/>","cadeado":"<rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 0 1 8 0v4\"/>","seta":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12h8M13 9l3 3-3 3\"/>","relogio":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>","pausa":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M10 9v6M14 9v6\"/>","foguete":"<path d=\"M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3-5a9 9 0 0 0 6-8a3 3 0 0 0-3-3a9 9 0 0 0-8 6a6 6 0 0 0-5 3\"/><path d=\"M7 14a6 6 0 0 0-3 6a6 6 0 0 0 6-3\"/><circle cx=\"15\" cy=\"9\" r=\"1\"/>"};
+const svgIc = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONES[n]||''}</svg>`;
+
+/* ---------- estado da tela (sobrevive aos redesenhos da sincronização) ---------- */
+let HOJE = null;
+const D = { projetos: [], porId: new Map(), tarefaPorId: new Map(), usuariosPorNome: new Map() };
+const F = { tl: '', pmo: '', mod: '', pessoa: '', busca: '', atrasos: true, visao: 'macro' };
+let filtroInicial = false;
+let ABA = 'monitor', FILTRO = 'todas', AGRUPAR = 'nenhum', SORT = { k: 'sev', dir: -1 };
+const COLAP = new Set(), EXP = new Set();
+let PAINEL = null, LINHAS = new Map();
+let PAUTA_MOD = 'Folha';
+const PT_OPEN = new Set(), PT_MAC = new Set();
+const ED = new Map();          // edição da missão por projeto (não salva)
+const SALVANDO = new Set();    // projetos com gravação de missão em andamento
+let EDIT = [];                 // tarefas do diálogo de atualização
+
+/* ---------- carga a partir do state do portal ---------- */
+function carregar(){
+  HOJE = dataSP(new Date().toISOString());
+  D.usuariosPorNome = new Map((state.users || []).map(u => [norm(u.name), u]));
+  D.porId = new Map(); D.tarefaPorId = new Map();
+  D.projetos = (state.projetos || []).filter(p => !p._demo).map(prepararProjeto);
+  D.projetos.forEach(P => { D.porId.set(P.id, P); P.tarefas.forEach(t => D.tarefaPorId.set(t.id, t)); });
+}
+function prepararProjeto(src){
+  const macroDe = new Map(), contMacro = {};
+  try {
+    mapaMacroTarefas(src).forEach((ts, mid) => {
+      ts.forEach(t => macroDe.set(t.id, mid));
+      contMacro[mid] = [ts.length, ts.filter(t => t.status === 'concluida').length];
+    });
+  } catch (e) { /* projeto sem cronograma */ }
+  const P = {
+    id: src.id, nome: src.nome || '', cliente: src.cliente && src.cliente !== '—' ? src.cliente : '',
+    modulos: src.modulos || [], templateId: src.templateId, goLive: src.goLive || null, dataInicio: src.dataInicio || null,
+    tl: nomes(src.techLead), cons: nomes(src.consultor), anal: nomes(src.analista), pmo: nomes(src.analistaProjetos),
+    macros: (src.macroActivities || []).filter(Boolean).map(m => ({ id: m.id, nome: m.name || '(sem nome)', fase: m.phase || null, inicio: m.startDate || null, fim: m.endDate || null })),
+    contMacro, src, missoes: Array.isArray(src.missoes) ? src.missoes : []
+  };
+  P.tarefas = (src.tasks || []).map((t, i) => ({
+    id: t.id, tarefa: t.tarefa || '', fase: t.fase || '', responsavel: t.responsavel || '', status: t.status || 'pendente',
+    prazo: t.prazo || null, macro: macroDe.get(t.id) || t.macroActivityId || null, ordem: t._ordem ?? i,
+    goLiveMarker: t._goLiveMarker === true || isGoLiveMarkerTask(t),
+    bloqueioCom: t.bloqueioCom || '', bloqueioDesde: t.bloqueioDesde || null, bloqueioObs: t.bloqueioObs || '',
+    acao: t.bloqueioAcao || '', acaoResp: t.bloqueioAcaoResp || '', acaoPrazo: t.bloqueioAcaoPrazo || null,
+    comentario: t.comentario || '', alteradoEm: t.alteradoEm || null, alteradoPor: t.alteradoPor || '',
+    atualizadoEm: t.atualizadoEm || null, concluidaEm: t.concluidaEm || null, proj: P, src: t
+  }));
+  P.tarefaPorId = new Map(P.tarefas.map(t => [t.id, t]));
+  P.riscos = getOpenProjectRisks(src).map(r => ({ titulo: r.title, impeditivo: !!r.goLiveBlocker, impacto: r.impact }));
+  const fu = _fuOrdenados(src)[0]; P.ultimoFollowUp = fu ? { em: fu.createdAt, texto: fu.texto } : null;
+  P.totalTarefas = P.tarefas.length; P.concluidas = P.tarefas.filter(t => t.status === 'concluida').length;
+  calcularProjeto(P);
+  const M = missaoAtiva(P), ids = new Set();
+  (M?.itens || []).forEach(it => (it.task_ids || []).forEach(id => ids.add(id)));
+  P.misTarefas = ids; P.misAprov = !!M?.aprovadaEm;
+  return P;
+}
+
+/* ---------- regras ---------- */
+function moduloDe(p){
+  const m = (p.modulos||[]).map(norm).join('|');
+  if (m.includes('folha')) return 'Folha';
+  if (m.includes('ponto')) return 'Ponto';
+  if (m.includes('rh')) return 'RH';
+  if (m.includes('customiz')) return 'Customização';
+  return ({tpl1:'Folha',tpl7:'Folha',tpl5:'Ponto',tpl6:'Ponto',tpl3:'RH',tpl8:'RH',tpl9:'RH',tpl4:'Customização'})[p.templateId] || '—';
+}
+function cargosDe(t){ return nomes(t.responsavel).map(c => CARGOS.find(x => norm(x) === norm(c)) || c); }
+function quemDe(t){
+  const p = t.proj, out = [];
+  cargosDe(t).forEach(c => {
+    if (c === 'Consultor') out.push(...(p.cons.length ? p.cons : ['Consultor (sem nome)']));
+    else if (c === 'Analista') out.push(...(p.anal.length ? p.anal : ['Analista (sem nome)']));
+    else if (c === 'Gestor') out.push(...(p.tl.length ? p.tl.map(n => n + ' (TL)') : ['Gestor']));
+    else out.push(c);
+  });
+  return [...new Set(out)];
+}
+function ultimaMov(t){ return dataSP(t.alteradoEm) || dataSP(t.atualizadoEm) || dataSP(t.concluidaEm) || dataSP(t.proj.src.criadoEm); }
+function itemDaFila(t, incluirAtrasos){
+  if (t.status === 'concluida') return null;
+  if (t.status === 'bloqueada'){
+    const base = t.bloqueioDesde || ultimaMov(t);
+    return { t, tipo:'bloq', rot:'Bloqueada', dias: Math.max(0, diasUteis(base, HOJE)), estimado: !t.bloqueioDesde, ordem: 0 };
+  }
+  if (incluirAtrasos && t.prazo && t.prazo < HOJE)
+    return { t, tipo:'atr', rot:'Atrasada', dias: Math.max(0, diasUteis(t.prazo, HOJE)), ordem: 1 };
+  if (t.status === 'em_andamento'){
+    const um = ultimaMov(t), dd = um ? diasUteis(um, HOJE) : 0;
+    if (dd >= LIM.parada) return { t, tipo:'par', rot:'Sem movimento', dias: dd, ordem: 2 };
+  }
+  return null;
+}
+function calcularProjeto(p){
+  p.pct = p.totalTarefas ? Math.round(100 * p.concluidas / p.totalTarefas) : 0;
+  const movs = p.tarefas.map(ultimaMov).filter(Boolean).sort();
+  p.ultMov = movs[movs.length-1] || null;
+  p.ultMovPor = p.tarefas.filter(t => ultimaMov(t) === p.ultMov).map(t => t.alteradoPor).find(Boolean) || null;
+  p.diasSemMov = p.ultMov ? diasUteis(p.ultMov, HOJE) : null;
+  p.goLiveDias = p.goLive ? diasCorridos(HOJE, p.goLive) : null;
+  const marco = p.tarefas.find(t => t.goLiveMarker);
+  p.goLiveConfirmado = marco ? marco.status === 'concluida' : false;
+  p.modulo = moduloDe(p);
+}
+function situacao(p){
+  const ab = p.tarefas.filter(t => t.status !== 'concluida');
+  const bloq = ab.some(t => t.status === 'bloqueada');
+  const atr = ab.some(t => t.prazo && t.prazo < HOJE);
+  const impeditivo = p.riscos.some(r => r.impeditivo);
+  const glVenc = p.goLive && p.goLive < HOJE && !p.goLiveConfirmado;
+  if (impeditivo || glVenc || (bloq && p.goLiveDias !== null && p.goLiveDias <= LIM.goLiveJanela)) return 'Crítico';
+  if (p.pct === 100) return 'Concluído';
+  if (bloq || atr || p.riscos.some(r => r.impacto === 'alto')) return 'Atenção';
+  if (p.dataInicio && p.dataInicio > HOJE && !p.tarefas.some(t => t.status !== 'pendente')) return 'Planejado';
+  return 'Em andamento';
+}
+const acaoDe = t => t.acao ? `${t.acao}${t.acaoResp ? ' · ' + t.acaoResp : ''}${t.acaoPrazo ? ' · até ' + fmtC(t.acaoPrazo) : ''}` : null;
+
+/* ---------- filtros ---------- */
+function opcoesFiltros(){
+  const tls = new Map(); let semTL = 0;
+  D.projetos.forEach(p => { if (!p.tl.length) semTL++; p.tl.forEach(n => tls.set(n, (tls.get(n)||0)+1)); });
+  const pmos = new Map(); let semPMO = 0;
+  D.projetos.forEach(p => { if (!p.pmo.length) semPMO++; p.pmo.forEach(n => pmos.set(n, (pmos.get(n)||0)+1)); });
+  const pes = new Set(); D.projetos.forEach(p => [...p.cons, ...p.anal].forEach(n => pes.add(n)));
+  const op = (v, t, sel) => `<option value="${esc(v)}" ${sel === v ? 'selected' : ''}>${esc(t)}</option>`;
+  return {
+    tl: op('', 'Todos os tech leads', F.tl) + [...tls].sort((a,b)=>a[0].localeCompare(b[0])).map(([n,c]) => op(n, `${n} (${c})`, F.tl)).join('') + op('__sem', `Sem tech lead (${semTL})`, F.tl),
+    pmo: op('', 'Todos', F.pmo) + [...pmos].sort((a,b)=>a[0].localeCompare(b[0])).map(([n,c]) => op(n, `${n} (${c})`, F.pmo)).join('') + op('__sem', `Sem PMO (${semPMO})`, F.pmo),
+    pessoa: op('', 'Todas as pessoas', F.pessoa) + [...pes].sort().map(n => op(n, n, F.pessoa)).join(''),
+    mod: ['', 'Folha', 'Ponto', 'RH', 'Customização'].map(m => op(m, m || 'Todos os módulos', F.mod)).join('')
+  };
+}
+function projetosFiltrados(){
+  const bu = norm(F.busca);
+  return D.projetos.filter(p =>
+    (!F.pmo || (F.pmo === '__sem' ? !p.pmo.length : p.pmo.some(n => norm(n) === norm(F.pmo)))) &&
+    (!F.tl || (F.tl === '__sem' ? !p.tl.length : p.tl.some(n => norm(n) === norm(F.tl)))) &&
+    (!F.mod || p.modulo === F.mod) &&
+    (!F.pessoa || [...p.cons, ...p.anal].includes(F.pessoa)) &&
+    (!bu || norm(p.nome).includes(bu) || norm(p.cliente).includes(bu) || p.tarefas.some(t => norm(t.tarefa).includes(bu)) || p.macros.some(m => norm(m.nome).includes(bu))));
+}
+function itensDoProjeto(p){
+  return p.tarefas.map(t => itemDaFila(t, F.atrasos)).filter(Boolean)
+    .sort((a,b) => a.ordem - b.ordem || b.dias - a.dias || (a.t.ordem??0) - (b.t.ordem??0));
+}
+const porMacro = () => F.visao === 'macro';
+function infoMacro(p, id){
+  if (!id) return { nome:'Sem macro vinculada', fase:null, inicio:null, fim:null, achou:false };
+  const m = p.macros.find(x => x.id === id);
+  return m ? { ...m, achou:true } : { nome:'Macro não localizada no cronograma', fase:null, inicio:null, fim:null, achou:false };
+}
+function agruparPorMacro(itens){
+  const g = new Map();
+  itens.forEach(i => { const p = i.t.proj, k = p.id + '|' + (i.t.macro || ''); if (!g.has(k)) g.set(k, { k, p, m: infoMacro(p, i.t.macro), itens: [] }); g.get(k).itens.push(i); });
+  return [...g.values()].map(x => {
+    x.itens.sort((a,b) => a.ordem - b.ordem || b.dias - a.dias || (a.t.ordem??0) - (b.t.ordem??0));
+    x.bloq = x.itens.filter(i => i.tipo==='bloq'); x.atr = x.itens.filter(i => i.tipo==='atr'); x.par = x.itens.filter(i => i.tipo==='par');
+    x.ordem = x.itens[0].ordem; x.max = Math.max(0, ...x.itens.filter(i => i.ordem === x.ordem).map(i => i.dias));
+    const mid = x.k.split('|')[1]; const c = mid ? x.p.contMacro[mid] : null;
+    x.cont = Array.isArray(c) ? { total: c[0], concl: c[1] } : null;
+    return x;
+  }).sort((a,b) => a.ordem - b.ordem || b.max - a.max);
+}
+
+/* ---------- central de monitoramento ---------- */
+const SEV_ORD = { crit: 4, alta: 3, media: 2, baixa: 1 };
+const SEV_TXT = { crit: 'Crítica', alta: 'Alta', media: 'Média', baixa: 'Baixa' };
+const TIPO_TXT = { bloq: 'Bloqueada', atr: 'Atrasada', par: 'Sem movimento' };
+function grupoDeItem(i){
+  const p = i.t.proj;
+  return { k: p.id + '|t|' + i.t.id, p, m: infoMacro(p, i.t.macro), itens: [i], unica: true,
+    bloq: i.tipo === 'bloq' ? [i] : [], atr: i.tipo === 'atr' ? [i] : [], par: i.tipo === 'par' ? [i] : [],
+    max: i.dias, ordem: i.ordem, cont: null };
+}
+function enriquecer(g){
+  g.tipo = g.bloq.length ? 'bloq' : g.atr.length ? 'atr' : 'par';
+  const gl = g.p.goLiveDias, glPerto = gl !== null && gl <= LIM.goLiveJanela && !g.p.goLiveConfirmado;
+  if (g.tipo === 'bloq') g.sev = (g.max >= LIM.bloqCrit || glPerto) ? 'crit' : g.max >= LIM.bloqAlta ? 'alta' : 'media';
+  else if (g.tipo === 'atr') g.sev = g.max >= 10 ? 'alta' : 'media';
+  else g.sev = 'baixa';
+  g.semAcao = g.bloq.filter(i => !i.t.acao).length;
+  g.glPerto = glPerto;
+  g.nMis = g.itens.filter(i => g.p.misTarefas.has(i.t.id)).length;
+  g.misAprov = g.nMis > 0 && g.p.misAprov;
+  if (g.tipo === 'bloq' && g.bloq.some(i => g.p.misTarefas.has(i.t.id)) && g.misAprov) g.sev = 'crit';
+  g.titulo = g.unica ? g.itens[0].t.tarefa : g.m.nome;
+  g.fase = g.m.fase || g.itens[0].t.fase || '';
+  return g;
+}
+function casaBusca(g){
+  const bu = norm(F.busca); if (!bu) return true;
+  return norm(g.p.nome).includes(bu) || norm(g.p.cliente).includes(bu) || norm(g.m.nome).includes(bu) || g.itens.some(i => norm(i.t.tarefa).includes(bu));
+}
+function montarLinhas(ps){
+  const itens = ps.flatMap(itensDoProjeto);
+  const linhas = (porMacro() ? agruparPorMacro(itens) : itens.map(grupoDeItem)).map(enriquecer).filter(casaBusca);
+  LINHAS = new Map(linhas.map(g => [g.k, g]));
+  return linhas;
+}
+const FILTROS = [
+  { id:'todas',   t:'Pendências',          ic:'lista',   bg:'#e3f6f9', cor:'#138496', f:() => true, s:l => `${l.reduce((a,g)=>a+g.itens.length,0)} tarefas · ${new Set(l.map(g=>g.p.id)).size} projetos` },
+  { id:'crit',    t:'Críticas',            ic:'alerta',  bg:'#fee2e2', cor:'#dc2626', f:g => g.sev === 'crit', s:l => `${new Set(l.map(g=>g.p.id)).size} projetos` },
+  { id:'bloq',    t:'Bloqueadas',          ic:'cadeado', bg:'#fee2e2', cor:'#dc2626', f:g => g.bloq.length, s:l => `${l.reduce((a,g)=>a+g.bloq.length,0)} tarefas` },
+  { id:'semacao', t:'Sem próxima ação',    ic:'seta',    bg:'#ffedd5', cor:'#ea580c', f:g => g.semAcao > 0, s:l => `${l.reduce((a,g)=>a+g.semAcao,0)} bloqueadas sem plano` },
+  { id:'atr',     t:'Atrasadas',           ic:'relogio', bg:'#fef3c7', cor:'#d97706', f:g => g.atr.length, s:l => `${l.reduce((a,g)=>a+g.atr.length,0)} tarefas` },
+  { id:'par',     t:'Sem movimento',       ic:'pausa',   bg:'#ede9fe', cor:'#7c3aed', f:g => g.par.length, s:() => `em andamento, ${LIM.parada}+ d.u.` },
+  { id:'missao',  t:'Na missão da semana', ic:'alvo',    bg:'#e3f6f9', cor:'#138496', f:g => g.nMis > 0, s:l => `${l.reduce((a,g)=>a+g.nMis,0)} tarefas · ${new Set(l.filter(g=>g.misAprov).map(g=>g.p.id)).size} missões aprovadas` },
+  { id:'golive',  t:'Go-live ≤ 30 dias',   ic:'foguete', bg:'#e8f0fe', cor:'#2e6ef7', f:g => g.glPerto, s:l => `${new Set(l.map(g=>g.p.id)).size} projetos (inclui vencidos)` },
+];
+function renderMonitor(linhas){
+  const unid = porMacro() ? 'macros' : 'tarefas';
+  q('monitor').innerHTML = FILTROS.map(f => { const l = linhas.filter(f.f);
+    return `<button type="button" class="cnt-box ${FILTRO === f.id ? 'on' : ''}" data-filtro="${f.id}" title="Filtrar a lista">
+      <span class="ico" style="background:${f.bg};color:${f.cor}">${svgIc(f.ic)}</span>
+      <span><div class="t">${esc(f.t)}${f.id === 'todas' ? ' (' + unid + ')' : ''}</div><div class="n num">${l.length}</div><div class="s">${esc(f.s(l))}</div></span></button>`; }).join('');
+}
+function heat(d){ const c = d >= 10 ? 'h3' : d >= 5 ? 'h2' : d >= 2 ? 'h1' : 'h0'; return `<span class="heat ${c} num">${d}<small>d.u.</small></span>`; }
+function lista(l, max){ return l.slice(0, max).map(([v, n]) => esc(v) + (n > 1 ? ` (${n})` : '')).join(' · ') + (l.length > max ? ` +${l.length - max}` : ''); }
+function quemAgeTxt(g){
+  if (g.bloq.length){
+    const o = distintos(g.bloq.map(i => i.t.bloqueioCom)), sem = g.bloq.filter(i => !i.t.bloqueioCom).length;
+    return { h: (o.length ? lista(o, 2) : '') + (sem ? `${o.length ? ' ' : ''}<span class="reg">${sem} sem origem</span>` : ''), t: o.map(x => x[0]).join(', ') };
+  }
+  const qq = [...new Set(g.itens.flatMap(i => quemDe(i.t)))];
+  return { h: qq.length ? esc(qq.slice(0, 2).join(', ')) + (qq.length > 2 ? ` +${qq.length - 2}` : '') : '<span class="reg">sem responsável</span>', t: qq.join(', ') };
+}
+function motivoTxt(g){
+  if (g.bloq.length){
+    const m = distintos(g.bloq.map(i => i.t.bloqueioObs.trim())), sem = g.bloq.filter(i => !i.t.bloqueioObs.trim()).length;
+    return { h: (m.length ? lista(m, 1) : '') + (sem ? `${m.length ? ' ' : ''}<span class="reg">${sem} sem motivo</span>` : ''), t: m.map(x => x[0]).join(' | ') };
+  }
+  if (g.tipo === 'atr'){ const pz = g.atr.map(i => i.t.prazo).sort()[0]; return { h: `Prazo ${fmtD(pz)}${g.atr.length > 1 ? ' (o mais antigo)' : ''}`, t: '' }; }
+  const um = g.par.map(i => ultimaMov(i.t)).sort()[0]; return { h: `<span class="muted">Sem alteração desde ${fmtD(um)}</span>`, t: '' };
+}
+function acaoTxt(g){
+  if (!g.bloq.length) return { h: '<span class="muted">—</span>', t: '' };
+  const a = distintos(g.bloq.map(i => acaoDe(i.t)));
+  return { h: (a.length ? lista(a, 1) : '') + (g.semAcao ? `${a.length ? ' ' : ''}<span class="reg">registrar${g.bloq.length > 1 ? ' (' + g.semAcao + ')' : ''}</span>` : ''), t: a.map(x => x[0]).join(' | ') };
+}
+function goLiveTxt(p){
+  if (!p.goLive) return '<span class="reg">sem data</span>';
+  const d = p.goLiveDias;
+  const s = p.goLiveConfirmado ? '<span class="gl-p">ok</span>' : d < 0 ? `<span class="gl-p gl-v">vencido</span>` : `<span class="gl-p ${d <= LIM.goLiveJanela ? 'gl-q' : ''}">${d}d</span>`;
+  return `<span class="num">${fmtC(p.goLive)}</span>${s}`;
+}
+function volTxt(g){
+  if (g.unica) return '<span class="muted">1 tarefa</span>';
+  return `<span class="vol">${g.bloq.length ? `<span class="b" title="bloqueadas">${g.bloq.length} bloq</span>` : ''}${g.atr.length ? `<span class="a" title="atrasadas">${g.atr.length} atr</span>` : ''}${g.par.length ? `<span class="p" title="sem movimento">${g.par.length} parada</span>` : ''}</span>${g.cont ? `<span class="muted num" style="font-size:11px;margin-left:5px" title="concluídas / total da macro">${g.cont.concl}/${g.cont.total}</span>` : ''}`;
+}
+const COLS = `<colgroup><col style="width:5px"><col style="width:70px"><col style="width:100px"><col style="width:13%"><col style="width:19%"><col style="width:126px"><col style="width:12%"><col style="width:15%"><col style="width:14%"><col style="width:86px"><col style="width:204px"></colgroup>`;
+function cabTabela(){
+  const th = (k, t) => k ? `<th data-sort="${k}">${t}${SORT.k === k ? ` <span class="ord">${SORT.dir < 0 ? '▼' : '▲'}</span>` : ''}</th>` : `<th>${t}</th>`;
+  return `${COLS}<thead><tr><th></th>${th('dias','Parada')}${th('sev','Situação')}${th('cliente','Cliente')}${th('item', porMacro() ? 'Macro' : 'Tarefa')}${th('','Volume')}${th('quem','Quem age')}${th('','Motivo / detalhe')}${th('','Próxima ação')}${th('golive','Go-live')}<th></th></tr></thead>`;
+}
+function linhaHtml(g, noProjeto){
+  const qa = quemAgeTxt(g), m = motivoTxt(g), a = acaoTxt(g), sel = PAINEL?.tipo === 'linha' && PAINEL.k === g.k;
+  const exp = !g.unica && EXP.has(g.k);
+  const acoes = (g.unica ? `<button type="button" class="sm" data-atu="${esc(g.itens[0].t.id)}">Atualizar</button>`
+    : `<button type="button" class="sm" data-exp="${esc(g.k)}">${exp ? 'Ocultar' : 'Tarefas'} (${g.itens.length})</button>`)
+    + `<button type="button" class="sm" data-abrir="${esc(g.k)}">Detalhes</button>`;
+  let h = `<tr class="lin ${sel ? 'sel' : ''}" data-linha="${esc(g.k)}">
+    <td class="sv sv-${g.sev}" title="Severidade ${SEV_TXT[g.sev]}"></td>
+    <td>${heat(g.max)}</td>
+    <td><span class="tipo ${g.tipo}">${TIPO_TXT[g.tipo]}</span></td>
+    ${noProjeto ? '<td class="rep"></td>' : `<td title="${esc(g.p.nome)}"><span class="cli">${esc(g.p.cliente || g.p.nome)}</span><span class="mod">${esc(g.p.modulo)}</span></td>`}
+    <td title="${esc(g.titulo + (g.fase ? ' · ' + g.fase : ''))}"><span class="it">${esc(g.titulo)}</span>${g.nMis ? `<span class="selo-m ${g.misAprov ? '' : 'rasc'}" title="${g.nMis} tarefa(s) na missão ${g.misAprov ? 'aprovada' : 'em rascunho'}">Missão</span>` : ''}<span class="it-f">${esc(String(g.fase).replace(/^Fase \d+ - /, ''))}</span></td>
+    <td>${volTxt(g)}</td>
+    <td title="${esc(qa.t)}">${qa.h}</td>
+    <td title="${esc(m.t)}">${m.h}</td>
+    <td title="${esc(a.t)}">${a.h}</td>
+    <td>${noProjeto ? '' : goLiveTxt(g.p)}</td>
+    <td class="ac">${acoes}</td></tr>`;
+  if (exp) h += g.itens.map(microHtml).join('');
+  return h;
+}
+function microHtml(i){
+  const t = i.t, bloq = i.tipo === 'bloq';
+  const quem = bloq ? (t.bloqueioCom ? esc(t.bloqueioCom) : '<span class="reg">sem origem</span>') : esc(quemDe(t).join(', ') || '—');
+  const mot = bloq ? (t.bloqueioObs.trim() ? esc(t.bloqueioObs) : '<span class="reg">sem motivo</span>')
+    : i.tipo === 'atr' ? `Prazo ${fmtD(t.prazo)}` : `<span class="muted">Sem alteração desde ${fmtD(ultimaMov(t))}</span>`;
+  const ac = bloq ? (t.acao ? esc(acaoDe(t)) : '<span class="reg">registrar</span>') : '<span class="muted">—</span>';
+  return `<tr class="micro">
+    <td class="sv"></td><td>${heat(i.dias)}</td><td><span class="tipo ${i.tipo}">${i.rot}</span></td><td class="muted">${esc(quemDe(t).join(', '))}</td>
+    <td class="it-c" title="${esc(t.tarefa)}"><span class="tar">${esc(t.tarefa)}</span></td>
+    <td class="muted">${STATUS_TXT[t.status] || t.status}</td><td>${quem}</td><td title="${esc(t.bloqueioObs)}">${mot}</td><td>${ac}</td><td></td>
+    <td class="ac"><button type="button" class="sm" data-atu="${esc(t.id)}">Atualizar</button></td></tr>`;
+}
+function ordenar(linhas){
+  const cmp = {
+    sev:     (a, b) => (SEV_ORD[a.sev] - SEV_ORD[b.sev]) || (a.max - b.max),
+    dias:    (a, b) => (a.max - b.max) || (SEV_ORD[a.sev] - SEV_ORD[b.sev]),
+    cliente: (a, b) => String(a.p.cliente || a.p.nome).localeCompare(String(b.p.cliente || b.p.nome)),
+    item:    (a, b) => String(a.titulo).localeCompare(String(b.titulo)),
+    quem:    (a, b) => quemAgeTxt(a).t.localeCompare(quemAgeTxt(b).t),
+    golive:  (a, b) => String(a.p.goLive || '9999').localeCompare(String(b.p.goLive || '9999')),
+  }[SORT.k] || (() => 0);
+  return linhas.sort((a, b) => SORT.dir * cmp(a, b) || (SEV_ORD[b.sev] - SEV_ORD[a.sev]) || (b.max - a.max));
+}
+function cabGrupo(chave, ls, tipo, id){
+  const rec = COLAP.has(chave);
+  const pior = ls.reduce((m, g) => SEV_ORD[g.sev] > SEV_ORD[m] ? g.sev : m, 'baixa');
+  const maxD = Math.max(0, ...ls.map(g => g.max));
+  const nB = ls.reduce((a, g) => a + g.bloq.length, 0), nA = ls.reduce((a, g) => a + g.atr.length, 0), nP = ls.reduce((a, g) => a + g.par.length, 0);
+  const nT = ls.reduce((a, g) => a + g.itens.length, 0);
+  const bl = ls.flatMap(g => g.bloq);
+  const orig = distintos(bl.map(i => i.t.bloqueioCom)), semOrig = bl.filter(i => !i.t.bloqueioCom).length;
+  const mot = distintos(bl.map(i => i.t.bloqueioObs.trim())), semMot = bl.filter(i => !i.t.bloqueioObs.trim()).length;
+  const semAcao = ls.reduce((a, g) => a + g.semAcao, 0);
+  const projs = [...new Set(ls.map(g => g.p))];
+  let cSit, cCli, cGl;
+  if (tipo === 'projeto'){
+    const p = projs[0], sit = situacao(p);
+    cSit = `<span class="sit ${sit.split(' ')[0]}">${sit}</span>`;
+    cCli = `<span class="g-nm">${esc(p.cliente || p.nome)}</span><span class="mod">${esc(p.modulo)}</span>
+      <span class="g-sub"><b>TL</b> ${p.tl.length ? esc(p.tl.join(', ')) : '<span class="falta">—</span>'} · <b>PMO</b> ${p.pmo.length ? esc(p.pmo.join(', ')) : '<span class="falta">—</span>'}</span>`;
+    cGl = goLiveTxt(p);
+  } else {
+    const crit = projs.filter(p => situacao(p) === 'Crítico').length;
+    cSit = crit ? `<span class="sit Crítico">${crit} crítico${crit > 1 ? 's' : ''}</span>` : '<span class="muted">—</span>';
+    cCli = `<span class="g-nm">${id === '__sem' ? 'Sem tech lead' : esc(id)}</span><span class="g-sub">${projs.length} projeto${projs.length > 1 ? 's' : ''}</span>`;
+    const prox = projs.filter(p => p.goLive && !p.goLiveConfirmado && p.goLiveDias >= 0).sort((a, b) => a.goLiveDias - b.goLiveDias)[0];
+    cGl = prox ? `<span title="Go-live mais próximo">${goLiveTxt(prox)}</span>` : '<span class="muted">—</span>';
+  }
+  const unid = porMacro() ? 'macro' : 'tarefa';
+  const cIt = `<span class="g-nm" style="font-weight:600">${ls.length} ${unid}${ls.length > 1 ? 's' : ''}</span>${porMacro() ? `<span class="it-f">${nT} tarefas</span>` : ''}
+    ${tipo === 'projeto' ? `<span class="g-sub"><span class="mini"><i style="width:${projs[0].pct}%"></i></span> ${projs[0].pct}% concluído</span>` : ''}`;
+  const cVol = `<span class="vol">${nB ? `<span class="b">${nB} bloq</span>` : ''}${nA ? `<span class="a">${nA} atr</span>` : ''}${nP ? `<span class="p">${nP} parada</span>` : ''}</span>`;
+  const cQuem = bl.length ? (orig.length ? esc(orig.slice(0, 2).map(([v, n]) => v + (n > 1 ? ` (${n})` : '')).join(' · ')) + (orig.length > 2 ? ` +${orig.length - 2}` : '') : '') + (semOrig ? ` <span class="reg">${semOrig} sem origem</span>` : '') : '<span class="muted">—</span>';
+  const cMot = bl.length ? (mot.length ? `<span class="muted">${mot.length} motivo${mot.length > 1 ? 's' : ''}</span>` : '') + (semMot ? ` <span class="reg">${semMot} sem motivo</span>` : '') : '<span class="muted">—</span>';
+  const cAc = bl.length ? (semAcao ? `<span class="reg">${semAcao} a registrar</span>` : '<span class="muted">registradas</span>') : '<span class="muted">—</span>';
+  return `<tr class="grp">
+    <td class="sv sv-${pior}"></td><td>${heat(maxD)}</td><td>${cSit}</td>
+    <td title="${esc(tipo === 'projeto' ? projs[0].nome : '')}">${cCli}</td><td>${cIt}</td><td>${cVol}</td>
+    <td title="${esc(orig.map(x => x[0]).join(', '))}">${cQuem}</td>
+    <td title="${esc(mot.map(x => x[0]).join(' | '))}">${cMot}</td><td>${cAc}</td><td>${cGl}</td>
+    <td class="ac"><button type="button" class="sm" data-colap="${esc(chave)}">${rec ? 'Expandir' : 'Recolher'}</button>${tipo === 'projeto' ? `<button type="button" class="sm" data-proj="${esc(projs[0].id)}">Projeto</button>` : ''}</td></tr>`;
+}
+function renderLista(linhas){
+  const fAt = FILTROS.find(f => f.id === FILTRO) || FILTROS[0];
+  const vis = ordenar(linhas.filter(fAt.f));
+  q('cMon').textContent = vis.length;
+  const nT = vis.reduce((a, g) => a + g.itens.length, 0);
+  q('resumo').textContent = `${vis.length} ${porMacro() ? 'macros' : 'tarefas'}${porMacro() ? ` (${nT} tarefas)` : ''} · filtro: ${fAt.t} · referência ${fmtD(HOJE)}`;
+  let corpo = '';
+  if (!vis.length) corpo = `<tr><td colspan="11" class="vazio-lista">Nenhuma pendência neste recorte.</td></tr>`;
+  else if (AGRUPAR === 'nenhum') corpo = vis.map(g => linhaHtml(g, false)).join('');
+  else {
+    const grupos = new Map();
+    vis.forEach(g => {
+      const chaves = AGRUPAR === 'projeto' ? [g.p.id] : (g.p.tl.length ? g.p.tl : ['__sem']);
+      chaves.forEach(c => { if (!grupos.has(c)) grupos.set(c, []); grupos.get(c).push(g); });
+    });
+    const ordemG = [...grupos].sort((a, b) => Math.max(...b[1].map(g => SEV_ORD[g.sev] * 1000 + g.max)) - Math.max(...a[1].map(g => SEV_ORD[g.sev] * 1000 + g.max)));
+    corpo = ordemG.map(([c, ls]) => {
+      const k = AGRUPAR + ':' + c;
+      return cabGrupo(k, ls, AGRUPAR, c) + (COLAP.has(k) ? '' : ls.map(g => linhaHtml(g, AGRUPAR === 'projeto')).join(''));
+    }).join('');
+  }
+  q('tbl').innerHTML = cabTabela() + `<tbody>${corpo}</tbody>`;
+}
+
+/* ---------- painel lateral ---------- */
+function ctxProjetoHtml(p){
+  const sit = situacao(p), M = missaoAtiva(p), c = M ? cumprimento(p, M) : null;
+  return `<div class="pn-sec"><h4>Projeto</h4><div class="kv">
+    <span class="k">Situação</span><span><span class="sit ${sit.split(' ')[0]}">${sit}</span> · ${p.pct}% concluído (${p.concluidas}/${p.totalTarefas})</span>
+    <span class="k">Projeto</span><span>${esc(p.nome)}</span>
+    <span class="k">Tech lead</span><span>${p.tl.length ? esc(p.tl.join(', ')) : '<span class="falta">não definido</span>'}</span>
+    <span class="k">PMO</span><span>${p.pmo.length ? esc(p.pmo.join(', ')) : '<span class="falta">não definido</span>'}</span>
+    <span class="k">Consultor</span><span>${esc(p.cons.join(', ') || '—')}</span>
+    <span class="k">Analista</span><span>${esc(p.anal.join(', ') || '—')}</span>
+    <span class="k">Go-live</span><span>${p.goLive ? fmtD(p.goLive) : '—'} ${p.goLive ? (p.goLiveConfirmado ? '(confirmado)' : p.goLiveDias < 0 ? `<span class="falta">(vencido há ${-p.goLiveDias} dias)</span>` : `(em ${p.goLiveDias} dias)`) : ''}</span>
+    <span class="k">Última movimentação</span><span>${p.ultMov ? `${fmtD(p.ultMov)} · ${p.diasSemMov} d.u.${p.ultMovPor ? ' · ' + esc(p.ultMovPor) : ''}` : '—'}</span>
+    <span class="k">Missão da semana</span><span>${M ? `${fmtC(M.semanaRef)}: ${c.feitos}/${c.total} itens feitos${M.aprovadaEm ? ' · aprovada' : ''}` : 'nenhuma nesta semana'}</span>
+    <span class="k">Último follow-up</span><span>${p.ultimoFollowUp ? `${fmtD(dataSP(p.ultimoFollowUp.em))} · ${esc(p.ultimoFollowUp.texto)}` : 'nenhum'}</span>
+    <span class="k">Riscos abertos</span><span>${p.riscos.length ? p.riscos.map(r => esc(r.titulo) + (r.impeditivo ? ' <span class="falta">(impeditivo)</span>' : '')).join('; ') : 'nenhum'}</span>
+  </div></div>`;
+}
+function tarefaPainelHtml(i){
+  const t = i.t, bloq = i.tipo === 'bloq';
+  return `<div class="pn-t"><div class="tt"><span>${esc(t.tarefa)}</span><span class="tipo ${i.tipo}">${i.rot} · ${i.dias} d.u.</span></div>
+    <div class="ln"><b>Responsável:</b> ${esc(quemDe(t).join(', ') || '—')} · <b>Status:</b> ${STATUS_TXT[t.status] || t.status} · <b>Prazo:</b> ${fmtD(t.prazo)}</div>
+    ${bloq ? `<div class="ln"><b>Quem age:</b> ${t.bloqueioCom ? esc(t.bloqueioCom) : '<span class="falta">não informado</span>'} · <b>Desde:</b> ${t.bloqueioDesde ? fmtD(t.bloqueioDesde) : '<span class="falta">não informado</span>'}</div>
+      <div class="ln"><b>Motivo:</b> ${t.bloqueioObs.trim() ? esc(t.bloqueioObs) : '<span class="falta">não informado</span>'}</div>
+      <div class="ln"><b>Próxima ação:</b> ${t.acao ? esc(acaoDe(t)) : '<span class="falta">não registrada</span>'}</div>` : ''}
+    ${t.comentario ? `<div class="ln"><b>Comentário:</b> ${esc(t.comentario)}</div>` : ''}
+    <div class="ln" style="display:flex;justify-content:space-between;align-items:center"><span class="muted">Última alteração ${fmtD(ultimaMov(t))}${t.alteradoPor ? ' por ' + esc(t.alteradoPor) : ''}</span><button type="button" class="sm" data-atu="${esc(t.id)}">Atualizar</button></div></div>`;
+}
+function camadaPainel(){
+  let el = document.getElementById('ctl-painel');
+  if (!el){
+    el = document.createElement('aside');
+    el.className = 'ctl painel'; el.id = 'ctl-painel'; el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = `<div class="pn-h"><div><div class="t" id="ctl-pnTit"></div><div class="s" id="ctl-pnSub"></div></div><button type="button" data-fechar="1">Fechar</button></div>
+      <div class="pn-b" id="ctl-pnCorpo"></div><div class="pn-f" id="ctl-pnRodape"></div>`;
+    el.addEventListener('click', aoClicar);
+    document.body.appendChild(el);
+  }
+  return el;
+}
+function renderPainel(){
+  const el = camadaPainel();
+  if (!PAINEL || state.currentPage !== 'central-tl'){ el.classList.remove('aberto'); el.setAttribute('aria-hidden', 'true'); return; }
+  let tit, sub, corpo, rod = '';
+  if (PAINEL.tipo === 'linha'){
+    const g = LINHAS.get(PAINEL.k); if (!g){ PAINEL = null; return renderPainel(); }
+    tit = esc(g.titulo); sub = `${esc(g.p.cliente || g.p.nome)} · ${esc(g.fase || 'sem fase')}${!g.unica && (g.m.inicio || g.m.fim) ? ` · macro de ${fmtC(g.m.inicio)} a ${fmtC(g.m.fim)}` : ''}`;
+    corpo = `<div class="pn-sec"><h4>${g.unica ? 'Tarefa' : `Tarefas pendentes da macro (${g.itens.length})`}${g.cont ? ` · ${g.cont.concl}/${g.cont.total} concluídas na macro` : ''}</h4>${g.itens.map(tarefaPainelHtml).join('')}</div>` + ctxProjetoHtml(g.p);
+    if (!g.unica && g.bloq.length) rod = `<button type="button" class="pri" data-regmac="${esc(g.k)}">Registrar bloqueio da macro (${g.bloq.length})</button>`;
+    rod += `<button type="button" data-irproj="${esc(g.p.id)}">Abrir projeto</button>`;
+  } else {
+    const p = D.porId.get(PAINEL.pid); if (!p){ PAINEL = null; return renderPainel(); }
+    const ls = [...LINHAS.values()].filter(g => g.p === p);
+    tit = esc(p.cliente || p.nome); sub = `${esc(p.modulo)} · ${ls.length} ${porMacro() ? 'macros' : 'tarefas'} com pendência`;
+    corpo = ctxProjetoHtml(p) + `<div class="pn-sec"><h4>Pendências</h4>${ls.sort((a, b) => SEV_ORD[b.sev] - SEV_ORD[a.sev] || b.max - a.max).map(g => `<div class="pn-t"><div class="tt"><span>${esc(g.titulo)}</span><span class="tipo ${g.tipo}">${TIPO_TXT[g.tipo]} · ${g.max} d.u.</span></div><div class="ln">${volTxt(g)} <button type="button" class="lnk" data-abrir="${esc(g.k)}">Abrir</button></div></div>`).join('')}</div>`;
+    rod = `<button type="button" data-irproj="${esc(p.id)}">Abrir projeto</button>`;
+  }
+  q('pnTit').innerHTML = tit; q('pnSub').innerHTML = sub; q('pnCorpo').innerHTML = corpo; q('pnRodape').innerHTML = rod + '<button type="button" data-fechar="1">Fechar</button>';
+  el.classList.add('aberto'); el.setAttribute('aria-hidden', 'false');
+}
+function fecharPainel(){ PAINEL = null; const el = document.getElementById('ctl-painel'); if (el){ el.classList.remove('aberto'); el.setAttribute('aria-hidden', 'true'); } }
+
+/* ====================================================================
+   MISSÃO DA SEMANA LIGADA ÀS TAREFAS + PAUTA DE SEXTA (grava em weekly_missions)
+   Itens: macro (tarefas da macro com prazo até o fim da missão), bloqueio (bloqueadas
+   agrupadas por origem + motivo) e compromisso (combinado livre, não conta no percentual).
+   Macro e bloqueio são dados como feitos pelas próprias tarefas.
+   ==================================================================== */
+function sextaReuniao(){ const d = toD(HOJE), w = d.getUTCDay(); d.setUTCDate(d.getUTCDate() + ((5 - w + 7) % 7)); return fromD(d); }
+function fimMissao(){ const d = toD(sextaReuniao()); d.setUTCDate(d.getUTCDate() + 7); return fromD(d); }
+const ehEstruturado = it => it && (it.tipo === 'macro' || it.tipo === 'bloqueio');
+function missaoSalva(p){ return p.missoes.find(m => m.semanaRef === sextaReuniao()) || null; }
+function missaoAtiva(p){ return p.missoes.find(m => m.semanaRef === _ultimaSexta()) || null; }   // a que está valendo nesta semana
+function itemFeito(p, it){
+  if (ehEstruturado(it) && Array.isArray(it.task_ids) && it.task_ids.length){
+    const ts = it.task_ids.map(id => p.tarefaPorId.get(id)).filter(Boolean);
+    if (!ts.length) return !!it.feito;
+    return it.tipo === 'macro' ? ts.every(t => t.status === 'concluida') : ts.every(t => t.status !== 'bloqueada');
+  }
+  return !!it.feito;
+}
+function cumprimento(p, m){ const it = Array.isArray(m?.itens) ? m.itens : []; return { feitos: it.filter(x => itemFeito(p, x)).length, total: it.length, itens: it }; }
+function sugestoes(p){
+  const fim = fimMissao(), ab = p.tarefas.filter(t => t.status !== 'concluida' && !t.goLiveMarker);
+  const itens = [], adiados = [];
+  const gm = new Map();
+  ab.filter(t => t.status !== 'bloqueada' && t.prazo && t.prazo <= fim).forEach(t => { const k = t.macro || ''; if (!gm.has(k)) gm.set(k, []); gm.get(k).push(t); });
+  gm.forEach((ts, mid) => {
+    const info = infoMacro(p, mid || null);
+    itens.push({ id: 'mac:' + (mid || 'sem'), tipo: 'macro', texto: mid ? `Concluir ${info.nome}` : 'Concluir as tarefas sem macro vinculada',
+      prazo: fim, macro_id: mid || null, task_ids: ts.map(t => t.id), responsavel: [...new Set(ts.flatMap(quemDe))].join(', ') });
+  });
+  const gb = new Map();
+  ab.filter(t => t.status === 'bloqueada').forEach(t => {
+    if (t.acaoPrazo && t.acaoPrazo > fim){ adiados.push(t); return; }
+    const k = norm(t.bloqueioCom) + '|' + norm(t.bloqueioObs);
+    if (!gb.has(k)) gb.set(k, []); gb.get(k).push(t);
+  });
+  gb.forEach((ts, k) => {
+    const ac = distintos(ts.map(t => t.acao))[0]?.[0] || '', resp = distintos(ts.map(t => t.acaoResp))[0]?.[0] || '';
+    const mot = ts[0].bloqueioObs.trim(), pz = ts.map(t => t.acaoPrazo).filter(Boolean).sort()[0] || fim;
+    itens.push({ id: 'blq:' + hashTxt(k), tipo: 'bloqueio', texto: ac ? `${ac} (destrava: ${mot || 'bloqueio sem motivo'})` : `Destravar: ${mot || 'bloqueio sem motivo'}`,
+      motivo: mot, origem: ts[0].bloqueioCom || '', prazo: pz, macro_id: ts[0].macro || null, task_ids: ts.map(t => t.id),
+      responsavel: resp || ts[0].bloqueioCom || '' });
+  });
+  return { itens, adiados };
+}
+function edicao(p){
+  const M = missaoSalva(p), ver = M ? (M.updatedAt || M.createdAt || M.id) : '';
+  let e = ED.get(p.id);
+  if (!e || (!e.sujo && e.ver !== ver)){
+    e = { ver, sujo: false,
+      inc: M ? new Set(M.itens.filter(ehEstruturado).map(i => i.id)) : null,
+      comp: M ? M.itens.filter(i => !ehEstruturado(i)).map(i => ({ ...i, tipo: 'compromisso', legado: ehLegado(i) })) : [] };
+    ED.set(p.id, e);
+  }
+  return e;
+}
+function linhasRascunho(p){
+  const M = missaoSalva(p), e = edicao(p), { itens: sug, adiados } = sugestoes(p);
+  const porId = new Map();
+  (M ? M.itens.filter(ehEstruturado) : []).forEach(i => porId.set(i.id, { ...i, salvo: true }));
+  sug.forEach(s => { const x = porId.get(s.id); if (x) porId.set(s.id, { ...s, salvo: true, feito_em: x.feito_em || null }); else porId.set(s.id, { ...s, nova: !!M }); });
+  const linhas = [...porId.values()].map(x => ({ ...x, inc: e.inc ? e.inc.has(x.id) : true }));
+  linhas.sort((a, b) => (a.tipo === b.tipo ? 0 : a.tipo === 'bloqueio' ? -1 : 1) || String(a.texto).localeCompare(String(b.texto)));
+  return { linhas, adiados, M, e };
+}
+function itensParaGravar(p){
+  const { linhas, e } = linhasRascunho(p), agora = new Date().toISOString();
+  const limpar = it => {
+    const f = itemFeito(p, it);
+    const o = { id: it.id, tipo: it.tipo, texto: it.texto, prazo: it.prazo || null, macro_id: it.macro_id || null,
+      task_ids: it.task_ids || [], responsavel: it.responsavel || '', feito: f,
+      feito_em: f ? (it.feito_em || agora) : null, feito_por: f ? (it.feito_por || (ehEstruturado(it) ? 'pelas tarefas' : '')) : null };
+    if (it.motivo !== undefined) o.motivo = it.motivo;
+    if (it.origem !== undefined) o.origem = it.origem;
+    if (it.decisao) o.decisao = it.decisao;
+    return o;
+  };
+  return linhas.filter(l => l.inc).map(limpar).concat(e.comp.map(c => limpar({ ...c, tipo: 'compromisso', task_ids: c.task_ids || [] })));
+}
+async function salvarMissao(pid, extra){
+  const p = D.porId.get(pid); if (!p || SALVANDO.has(pid)) return false;
+  if (!isGestor()){ notificar('Apenas o gestor de projetos grava a missão.', 'erro'); return false; }
+  const M = missaoSalva(p), itens = itensParaGravar(p);
+  if (!itens.length && !M){ notificar('A missão está sem itens. Marque ao menos um item ou inclua um compromisso.', 'erro'); return false; }
+  const texto = itens.map(i => `${i.texto}${i.prazo ? ' até ' + fmtC(i.prazo) : ''}`).join('\n') || '(sem itens)';
+  const quem = state.currentUser?.name || '', agora = new Date().toISOString();
+  const row = { texto, itens, atualizado_por: quem, updated_at: agora, ...(extra || {}) };
+  SALVANDO.add(pid); render();
+  try {
+    let linha = null;
+    if (sbClient){
+      const r = M
+        ? await sbClient.from('weekly_missions').update(row).eq('id', M.id).select('*')
+        : await sbClient.from('weekly_missions').insert({ id: uid(), project_id: pid, semana_ref: sextaReuniao(), created_by: quem, ...row }).select('*');
+      if (r.error){ notificar('Não foi possível gravar a missão: ' + r.error.message, 'erro'); return false; }
+      if (!r.data || !r.data.length){ notificar('A missão não foi gravada no servidor (verifique suas permissões).', 'erro'); return false; }
+      linha = r.data[0];
+    } else {
+      linha = { ...(M ? { id: M.id, created_by: M.createdBy, created_at: M.createdAt } : { id: uid(), created_by: quem, created_at: agora }), project_id: pid, semana_ref: sextaReuniao(),
+        tl_ok_em: M?.tlOkEm || null, tl_ok_por: M?.tlOkPor || null, pmo_ok_em: M?.pmoOkEm || null, pmo_ok_por: M?.pmoOkPor || null, aprovada_em: M?.aprovadaEm || null, aprovada_por: M?.aprovadaPor || null, ...row };
+    }
+    const nova = _mapMissaoRow(linha), lst = Array.isArray(p.src.missoes) ? p.src.missoes : (p.src.missoes = []);
+    const ix = lst.findIndex(x => x.id === nova.id); if (ix >= 0) lst[ix] = nova; else lst.push(nova);
+    ED.delete(pid); saveState();
+    return true;
+  } finally { SALVANDO.delete(pid); render(); }
+}
+function classificar(p){
+  const ab = p.tarefas.filter(t => t.status !== 'concluida' && !t.goLiveMarker);
+  const bloq = ab.filter(t => t.status === 'bloqueada').length;
+  const atr = ab.filter(t => t.status !== 'bloqueada' && t.prazo && t.prazo < HOJE).length;
+  const reun = sextaReuniao();
+  const ant = p.missoes.filter(m => m.semanaRef < reun).sort((a, b) => String(b.semanaRef).localeCompare(String(a.semanaRef)))[0] || null;
+  const c = ant ? cumprimento(p, ant) : null;
+  const motivos = [], cadastro = [];
+  if (!p.tl.length) cadastro.push('sem tech lead');
+  if (!p.pmo.length) cadastro.push('sem PMO');
+  if (p.pct === 0 && p.goLive && diasCorridos(p.goLive, HOJE) > 365) return { bloco: 'fora', motivos: ['Go-live há mais de um ano e 0% concluído: verificar se é projeto de teste'], cadastro, bloq, atr, ant, c };
+  if (p.pct >= 90) return { bloco: 'enc', motivos: [p.goLive && p.goLive < HOJE && !p.goLiveConfirmado ? `Go-live de ${fmtD(p.goLive)} sem confirmação` : 'na reta final'], cadastro, bloq, atr, ant, c };
+  if (bloq) motivos.push(`${bloq} bloqueada${bloq > 1 ? 's' : ''}`);
+  if (c && c.total && c.feitos / c.total < 0.5) motivos.push(`missão anterior ${c.feitos}/${c.total}`);
+  if (p.goLive && !p.goLiveConfirmado && p.goLiveDias !== null && p.goLiveDias <= 15) motivos.push(p.goLiveDias < 0 ? 'Go-live vencido' : `Go-live em ${p.goLiveDias} dias`);
+  if (atr >= 10) motivos.push(`${atr} atrasadas`);
+  return { bloco: motivos.length ? 'disc' : 'leit', motivos, cadastro, bloq, atr, ant, c, risco: bloq * 2 + atr + (c && c.total ? (1 - c.feitos / c.total) * 20 : 0) };
+}
+function tagTarefa(t){
+  if (t.status === 'concluida') return '<span class="tipo ok">Concluída</span>';
+  if (t.status === 'bloqueada') return '<span class="tipo bloq">Bloqueada</span>';
+  if (t.prazo && t.prazo < HOJE) return '<span class="tipo atr">Atrasada</span>';
+  return '<span class="tipo sem">Da semana</span>';
+}
+function itemRascunhoHtml(p, l, travado){
+  const ts = (l.task_ids || []).map(id => p.tarefaPorId.get(id)).filter(Boolean);
+  const k = p.id + '|' + l.id, ab = PT_MAC.has(k), feito = l.salvo && itemFeito(p, l);
+  const nB = ts.filter(t => t.status === 'bloqueada').length, nA = ts.filter(t => t.status !== 'bloqueada' && t.status !== 'concluida' && t.prazo && t.prazo < HOJE).length;
+  const nC = ts.filter(t => t.status === 'concluida').length;
+  const tag = l.tipo === 'bloqueio' ? '<span class="tipo bloq">Bloqueio</span>' : '<span class="tipo mac">Macro</span>';
+  const info = l.tipo === 'macro' && l.macro_id ? infoMacro(p, l.macro_id) : null;
+  return `<div class="rm ${l.inc ? '' : 'fora'}"><div class="rm-h">
+      <input type="checkbox" data-act="inc" data-pid="${esc(p.id)}" data-iid="${esc(l.id)}" ${l.inc ? 'checked' : ''} ${travado ? 'disabled' : ''} title="Incluir na missão">
+      ${tag}<span class="rm-n" title="${esc(l.texto)}">${esc(l.texto)}</span>
+      ${info?.fase ? `<span class="it-f">${esc(String(info.fase).replace(/^Fase \d+ - /, ''))}</span>` : ''}
+      ${l.nova ? '<span class="nova-sug" title="Apareceu depois que a missão foi salva">nova sugestão</span>' : ''}
+      ${feito ? '<span class="tipo ok">Feito</span>' : ''}
+      <span class="vol">${nB ? `<span class="b">${nB} bloq</span>` : ''}${nA ? `<span class="a">${nA} atr</span>` : ''}</span>
+      <span class="rm-meta">${esc(l.responsavel || '—')} · ${prazoItemHtml(p, l, 'num')}${ts.length ? ` · ${nC}/${ts.length} concl.` : ''}</span>
+      ${ts.length ? `<button type="button" class="sm" data-act="vermac" data-k="${esc(k)}">${ab ? 'Ocultar' : 'Tarefas'} (${ts.length})</button>` : ''}</div>
+    ${ab ? `<div class="rm-t">${ts.map(t => `<div class="rt"><span class="rt-n" title="${esc(t.tarefa)}">${esc(t.tarefa)}</span>${tagTarefa(t)}<span class="muted">${esc(quemDe(t).join(', '))}</span><span class="muted num">${t.prazo ? 'cron. ' + fmtC(t.prazo) : 'sem prazo'}</span><button type="button" class="lnk" data-atu="${esc(t.id)}">Atualizar</button></div>`).join('')}</div>` : ''}</div>`;
+}
+function rascunhoHtml(p){
+  const { linhas, adiados, M, e } = linhasRascunho(p);
+  const travado = !!M?.aprovadaEm;
+  const bl = linhas.filter(l => l.tipo === 'bloqueio'), mc = linhas.filter(l => l.tipo === 'macro');
+  const comp = e.comp.map((c, i) => `<div class="rt nova">${c.legado ? '<span class="tipo leg" title="Escrito em texto no modelo antigo. Prefira incluir as tarefas acima e remover este item.">Texto livre</span>' : `<span class="tipo comp">${c.decisao ? 'Decisão' : 'Compromisso'}</span>`}<span class="rt-n" title="${esc(c.texto)}">${esc(c.texto)}</span>${tarefaLigadaHtml(p, c).replace('mi-m', 'muted')}
+      ${c.macro_id ? `<span class="it-f">${esc(infoMacro(p, c.macro_id).nome)}</span>` : ''}${c.feito ? '<span class="tipo ok">Feito</span>' : ''}
+      <span class="muted">${esc(c.responsavel || '—')}</span><span class="muted num">até ${fmtC(c.prazo)}</span>
+      ${travado ? '' : `<button type="button" class="lnk" data-act="rmcomp" data-pid="${esc(p.id)}" data-i="${i}">Remover</button>`}</div>`).join('');
+  const pessoas = [...new Set([...p.cons, ...p.anal, ...p.tl, ...p.pmo])];
+  const form = travado ? '' : `<div class="nova-f">
+      <input placeholder="Só o que está fora do cronograma (ex.: decisão da reunião, ação do cliente)" data-f="txt">
+      <select data-f="resp" title="Responsável">${pessoas.map(n => `<option>${esc(n)}</option>`).join('')}<option>Cliente</option></select>
+      <input type="date" data-f="data" value="${fimMissao()}" title="Prazo">
+      <select data-f="mac" title="Macro (opcional)"><option value="">Sem macro</option>${p.macros.map(m => `<option value="${esc(m.id)}">${esc(m.nome)}</option>`).join('')}</select>
+      <select data-f="tar" title="Tarefa do cronograma ligada (opcional): o compromisso aparece no Foco da semana de quem é responsável por ela"><option value="">Sem tarefa ligada</option>${p.tarefas.filter(t => t.status !== 'concluida' && !t.goLiveMarker).map(t => `<option value="${esc(t.id)}">${esc(t.tarefa.length > 60 ? t.tarefa.slice(0, 58) + '…' : t.tarefa)}${t.prazo ? ' · ' + fmtC(t.prazo) : ''}</option>`).join('')}</select>
+      <button type="button" class="sm" data-act="addcomp" data-pid="${esc(p.id)}">Incluir compromisso</button></div>`;
+  return (bl.length ? `<div class="pt-grp">Bloqueios a destravar (${bl.length})</div>${bl.map(l => itemRascunhoHtml(p, l, travado)).join('')}` : '')
+    + (mc.length ? `<div class="pt-grp">Macros com entrega até ${fmtC(fimMissao())} (${mc.length})</div>${mc.map(l => itemRascunhoHtml(p, l, travado)).join('')}` : '')
+    + (!bl.length && !mc.length ? '<div class="muted" style="padding:6px 0">Nenhuma tarefa atrasada, bloqueada ou com prazo até a próxima sexta.</div>' : '')
+    + (adiados.length ? `<div class="adiados">${adiados.length} tarefa(s) bloqueada(s) com próxima ação depois de ${fmtC(fimMissao())} ficaram fora (adiamento combinado).</div>` : '')
+    + `<div class="pt-grp">Compromissos (${e.comp.length})</div>` + comp + form;
+}
+function cartaoPauta(x){
+  const p = x.p, ab = PT_OPEN.has(p.id), sit = situacao(p);
+  const { linhas, M, e } = linhasRascunho(p);
+  const nInc = linhas.filter(l => l.inc).length + e.comp.length, salvando = SALVANDO.has(p.id);
+  const tlOk = !!M?.tlOkEm, pmoOk = !!M?.pmoOkEm, aprov = !!M?.aprovadaEm;
+  const st = salvando ? '<span class="badge badge-gray">Gravando…</span>'
+    : aprov ? '<span class="badge badge-green">Missão aprovada</span>'
+    : !M ? '<span class="badge badge-gray">Rascunho não salvo</span>'
+    : (tlOk && pmoOk) ? '<span class="badge badge-blue">Pronta para aprovar</span>'
+    : `<span class="badge badge-gray">Aguardando ${[!tlOk && 'tech lead', !pmoOk && 'PMO'].filter(Boolean).join(' e ')}</span>`;
+  const mot = x.motivos.map(s => `<span class="chip-r">${esc(s)}</span>`).join('') + x.cadastro.map(s => `<span class="chip-c">${esc(s)}</span>`).join('');
+  const meta = `<b>TL:</b> ${p.tl.length ? esc(p.tl.join(', ')) : '<span class="falta">—</span>'} · <b>PMO:</b> ${p.pmo.length ? esc(p.pmo.join(', ')) : '<span class="falta">—</span>'} · <b>Go-live:</b> ${goLiveTxt(p)} · <b>${p.pct}%</b>`;
+  let corpo = '';
+  if (ab){
+    const ant = x.ant ? `<div class="ant-h"><b>Missão de ${fmtC(x.ant.semanaRef)}:</b> ${x.c.feitos}/${x.c.total} cumpridos</div><ul class="ant">${x.c.itens.map(i => { const f = itemFeito(p, i); return `<li class="${f ? 'ok' : 'no'}">${f ? '✓' : '✗'} ${esc(i.texto)}</li>`; }).join('')}</ul>` : '<div class="muted">Sem missão registrada nas semanas anteriores.</div>';
+    const bls = p.tarefas.filter(t => t.status === 'bloqueada'), sa = bls.filter(t => !t.acao).length;
+    const porMac = distintos(bls.map(t => infoMacro(p, t.macro).nome));
+    const okPor = (em, por) => em ? `<span class="ok-por">${esc(por || '')} · ${fmtC(dataSP(em))}</span>` : '';
+    corpo = `<div class="pt-b">
+      <div class="pt-c1"><h4>Semana anterior</h4>${ant}
+        <h4 style="margin-top:12px">Bloqueios</h4>${bls.length ? `<div>${bls.length} tarefa(s) bloqueada(s) em ${porMac.length} macro(s)${sa ? ` · <span class="falta">${sa} sem próxima ação</span>` : ''}</div>
+          <ul class="ant">${porMac.slice(0, 5).map(([n, c]) => `<li>${esc(n)} · ${c} bloq</li>`).join('')}</ul>` : '<div class="muted">Nenhum.</div>'}</div>
+      <div class="pt-c2"><h4>Missão até ${fmtD(fimMissao())} <span class="muted" style="text-transform:none;letter-spacing:0">· rascunho: macros com tarefas até a próxima sexta, bloqueios agrupados por motivo e compromissos</span></h4>${rascunhoHtml(p)}</div>
+    </div>
+    <div class="pt-f">
+      <label class="chk"><input type="checkbox" data-act="tlok" data-pid="${esc(p.id)}" ${tlOk ? 'checked' : ''} ${aprov || salvando ? 'disabled' : ''}> Tech lead confirmou ${okPor(M?.tlOkEm, M?.tlOkPor)}</label>
+      <label class="chk"><input type="checkbox" data-act="pmook" data-pid="${esc(p.id)}" ${pmoOk ? 'checked' : ''} ${aprov || salvando ? 'disabled' : ''}> PMO validou ${okPor(M?.pmoOkEm, M?.pmoOkPor)}</label>
+      <span class="muted" style="margin-left:auto">${nInc} itens na missão${e.sujo ? ' · <b style="color:var(--warn)">alterações não salvas</b>' : ''}</span>
+      ${aprov ? `<span class="ok-por">Aprovada por ${esc(M.aprovadaPor || '—')} · ${fmtC(dataSP(M.aprovadaEm))}</span><button type="button" data-act="reabrir" data-pid="${esc(p.id)}" ${salvando ? 'disabled' : ''}>Reabrir</button>`
+        : `<button type="button" data-act="salvar" data-pid="${esc(p.id)}" ${(!M || e.sujo) && !salvando ? '' : 'disabled'}>Salvar rascunho</button>
+           <button type="button" class="pri" data-act="aprovar" data-pid="${esc(p.id)}" ${tlOk && pmoOk && !salvando ? '' : 'disabled title="Precisa da confirmação do tech lead e da PMO"'}>Aprovar missão</button>`}
+    </div>`;
+  }
+  return `<div class="pt-card ${ab ? 'aberto' : ''} ${TMR.ativo === p.id ? 'tmr-ativo' : ''}">
+    <div class="pt-h" data-act="abrir" data-pid="${esc(p.id)}">
+      <button type="button" class="sm" data-act="abrir" data-pid="${esc(p.id)}">${ab ? 'Fechar' : 'Abrir'}</button>
+      <div class="pt-tit"><div><span class="nm">${esc(p.cliente || p.nome)}</span><span class="mod">${esc(p.modulo)}</span> <span class="sit ${sit.split(' ')[0]}">${sit}</span> ${mot}</div><div class="mt">${meta}</div></div>
+      <div class="pt-dir">${st}<span class="tm">${x.bloco === 'disc' ? T_MIN.disc : T_MIN.leit} min</span>${tmrHtml(p.id, x.bloco === 'disc' ? T_MIN.disc : T_MIN.leit)}</div>
+    </div>${corpo}</div>`;
+}
+const DECISOES = [['golive', 'Confirmar Go-live e fechar pendências'], ['replanejar', 'Replanejar data'], ['encerrar', 'Encerrar projeto']];
+function cartaoEnc(x){
+  const p = x.p, M = missaoSalva(p), d = (M?.itens || []).find(i => i.decisao)?.decisao || null, salvando = SALVANDO.has(p.id);
+  return `<div class="pt-card enc ${TMR.ativo === p.id ? 'tmr-ativo' : ''}"><div class="pt-h">
+    <div class="pt-tit"><div><span class="nm">${esc(p.cliente || p.nome)}</span><span class="mod">${esc(p.modulo)}</span> <span class="chip-c">${esc(x.motivos[0])}</span>${x.cadastro.map(s => `<span class="chip-c">${esc(s)}</span>`).join('')}</div>
+      <div class="mt"><b>${p.pct}%</b> · ${p.totalTarefas - p.concluidas} tarefas abertas (${x.atr} atrasadas, ${x.bloq} bloqueadas) · última movimentação há ${p.diasSemMov ?? '—'} d.u. · <b>TL:</b> ${esc(p.tl.join(', ') || '—')} · <b>PMO:</b> ${esc(p.pmo.join(', ') || '—')}</div></div>
+    <div class="pt-dir"><div class="seg">${DECISOES.map(([k, t]) => `<button type="button" class="${d === k ? 'on' : ''}" data-act="dec" data-pid="${esc(p.id)}" data-v="${k}" ${salvando || M?.aprovadaEm ? 'disabled' : ''} title="Registra a decisão na missão da semana">${t}</button>`).join('')}</div><span class="tm">${T_MIN.enc} min</span>${tmrHtml(p.id, T_MIN.enc)}</div>
+  </div></div>`;
+}
+function renderPauta(){
+  const mod = PAUTA_MOD;
+  const ps = projetosFiltrados().filter(p => (!mod || p.modulo === mod) && p.pct < 100);
+  const cl = ps.map(p => ({ p, ...classificar(p) }));
+  const disc = cl.filter(x => x.bloco === 'disc').sort((a, b) => (b.risco || 0) - (a.risco || 0));
+  const leit = cl.filter(x => x.bloco === 'leit'), enc = cl.filter(x => x.bloco === 'enc'), fora = cl.filter(x => x.bloco === 'fora');
+  const tempo = disc.length * T_MIN.disc + leit.length * T_MIN.leit + enc.length * T_MIN.enc + T_MIN.fech;
+  const ms = [...disc, ...leit].map(x => missaoSalva(x.p));
+  const nTL = ms.filter(m => m?.tlOkEm).length, nPMO = ms.filter(m => m?.pmoOkEm).length, nAp = ms.filter(m => m?.aprovadaEm).length;
+  const pctT = Math.min(100, Math.round(100 * tempo / T_MIN.total));
+  const sec = (t, d, n, html) => `<div class="pt-sec"><div class="pt-sec-h"><h3>${t} <span class="cnt">${n}</span></h3><span class="muted">${d}</span></div>${html || '<div class="muted" style="padding:6px 2px">Nenhum projeto.</div>'}</div>`;
+  q('cPauta').textContent = disc.length + leit.length + enc.length;
+  TMR.ordem = [...disc, ...leit, ...enc].map(x => x.p.id);
+  [...disc, ...leit, ...enc].forEach(x => TMR.nome.set(x.p.id, x.p.cliente || x.p.nome));
+  const totMs = tmrTotal(), pcR = Math.min(100, Math.round(100 * totMs / (T_MIN.total * 60000)));
+  q('abaPauta').innerHTML = `
+    <div class="pt-top">
+      <div class="pt-k"><div class="t">Reunião</div><div class="n">${fmtD(sextaReuniao())}</div><div class="s">missão vale até ${fmtD(fimMissao())}</div></div>
+      <div class="pt-k"><div class="t">Projetos na pauta</div><div class="n">${disc.length + leit.length + enc.length}</div><div class="s">${disc.length} discutir · ${leit.length} leitura · ${enc.length} encerramento</div></div>
+      <div class="pt-k" style="min-width:230px"><div class="t">Tempo estimado</div><div class="n" style="color:${tempo > T_MIN.total ? 'var(--danger)' : 'var(--g900)'}">${tempo} <small>de ${T_MIN.total} min</small></div><div class="mini" style="width:100%;margin-top:6px"><i style="width:${pctT}%;background:${tempo > T_MIN.total ? 'var(--danger)' : 'var(--teal)'}"></i></div></div>
+      <div class="pt-k pt-crono" style="min-width:280px"><div class="t">Cronômetro da reunião</div>
+        <div class="n"><span id="ctl-tmrTotal" class="num">${fmtT(totMs)}</span> <small>de ${T_MIN.total} min</small></div>
+        <div class="mini" style="width:100%;margin-top:6px"><i id="ctl-tmrBar" style="width:${pcR}%;background:${totMs > T_MIN.total * 60000 ? 'var(--danger)' : 'var(--teal)'}"></i></div>
+        <div class="s">${TMR.ativo ? `Em discussão: <b>${esc(TMR.nome.get(TMR.ativo) || '')}</b>` : 'Nenhum projeto em discussão'}</div>
+        <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
+          <button type="button" class="sm pri" data-act="tmrprox">${TMR.ativo ? 'Próximo projeto' : (totMs ? 'Continuar pelo próximo' : 'Começar a reunião')}</button>
+          ${TMR.ativo ? '<button type="button" class="sm" data-act="tmrpausa">Pausar</button>' : ''}
+          ${totMs ? '<button type="button" class="sm" data-act="tmrzerar">Zerar tempos</button>' : ''}
+        </div></div>
+      <div class="pt-k"><div class="t">Preparação</div><div class="n">${nTL}/${ms.length} <small>TL</small> · ${nPMO}/${ms.length} <small>PMO</small></div><div class="s">${nAp} missões aprovadas</div></div>
+      <div class="pt-k"><span class="rot">Frente</span><select id="ctl-fPautaMod">${[['Folha','Folha'],['','Todas'],['Ponto','Ponto'],['RH','RH'],['Customização','Customização']].map(([v, t]) => `<option value="${v}" ${mod === v ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+    </div>
+    ${sec('Discutir', `${T_MIN.disc} min cada · roteiro: semana anterior → bloqueios → missão proposta → aprovar`, disc.length, disc.map(cartaoPauta).join(''))}
+    ${sec('Leitura rápida', `${T_MIN.leit} min cada · sem bloqueio, missão anterior em dia`, leit.length, leit.map(cartaoPauta).join(''))}
+    ${sec('Encerramento', `${T_MIN.enc} min cada · uma decisão por projeto (fica registrada na missão)`, enc.length, enc.map(cartaoEnc).join(''))}
+    ${fora.length ? sec('Fora da pauta', 'verificar cadastro', fora.length, fora.map(x => `<div class="pt-card"><div class="pt-h"><div class="pt-tit"><div><span class="nm">${esc(x.p.cliente || x.p.nome)}</span> <span class="chip-c">${esc(x.motivos[0])}</span></div></div></div></div>`).join('')) : ''}
+    <div class="pt-sec"><div class="pt-sec-h"><h3>Fechamento <span class="cnt">${T_MIN.fech} min</span></h3><span class="muted">pendências de cadastro</span></div>
+      <div class="muted">${cl.filter(x => x.cadastro.length).map(x => `${esc(x.p.cliente || x.p.nome)} (${x.cadastro.join(', ')})`).join(' · ') || 'Nenhuma.'}</div></div>`;
+}
+async function acaoPauta(el, e){
+  const act = el.dataset.act, pid = el.dataset.pid, p = pid && D.porId.get(pid);
+  const quem = state.currentUser?.name || '', agora = new Date().toISOString();
+  if (act === 'abrir'){ if (e.target.closest('.pt-b, .pt-f')) return; PT_OPEN.has(pid) ? PT_OPEN.delete(pid) : PT_OPEN.add(pid); render(); return; }
+  if (act === 'vermac'){ const k = el.dataset.k; PT_MAC.has(k) ? PT_MAC.delete(k) : PT_MAC.add(k); render(); return; }
+  if (act === 'tmr'){ e.stopPropagation(); if (TMR.ativo === pid) tmrPausar(); else { tmrIniciar(pid); PT_OPEN.add(pid); } render(); return; }
+  if (act === 'tmrpausa'){ tmrPausar(); render(); return; }
+  if (act === 'tmrzerar'){ if (!confirm('Zerar os tempos de todos os projetos desta pauta?')) return; tmrPausar(); TMR.usado.clear(); render(); return; }
+  if (act === 'tmrprox'){
+    const i = TMR.ativo ? TMR.ordem.indexOf(TMR.ativo) : -1;
+    const prox = TMR.ordem.slice(i + 1).find(id => !TMR.usado.get(id)) || TMR.ordem.slice(i + 1)[0];
+    if (TMR.ativo) PT_OPEN.delete(TMR.ativo);
+    if (!prox){ tmrPausar(); notificar('Fim da pauta: todos os projetos já passaram.', 'sucesso'); render(); return; }
+    tmrIniciar(prox); PT_OPEN.add(prox); render();
+    const alvo = [...document.querySelectorAll('#ctl-abaPauta [data-tmr]')].find(x => x.dataset.tmr === prox)?.closest('.pt-card');
+    if (alvo && alvo.scrollIntoView) alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+  if (!p) return;
+  const ed = edicao(p), M = missaoSalva(p);
+  if (act === 'inc'){
+    const { linhas } = linhasRascunho(p);
+    if (!ed.inc) ed.inc = new Set(linhas.map(l => l.id));
+    ed.inc.has(el.dataset.iid) ? ed.inc.delete(el.dataset.iid) : ed.inc.add(el.dataset.iid);
+    ed.sujo = true; render(); return;
+  }
+  if (act === 'addcomp'){
+    const f = el.closest('.nova-f'), txt = f.querySelector('[data-f=txt]').value.trim();
+    if (!txt){ f.querySelector('[data-f=txt]').focus(); return; }
+    const tid = f.querySelector('[data-f=tar]')?.value || '', tl = tid ? p.tarefaPorId.get(tid) : null;
+    ed.comp.push({ id: uid(), tipo: 'compromisso', texto: txt, responsavel: f.querySelector('[data-f=resp]').value, prazo: f.querySelector('[data-f=data]').value || fimMissao(),
+      macro_id: f.querySelector('[data-f=mac]').value || tl?.macro || null, task_ids: tl ? [tl.id] : [], feito: false, feito_em: null, feito_por: null });
+    ed.sujo = true; render(); return;
+  }
+  if (act === 'rmcomp'){ ed.comp.splice(+el.dataset.i, 1); ed.sujo = true; render(); return; }
+  if (act === 'salvar'){ if (await salvarMissao(pid)) notificar('Rascunho da missão salvo.', 'sucesso'); return; }
+  if (act === 'tlok'){ e.preventDefault(); await salvarMissao(pid, M?.tlOkEm ? { tl_ok_em: null, tl_ok_por: null } : { tl_ok_em: agora, tl_ok_por: quem }); return; }
+  if (act === 'pmook'){ e.preventDefault(); await salvarMissao(pid, M?.pmoOkEm ? { pmo_ok_em: null, pmo_ok_por: null } : { pmo_ok_em: agora, pmo_ok_por: quem }); return; }
+  if (act === 'aprovar'){ if (!(M?.tlOkEm && M?.pmoOkEm)) return; if (await salvarMissao(pid, { aprovada_em: agora, aprovada_por: quem })) notificar('Missão aprovada.', 'sucesso'); return; }
+  if (act === 'reabrir'){ if (await salvarMissao(pid, { aprovada_em: null, aprovada_por: null })) notificar('Missão reaberta para ajustes.', 'sucesso'); return; }
+  if (act === 'dec'){
+    const v = el.dataset.v, atual = ed.comp.find(c => c.decisao);
+    ed.comp = ed.comp.filter(c => !c.decisao);
+    if (!atual || atual.decisao !== v){
+      const rot = DECISOES.find(d => d[0] === v)[1];
+      ed.comp.push({ id: uid(), tipo: 'compromisso', decisao: v, texto: 'Decisão da reunião: ' + rot, responsavel: p.tl.join(', ') || quem, prazo: fimMissao(), macro_id: null, feito: false, feito_em: null, feito_por: null });
+    }
+    ed.sujo = true;
+    if (!ed.inc && !M) ed.inc = new Set();   // encerramento: grava só a decisão, sem o rascunho automático
+    await salvarMissao(pid); return;
+  }
+}
+
+/* ---------- aba Missão da semana: acompanhamento contínuo do que foi acordado na sexta ---------- */
+let MIS_F = 'abertos';            // abertos | risco | todos
+const MIS_EXP = new Set();        // itens com tarefas abertas (projeto|item)
+const SIT_IT = { atrasado: ['Atrasado', 'bloq', 0], risco: ['Em risco', 'atr', 1], emdia: ['Em dia', 'sem', 2], feito: ['Feito', 'ok', 3] };
+// Macro e bloqueio usam as datas do cronograma: macro = prazo das tarefas abertas; bloqueio = prazo da próxima ação
+// (ou da tarefa) das que seguem bloqueadas. Compromisso usa a própria data.
+function datasItem(p, it){
+  if (it.tipo !== 'macro' && it.tipo !== 'bloqueio') return null;
+  const ts = (it.task_ids || []).map(id => p.tarefaPorId.get(id)).filter(Boolean)
+    .filter(t => it.tipo === 'macro' ? t.status !== 'concluida' : t.status === 'bloqueada');
+  const ds = ts.map(t => it.tipo === 'bloqueio' ? (t.acaoPrazo || t.prazo) : t.prazo).filter(Boolean).sort();
+  return ds.length ? { prox: ds[0], ult: ds[ds.length - 1], atr: ds.filter(d => d < HOJE).length } : null;
+}
+function prazoRefItem(p, it){ const d = datasItem(p, it); return d ? d.prox : (it.prazo || null); }
+function prazoItemHtml(p, it, cls){
+  const d = datasItem(p, it);
+  if (!d) return `<span class="${cls} num">até ${fmtC(it.prazo)}</span>`;
+  const tit = it.tipo === 'bloqueio' ? 'Prazo da próxima ação das tarefas bloqueadas' : 'Datas das tarefas abertas no cronograma';
+  return `<span class="${cls} num" title="${tit}">cron. ${fmtC(d.prox)}${d.ult !== d.prox ? ' a ' + fmtC(d.ult) : ''}${d.atr ? ` · <b style="color:var(--danger)">${d.atr} atrasada${d.atr > 1 ? 's' : ''}</b>` : ''}</span>`;
+}
+const ehLegado = it => !!it && !it.tipo;                              // item escrito em texto, antes da Pauta de sexta
+const missaoLegada = M => !!M && (M.itens || []).length > 0 && (M.itens || []).every(ehLegado);
+function tarefaLigadaHtml(p, it){
+  if (ehEstruturado(it)) return '';
+  const t = (it.task_ids || []).map(id => p.tarefaPorId.get(id)).filter(Boolean)[0];
+  return t ? `<span class="mi-m" title="Tarefa do cronograma ligada ao compromisso">↳ ${esc(t.tarefa)}${t.prazo ? ' · cron. ' + fmtC(t.prazo) : ''}</span>` : '';
+}
+function situacaoItem(p, it){
+  if (itemFeito(p, it)) return 'feito';
+  const ref = prazoRefItem(p, it);
+  if (!ref) return 'emdia';
+  if (ref < HOJE) return 'atrasado';
+  return diasUteis(HOJE, ref) <= 2 ? 'risco' : 'emdia';
+}
+function andamentoItem(p, it){
+  const ts = (it.task_ids || []).map(id => p.tarefaPorId.get(id)).filter(Boolean);
+  if (it.tipo === 'macro') return `${ts.filter(t => t.status === 'concluida').length}/${ts.length} tarefas concluídas`;
+  if (it.tipo === 'bloqueio') { const b = ts.filter(t => t.status === 'bloqueada').length; return b ? `${b} de ${ts.length} ainda bloqueada${b > 1 ? 's' : ''}` : 'destravado'; }
+  return itemFeito(p, it) ? `feito${it.feito_por ? ' por ' + it.feito_por : ''}` : 'aguardando';
+}
+function renderMissao(ps){
+  const lst = ps.map(p => ({ p, M: missaoAtiva(p) }));
+  const com = lst.filter(x => x.M), sem = lst.filter(x => !x.M && x.p.pct < 100 && x.p.tarefas.length);
+  com.forEach(x => {
+    x.itens = (x.M.itens || []).map(it => ({ it, sit: situacaoItem(x.p, it) }));
+    x.feitos = x.itens.filter(i => i.sit === 'feito').length; x.total = x.itens.length;
+    x.atr = x.itens.filter(i => i.sit === 'atrasado').length; x.risco = x.itens.filter(i => i.sit === 'risco').length;
+    x.pct = x.total ? Math.round(100 * x.feitos / x.total) : 0;
+    x.legado = missaoLegada(x.M);
+  });
+  const atr = com.reduce((a, x) => a + x.atr, 0), ris = com.reduce((a, x) => a + x.risco, 0);
+  q('cMis').textContent = atr + ris;
+  const sexta = _ultimaSexta(), fim = (() => { const d = toD(sexta); d.setUTCDate(d.getUTCDate() + 7); return fromD(d); })();
+  const vis = com.filter(x => MIS_F === 'todos' || (MIS_F === 'risco' ? x.atr + x.risco > 0 : x.feitos < x.total))
+    .sort((a, b) => (b.atr - a.atr) || (b.risco - a.risco) || (a.pct - b.pct));
+  const linhaIt = (x, { it, sit }) => {
+    const p = x.p, k = p.id + '|' + it.id, ab = MIS_EXP.has(k), [rot, cls] = SIT_IT[sit];
+    const ts = (it.task_ids || []).map(id => p.tarefaPorId.get(id)).filter(Boolean), abertas = ts.filter(t => t.status !== 'concluida');
+    const tag = it.tipo === 'macro' ? '<span class="tipo mac">Macro</span>' : it.tipo === 'bloqueio' ? '<span class="tipo bloq">Bloqueio</span>'
+      : ehLegado(it) ? '<span class="tipo leg" title="Escrito em texto no modelo antigo, sem ligação com as tarefas">Texto livre</span>'
+      : `<span class="tipo comp" title="Combinado fora do cronograma">${it.decisao ? 'Decisão' : 'Compromisso'}</span>`;
+    const acao = it.tipo === 'macro' || it.tipo === 'bloqueio'
+      ? (abertas.length ? `<button type="button" class="sm" data-misexp="${esc(k)}">${ab ? 'Ocultar' : 'Tarefas'} (${abertas.length})</button>` : '')
+      : `<button type="button" class="sm" data-misfeito="${esc(p.id)}|${esc(x.M.id)}|${esc(it.id)}|${it.feito ? '0' : '1'}">${it.feito ? 'Desfazer' : 'Marcar feito'}</button>`;
+    return `<div class="mi-l ${sit}"><span class="tipo ${cls} mi-s">${rot}</span>${tag}<span class="mi-t" title="${esc(it.texto)}">${esc(it.texto)}</span>
+        ${tarefaLigadaHtml(p, it)}<span class="mi-m">${esc(it.responsavel || '—')}</span>${prazoItemHtml(p, it, 'mi-m')}<span class="mi-m">${esc(andamentoItem(p, it))}</span>${acao}</div>
+      ${ab ? `<div class="rm-t">${abertas.map(t => `<div class="rt"><span class="rt-n" title="${esc(t.tarefa)}">${esc(t.tarefa)}</span>${tagTarefa(t)}<span class="muted">${esc(quemDe(t).join(', '))}</span><span class="muted num">${t.prazo ? 'cron. ' + fmtC(t.prazo) : 'sem prazo'}</span><button type="button" class="lnk" data-atu="${esc(t.id)}">Atualizar</button></div>`).join('')}</div>` : ''}`;
+  };
+  const cartao = x => {
+    const p = x.p, its = MIS_F === 'todos' ? x.itens : x.itens.filter(i => MIS_F === 'risco' ? (i.sit === 'atrasado' || i.sit === 'risco') : i.sit !== 'feito');
+    its.sort((a, b) => SIT_IT[a.sit][2] - SIT_IT[b.sit][2]);
+    return `<div class="pt-card aberto"><div class="pt-h" style="cursor:default">
+        <div class="pt-tit"><div><span class="nm">${esc(p.cliente || p.nome)}</span><span class="mod">${esc(p.modulo)}</span>
+          ${x.M.aprovadaEm ? '<span class="badge badge-green">Aprovada</span>' : '<span class="badge badge-gray">Não aprovada</span>'}
+          ${x.legado ? '<span class="chip-leg">Modelo antigo · texto sem vínculo</span>' : ''}
+          ${x.atr ? `<span class="chip-r">${x.atr} atrasado${x.atr > 1 ? 's' : ''}</span>` : ''}${x.risco ? `<span class="chip-c" style="background:var(--warn-bg);color:var(--warn)">${x.risco} em risco</span>` : ''}</div>
+          <div class="mt"><b>TL:</b> ${p.tl.length ? esc(p.tl.join(', ')) : '<span class="falta">—</span>'} · <b>PMO:</b> ${p.pmo.length ? esc(p.pmo.join(', ')) : '<span class="falta">—</span>'} · <b>Go-live:</b> ${goLiveTxt(p)}</div></div>
+        <div class="pt-dir"><span class="mini" style="width:90px"><i style="width:${x.pct}%"></i></span><span class="num"><b>${x.feitos}/${x.total}</b> · ${x.pct}%</span>
+          <button type="button" class="sm" data-irproj="${esc(p.id)}">Abrir projeto</button></div></div>
+      ${x.legado ? `<div class="leg-aviso">Missão escrita em texto, sem ligação com o cronograma: o andamento depende de marcar à mão. Na próxima Pauta de sexta ela já vem montada pelas tarefas.
+        <button type="button" class="sm" data-mispauta="${esc(p.id)}">Montar na Pauta de sexta</button></div>` : ''}
+      <div style="padding:6px 14px 10px">${its.length ? its.map(i => linhaIt(x, i)).join('') : '<div class="muted" style="padding:4px 0">Nada neste filtro.</div>'}</div></div>`;
+  };
+  q('abaMis').innerHTML = `
+    <div class="abas" style="margin-top:4px"><div class="seg">${[['abertos', 'Em aberto'], ['risco', 'Atrasados e em risco'], ['todos', 'Todos os itens']].map(([v, t]) => `<button type="button" data-misf="${v}" class="${MIS_F === v ? 'on' : ''}">${t}</button>`).join('')}</div>
+      <span class="resumo">Missão de ${fmtC(sexta)} a ${fmtC(fim)} · ${vis.length} projeto(s) · macro e bloqueio seguem as tarefas e as datas do cronograma</span></div>
+    ${vis.length ? vis.map(cartao).join('') : `<div class="vazio-lista">${com.length ? 'Nenhum projeto neste filtro.' : 'Nenhuma missão registrada para a semana de ' + fmtD(sexta) + '. Ela é definida na Pauta de sexta.'}</div>`}
+    ${sem.length ? `<div class="pt-sec" style="margin-top:12px"><div class="pt-sec-h"><h3>Sem missão nesta semana <span class="cnt">${sem.length}</span></h3></div><div class="muted">${sem.map(x => esc(x.p.cliente || x.p.nome)).join(' · ')}</div></div>` : ''}`;
+}
+
+/* ---------- qualidade do registro ---------- */
+function renderQualidade(ps){
+  const ts = ps.flatMap(p => p.tarefas).filter(t => t.status !== 'concluida');
+  const bloq = ts.filter(t => t.status === 'bloqueada');
+  const semOrig = bloq.filter(t => !t.bloqueioCom), semObs = bloq.filter(t => !t.bloqueioObs.trim());
+  const semDesde = bloq.filter(t => !t.bloqueioDesde), semAcao = bloq.filter(t => !t.acao || !t.acaoResp || !t.acaoPrazo);
+  const semPrazo = ts.filter(t => !t.prazo && !t.goLiveMarker);
+  const respRuim = ts.filter(t => { const c = cargosDe(t); return !c.length || c.some(x => !CARGOS.includes(x)) || /\s;|;\s/.test(t.responsavel || ''); });
+  const semTL = ps.filter(p => !p.tl.length), semPessoa = ps.filter(p => !p.cons.length && !p.anal.length);
+  const nomesSemCad = new Map();
+  ps.forEach(p => [...p.cons, ...p.anal, ...p.tl, ...p.pmo].forEach(n => { if (!D.usuariosPorNome.has(norm(n))) nomesSemCad.set(n, (nomesSemCad.get(n)||0)+1); }));
+  const tlPerfil = new Map();
+  ps.forEach(p => p.tl.forEach(n => { const u = D.usuariosPorNome.get(norm(n)); if (u && u.tipo !== 'gestor'){ const r = tlPerfil.get(n) || { tipo: u.tipo, total: 0, cego: 0 }; r.total++; if (!p.cons.some(x => norm(x) === norm(n)) && !p.anal.some(x => norm(x) === norm(n))) r.cego++; tlPerfil.set(n, r); } }));
+  const porProj = l => { const m = new Map(); l.forEach(t => { const k = t.proj.cliente || t.proj.nome; m.set(k, (m.get(k)||0)+1); }); return [...m].sort((a,b)=>b[1]-a[1]).slice(0,12).map(([k,v]) => `<li>${esc(k)}: ${v}</li>`).join('') + (m.size > 12 ? `<li>… e mais ${m.size-12} projetos</li>` : ''); };
+  const sec = (tit, desc, n, corpo, grave) => `<div class="q-sec"><span class="q-num" style="color:${n ? (grave ? 'var(--danger)' : 'var(--warn)') : 'var(--success)'}">${n}</span><h3>${tit}</h3><p class="d">${desc}</p>${n ? `<ul>${corpo}</ul>` : ''}</div>`;
+  let total = 0; const add = n => (total += n ? 1 : 0, n);
+  q('abaQual').innerHTML =
+    sec('Tech lead sem perfil gestor', 'Pela regra de acesso do banco, o tech lead só enxerga o projeto se for gestor ou estiver como consultor/analista nele. "Sem acesso" = projetos que ele não veria no portal.', add(tlPerfil.size),
+      [...tlPerfil].map(([n,r]) => `<li><b>${esc(n)}</b> (perfil ${esc(r.tipo)}): tech lead de ${r.total} projeto(s), <span class="falta">sem acesso a ${r.cego}</span></li>`).join(''), true) +
+    sec('Bloqueadas sem origem (quem age)', 'Campo "Parado com quem" vazio.', add(semOrig.length), porProj(semOrig), true) +
+    sec('Bloqueadas sem motivo', 'Campo "O que está pendente" vazio.', add(semObs.length), porProj(semObs), true) +
+    sec('Bloqueadas sem próxima ação completa', 'Falta próxima ação, responsável ou prazo. Ao abrir a tarefa, o portal pede os três.', add(semAcao.length), porProj(semAcao), true) +
+    sec('Bloqueadas sem data de início', 'Sem "aguardando desde", o tempo parado é estimado pela última alteração.', add(semDesde.length), porProj(semDesde)) +
+    sec('Tarefas abertas sem prazo', 'Não entram na ordem de urgência nem na missão da semana.', add(semPrazo.length), porProj(semPrazo)) +
+    sec('Responsável fora do padrão', 'Vazio, texto "null", cargo desconhecido ou espaço junto do ";" (padrão: Consultor, Analista, Cliente, Gestor).', add(respRuim.length),
+      [...new Set(respRuim.map(t => JSON.stringify(t.responsavel)))].slice(0,10).map(v => `<li>${esc(v)}: ${respRuim.filter(t => JSON.stringify(t.responsavel) === v).length} tarefa(s)</li>`).join('')) +
+    sec('Projetos sem tech lead', 'Não aparecem no filtro de nenhum tech lead.', add(semTL.length), semTL.map(p => `<li>${esc(p.cliente || p.nome)} · ${esc(p.modulo)}</li>`).join('')) +
+    sec('Projetos sem consultor nem analista', 'Ninguém da execução cadastrado.', add(semPessoa.length), semPessoa.map(p => `<li>${esc(p.cliente || p.nome)}</li>`).join(''), true) +
+    sec('Nomes sem usuário cadastrado', 'Nome em consultor, analista, tech lead ou PMO que não existe na lista de usuários (a pessoa não vê o projeto).', add(nomesSemCad.size), [...nomesSemCad].map(([n,c]) => `<li>${esc(n)}: ${c} projeto(s)</li>`).join(''), true);
+  q('cQual').textContent = total;
+}
+
+/* ---------- diálogo de atualização (grava na tarefa) ---------- */
+function abrirAtualizar(ids){
+  const ts = ids.map(id => D.tarefaPorId.get(id)).filter(Boolean); if (!ts.length) return; EDIT = ts;
+  const t = ts[0], lote = ts.length > 1, p = t.proj;
+  const pri = k => ts.map(x => x[k]).find(Boolean) || '';
+  const pessoas = [...new Set([...p.cons, ...p.anal, ...p.tl, ...p.pmo])];
+  const sel = (v, lst) => lst.map(o => `<option ${o === v ? 'selected' : ''}>${esc(o)}</option>`).join('');
+  const resp = pri('acaoResp');
+  const opResp = [...pessoas, 'Cliente', ...(resp && !pessoas.includes(resp) && resp !== 'Cliente' ? [resp] : [])];
+  const st = lote ? 'bloqueada' : t.status;
+  openModal(`<div class="modal-header">
+    <div class="modal-title" style="flex:1;padding-right:12px">${lote ? `Registrar bloqueio de ${ts.length} tarefas` : esc(t.tarefa)}
+      <div style="font-size:12px;font-weight:400;color:var(--gray-500);margin-top:2px">${esc(p.cliente || p.nome)} · ${lote ? 'macro ' + esc(infoMacro(p, t.macro).nome) : esc(t.fase)}</div></div>
+    <button class="btn btn-ghost" onclick="closeModal()" title="Fechar">Fechar</button>
+  </div>
+  <div class="modal-body">
+    <div id="ctlAAlert" class="form-alert" style="display:none"><span id="ctlAAlertMsg"></span></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Status <span class="req-star">*</span></label>
+        <select class="form-input form-select" id="ctlAStatus" onchange="CentralTL.ajustarBloq()">${Object.entries(STATUS_TXT).map(([k, v]) => `<option value="${k}" ${st === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+      <div class="form-group ctlBloq"><label class="form-label">Aguardando desde</label>
+        <input type="date" class="form-input" id="ctlADesde" value="${lote ? '' : (t.bloqueioDesde || HOJE)}"></div>
+    </div>
+    <div class="ctlBloq" style="border:1px solid #fed7aa;background:#fffbeb;border-radius:8px;padding:12px;margin-bottom:14px">
+      <div class="form-grid">
+        <div class="form-group"><label class="form-label">Parado com quem <span class="req-star">*</span></label>
+          <select class="form-input form-select" id="ctlAOrigem"><option value="">Selecione…</option>${sel(pri('bloqueioCom'), BLOQUEIO_ORIGENS)}</select></div>
+        <div class="form-group"><label class="form-label">Responsável pela próxima ação <span class="req-star">*</span></label>
+          <select class="form-input form-select" id="ctlAResp"><option value="">Selecione…</option>${sel(resp, opResp)}</select></div>
+      </div>
+      <div class="form-group"><label class="form-label">O que está pendente (motivo) <span class="req-star">*</span></label>
+        <input class="form-input" id="ctlAMotivo" value="${esc(pri('bloqueioObs'))}" placeholder="Ex.: TI do cliente não liberou o acesso à VPN para a carga da base"></div>
+      <div class="form-grid">
+        <div class="form-group" style="margin-bottom:0"><label class="form-label">Próxima ação <span class="req-star">*</span></label>
+          <input class="form-input" id="ctlAAcao" value="${esc(pri('acao'))}" placeholder="Ex.: Cobrar o TI na reunião de quinta"></div>
+        <div class="form-group" style="margin-bottom:0"><label class="form-label">Prazo da próxima ação <span class="req-star">*</span></label>
+          <input type="date" class="form-input" id="ctlAAcaoPrazo" value="${esc(pri('acaoPrazo'))}"></div>
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label">Comentário</label>
+      <textarea class="form-input form-textarea" id="ctlACom" placeholder="${lote ? 'Em branco mantém o comentário de cada tarefa' : ''}">${lote ? '' : esc(t.comentario)}</textarea></div>
+    ${lote ? `<div style="font-size:11.5px;color:var(--gray-500);background:var(--gray-50);border:1px solid var(--gray-200);border-radius:8px;padding:8px 10px">Vale para as <b>${ts.length} tarefas bloqueadas</b> desta macro: ${ts.slice(0,4).map(x => esc(x.tarefa)).join('; ')}${ts.length > 4 ? '; …' : ''}. "Aguardando desde" em branco mantém a data de cada tarefa.</div>` : ''}
+    ${state._bloqueioAcaoNoBanco === false ? `<div style="font-size:11.5px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px 10px;margin-top:8px">A próxima ação ainda não existe no banco (falta rodar central-tech-lead.sql). Ela fica só neste navegador até o SQL ser aplicado.</div>` : ''}
+  </div>
+  <div class="modal-footer">
+    ${lote ? '' : `<button class="btn btn-secondary" style="margin-right:auto" onclick="CentralTL.abrirCompleta()">Abrir tarefa completa</button>`}
+    <button class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+    <button class="btn btn-primary" id="ctlABtn" onclick="CentralTL.salvarAtualizar()">Salvar</button>
+  </div>`, true);
+  ajustarBloq();
+}
+function ajustarBloq(){ const b = document.getElementById('ctlAStatus')?.value === 'bloqueada'; document.querySelectorAll('.ctlBloq').forEach(e => e.style.display = b ? '' : 'none'); }
+function salvarAtualizar(){
+  const v = id => (document.getElementById(id)?.value || '').trim();
+  const st = v('ctlAStatus'), faltas = [];
+  document.querySelectorAll('#modal-box .ctl-err').forEach(e => { e.classList.remove('ctl-err'); e.style.borderColor = ''; });
+  if (st === 'bloqueada'){
+    [['ctlAOrigem','parado com quem'],['ctlAResp','responsável pela próxima ação'],['ctlAMotivo','motivo'],['ctlAAcao','próxima ação'],['ctlAAcaoPrazo','prazo da próxima ação']]
+      .forEach(([id, n]) => { if (!v(id)){ const el = document.getElementById(id); el.classList.add('ctl-err'); el.style.borderColor = 'var(--danger)'; faltas.push(n); } });
+    if (faltas.length){ const a = document.getElementById('ctlAAlert'); document.getElementById('ctlAAlertMsg').textContent = 'Para registrar o bloqueio, preencha: ' + faltas.join(', ') + '.'; a.style.display = 'flex'; return; }
+  }
+  const com = document.getElementById('ctlACom')?.value || '', lote = EDIT.length > 1;
+  EDIT.forEach(w => {
+    const t = w.src; if (!t) return;
+    aplicarStatusTarefa(t, st);
+    if (!lote || com.trim()) t.comentario = com;
+    if (st === 'bloqueada'){
+      t.bloqueioCom = v('ctlAOrigem'); t.bloqueioObs = v('ctlAMotivo');
+      t.bloqueioDesde = v('ctlADesde') || t.bloqueioDesde || ultimaMov(w) || HOJE;
+      t.bloqueioAcao = v('ctlAAcao'); t.bloqueioAcaoResp = v('ctlAResp'); t.bloqueioAcaoPrazo = v('ctlAAcaoPrazo');
+    } else {
+      t.bloqueioCom = ''; t.bloqueioDesde = null; t.bloqueioObs = '';
+      t.bloqueioAcao = ''; t.bloqueioAcaoResp = ''; t.bloqueioAcaoPrazo = null;
+    }
+  });
+  saveState();
+  EDIT.forEach(w => persistirTarefa(w.proj.id, w.src));
+  closeModal();
+  notificar(lote ? `Bloqueio registrado em ${EDIT.length} tarefas.` : 'Tarefa atualizada.', 'sucesso');
+  renderSidebar(); document.getElementById('nav-central-tl')?.classList.add('active');
+  render();
+}
+function abrirCompleta(){ const t = EDIT[0]; if (!t) return; closeModal(); abrirTarefa(t.proj.id, t.id); }
+
+/* ---------- pauta da daily (texto para o Teams) ---------- */
+function gerarPautaDaily(){
+  const ps = projetosFiltrados(), L = [];
+  L.push(`PAUTA DA DAILY · ${fmtD(HOJE)}${F.tl && F.tl !== '__sem' ? ' · Tech lead: ' + F.tl : ''}`);
+  L.push(`Fonte: DOS · Central do Tech Lead (${new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })})`, '');
+  const comItens = ps.map(p => ({ p, itens: itensDoProjeto(p) })).filter(x => x.itens.length)
+    .sort((a, b) => Math.max(...b.itens.map(i => i.dias)) - Math.max(...a.itens.map(i => i.dias)));
+  if (!comItens.length) L.push('Nada a destravar no recorte.');
+  comItens.forEach(({ p, itens }) => {
+    L.push(`■ ${p.cliente || p.nome} (${p.modulo}) · ${situacao(p)} · Go-live ${p.goLive ? fmtD(p.goLive) : 'sem data'} · ${p.pct}%`);
+    if (porMacro()){
+      agruparPorMacro(itens).forEach(g => {
+        const partes = [g.bloq.length && `${g.bloq.length} bloqueada(s)`, g.atr.length && `${g.atr.length} atrasada(s)`, g.par.length && `${g.par.length} sem movimento`].filter(Boolean).join(', ');
+        L.push(`  - ${g.m.nome} (${g.m.fase || 'sem fase'}): ${partes} · até ${g.max} d.u. parada`);
+        if (g.bloq.length){
+          L.push(`      quem age: ${distintos(g.bloq.map(i => i.t.bloqueioCom)).map(x => x[0]).join(', ') || '(não informado)'} · motivo: ${distintos(g.bloq.map(i => i.t.bloqueioObs.trim())).map(x => x[0]).slice(0, 2).join(' | ') || '(não informado)'}`);
+          L.push(`      próxima ação: ${distintos(g.bloq.map(i => acaoDe(i.t))).map(x => x[0]).join(' | ') || '(definir na daily)'}`);
+        }
+      });
+    } else itens.forEach(i => {
+      const t = i.t;
+      if (i.tipo === 'bloq'){
+        L.push(`  - BLOQUEADA há ${i.dias} d.u.: ${t.tarefa}`);
+        L.push(`      quem age: ${t.bloqueioCom || '(não informado)'} · motivo: ${t.bloqueioObs || '(não informado)'}`);
+        L.push(`      próxima ação: ${acaoDe(t) || '(definir na daily)'}`);
+      } else L.push(`  - ${i.rot.toUpperCase()} ${i.dias} d.u.: ${t.tarefa} · ${quemDe(t).join(', ') || 'sem responsável'}${t.prazo ? ' · prazo ' + fmtD(t.prazo) : ''}`);
+    });
+    L.push('');
+  });
+  openModal(`<div class="modal-header"><div class="modal-title" style="flex:1">Pauta da daily<div style="font-size:12px;font-weight:400;color:var(--gray-500);margin-top:2px">Texto pronto para colar no Teams (filtros atuais)</div></div>
+    <button class="btn btn-ghost" onclick="closeModal()">Fechar</button></div>
+    <div class="modal-body"><textarea class="form-input form-textarea" id="ctlPautaTxt" readonly style="min-height:340px;font-family:Consolas,monospace;font-size:12px">${esc(L.join('\n'))}</textarea>
+      <div id="ctlPautaMsg" style="font-size:12px;color:var(--success);margin-top:6px"></div></div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal()">Fechar</button><button class="btn btn-primary" onclick="CentralTL.copiarPauta()">Copiar texto</button></div>`, true);
+}
+async function copiarPauta(){
+  const ta = document.getElementById('ctlPautaTxt'); if (!ta) return;
+  try { await navigator.clipboard.writeText(ta.value); } catch (e) { ta.select(); document.execCommand('copy'); }
+  const m = document.getElementById('ctlPautaMsg'); if (m) m.textContent = 'Texto copiado.';
+}
+
+/* ---------- página ---------- */
+function montarPagina(){
+  const pc = document.getElementById('page-content'); if (!pc) return;
+  carregar();
+  if (!filtroInicial){
+    filtroInicial = true;
+    const eu = state.currentUser?.name || '';
+    if (eu && D.projetos.some(p => p.tl.some(n => norm(n) === norm(eu)))) F.tl = D.projetos.flatMap(p => p.tl).find(n => norm(n) === norm(eu));
+  }
+  const op = opcoesFiltros();
+  const seg = (id, lst, atual) => `<div class="seg" id="ctl-${id}">${lst.map(([v, t]) => `<button type="button" data-${id}="${v}" class="${atual === v ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+  pc.innerHTML = `<div class="ctl" id="ctl">
+    <div class="beta-aviso"><b class="selo">BETA</b><span>Tela nova: pendências por macro, Pauta de sexta com a missão ligada às tarefas e qualidade do registro. As alterações feitas aqui gravam no DOS.</span></div>
+    <div class="monitor" id="ctl-monitor"></div>
+    <div class="toolbar">
+      <span class="rot">Tech lead</span><select id="ctl-fTL" data-f="tl">${op.tl}</select>
+      <span class="rot">PMO</span><select id="ctl-fPMO" data-f="pmo">${op.pmo}</select>
+      <span class="sep"></span>
+      <span class="rot">Ver</span>${seg('visao', [['macro', 'Por macro'], ['tarefa', 'Por tarefa']], F.visao)}
+      <span class="rot">Agrupar</span>${seg('agrupar', [['nenhum', 'Lista única'], ['projeto', 'Projeto'], ['tl', 'Tech lead']], AGRUPAR)}
+      <span class="sep"></span>
+      <select id="ctl-fMod" data-f="mod" title="Módulo">${op.mod}</select>
+      <select id="ctl-fPessoa" data-f="pessoa" title="Consultor ou analista">${op.pessoa}</select>
+      <input type="search" id="ctl-fBusca" value="${esc(F.busca)}" placeholder="Buscar projeto, cliente, macro ou tarefa…" style="min-width:230px">
+      <label class="chk"><input type="checkbox" id="ctl-fAtrasos" ${F.atrasos ? 'checked' : ''}> Incluir atrasadas</label>
+      <div class="dir"><button type="button" data-cmd="limpar">Limpar</button><button type="button" class="pri" data-cmd="daily">Gerar pauta da daily</button></div>
+    </div>
+    <div class="abas">
+      <div class="abas-t">${[['monitor', 'Pendências', 'cMon'], ['missao', 'Missão da semana', 'cMis'], ['pauta', 'Pauta de sexta', 'cPauta'], ['qualidade', 'Qualidade do registro', 'cQual']].map(([a, t, c]) => `<button type="button" data-aba="${a}" class="${ABA === a ? 'on' : ''}">${t} <span class="cnt" id="ctl-${c}">0</span></button>`).join('')}</div>
+      <span class="resumo" id="ctl-resumo"></span>
+    </div>
+    <div id="ctl-abaMonitor"><div class="lista-wrap"><table class="mon" id="ctl-tbl"></table></div>
+      <div class="rodape">
+        <span><i style="background:var(--danger)"></i>Crítica: bloqueada há 5+ dias úteis, com Go-live em até 30 dias ou na missão aprovada</span>
+        <span><i style="background:var(--orange)"></i>Alta: bloqueada há 2+ d.u. ou atrasada há 10+ d.u.</span>
+        <span><i style="background:#f2c94c"></i>Média</span>
+        <span><i style="background:var(--g300)"></i>Baixa: em andamento sem movimento</span>
+        <span>· Clique na linha para ver detalhes · d.u. = dias úteis</span>
+      </div></div>
+    <div id="ctl-abaMis"></div>
+    <div id="ctl-abaPauta"></div>
+    <div id="ctl-abaQual"></div>
+  </div>`;
+  const raiz = document.getElementById('ctl');
+  raiz.addEventListener('click', aoClicar);
+  raiz.addEventListener('change', e => {
+    const el = e.target;
+    if (el.dataset.f){ F[el.dataset.f] = el.value; PAINEL = null; render(); }
+    else if (el.id === 'ctl-fAtrasos'){ F.atrasos = el.checked; render(); }
+    else if (el.id === 'ctl-fPautaMod'){ PAUTA_MOD = el.value; render(); }
+  });
+  q('fBusca').addEventListener('input', e => { F.busca = e.target.value; render(); });
+  render(true);
+}
+function render(jaCarregou){
+  if (!document.getElementById('ctl')) return;
+  if (!jaCarregou) carregar();
+  document.querySelectorAll('#ctl .abas-t [data-aba]').forEach(b => b.classList.toggle('on', b.dataset.aba === ABA));
+  q('abaMonitor').classList.toggle('oculto', ABA !== 'monitor'); q('abaMis').classList.toggle('oculto', ABA !== 'missao'); q('abaPauta').classList.toggle('oculto', ABA !== 'pauta'); q('abaQual').classList.toggle('oculto', ABA !== 'qualidade');
+  q('resumo').classList.toggle('oculto', ABA !== 'monitor'); q('monitor').classList.toggle('oculto', ABA !== 'monitor');
+  const ps = projetosFiltrados(), linhas = montarLinhas(ps);
+  const rol = document.querySelector('#ctl .lista-wrap')?.scrollTop || 0;
+  renderMonitor(linhas); renderLista(linhas); renderQualidade(ps); renderMissao(ps); renderPauta(); renderPainel();
+  const lw = document.querySelector('#ctl .lista-wrap'); if (lw && rol) lw.scrollTop = rol;
+  document.querySelectorAll('#ctl-abaPauta input[data-ind]').forEach(i => i.indeterminate = true);
+}
+function aoClicar(e){
+  const t = e.target, c = sel => t.closest(sel);
+  let el;
+  if ((el = c('[data-fechar]'))){ fecharPainel(); return; }
+  if ((el = c('[data-irproj]'))){ const id = el.dataset.irproj; fecharPainel(); abrirProjeto(id); return; }
+  if ((el = c('[data-act]'))){ acaoPauta(el, e); return; }
+  if ((el = c('[data-atu]'))){ e.stopPropagation(); abrirAtualizar([el.dataset.atu]); return; }
+  if ((el = c('[data-regmac]'))){ const g = LINHAS.get(el.dataset.regmac); if (g) abrirAtualizar(g.bloq.map(i => i.t.id)); return; }
+  if ((el = c('[data-exp]'))){ const k = el.dataset.exp; EXP.has(k) ? EXP.delete(k) : EXP.add(k); render(); return; }
+  if ((el = c('[data-abrir]'))){ PAINEL = { tipo: 'linha', k: el.dataset.abrir }; render(); return; }
+  if ((el = c('[data-proj]'))){ PAINEL = { tipo: 'projeto', pid: el.dataset.proj }; render(); return; }
+  if ((el = c('[data-colap]'))){ const k = el.dataset.colap; COLAP.has(k) ? COLAP.delete(k) : COLAP.add(k); render(); return; }
+  if ((el = c('[data-mispauta]'))){ abrirPauta(el.dataset.mispauta); return; }
+  if ((el = c('[data-misexp]'))){ const k = el.dataset.misexp; MIS_EXP.has(k) ? MIS_EXP.delete(k) : MIS_EXP.add(k); render(); return; }
+  if ((el = c('[data-misf]'))){ MIS_F = el.dataset.misf; render(); return; }
+  if ((el = c('[data-misfeito]'))){ const [pid, mid, iid, v] = el.dataset.misfeito.split('|'); marcarItemMissao(pid, mid, iid, v === '1'); return; }
+  if ((el = c('[data-filtro]'))){ FILTRO = el.dataset.filtro; ABA = 'monitor'; render(); return; }
+  if ((el = c('[data-visao]'))){ F.visao = el.dataset.visao; PAINEL = null; document.querySelectorAll('#ctl-visao button').forEach(b => b.classList.toggle('on', b === el)); render(); return; }
+  if ((el = c('[data-agrupar]'))){ AGRUPAR = el.dataset.agrupar; document.querySelectorAll('#ctl-agrupar button').forEach(b => b.classList.toggle('on', b === el)); render(); return; }
+  if ((el = c('[data-aba]'))){ ABA = el.dataset.aba; render(); return; }
+  if ((el = c('th[data-sort]'))){ const k = el.dataset.sort; SORT = SORT.k === k ? { k, dir: -SORT.dir } : { k, dir: ['cliente', 'item', 'quem', 'golive'].includes(k) ? 1 : -1 }; render(); return; }
+  if ((el = c('[data-cmd]'))){
+    if (el.dataset.cmd === 'limpar'){ Object.assign(F, { tl: '', pmo: '', mod: '', pessoa: '', busca: '', atrasos: true }); FILTRO = 'todas'; SORT = { k: 'sev', dir: -1 }; montarPagina(); }
+    else if (el.dataset.cmd === 'daily') gerarPautaDaily();
+    return;
+  }
+  if ((el = c('tr.lin'))){ PAINEL = { tipo: 'linha', k: el.dataset.linha }; render(); }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && PAINEL && document.getElementById('modal-overlay')?.classList.contains('hidden')) fecharPainel(); });
+
+// Abre a Pauta de sexta já no cartão do projeto (botão da aba Follow up)
+function abrirPauta(pid){
+  ABA = 'pauta'; PT_OPEN.add(pid);
+  const p = (state.projetos || []).find(x => x.id === pid);
+  if (p){ const m = moduloDe({ modulos: p.modulos, templateId: p.templateId }); if (PAUTA_MOD && PAUTA_MOD !== m) PAUTA_MOD = ''; }
+  Object.assign(F, { tl: '', pmo: '', mod: '', pessoa: '', busca: '' });
+  nav('central-tl');
+}
+return { pagina: montarPagina, render, abrirPauta, ajustarBloq, salvarAtualizar, abrirCompleta, copiarPauta, fecharPainel,
+  _t: { D, F, sugestoes, linhasRascunho, itensParaGravar, sextaReuniao, fimMissao, itemFeito, missaoSalva, carregar } };
+})();
+function renderCentralTL() { CentralTL.pagina(); }
 
 // ==================== INIT ====================
 loadState();
