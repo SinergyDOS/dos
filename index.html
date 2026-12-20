@@ -1286,7 +1286,7 @@ const DEFAULT_DEPARA_RH_AD = [
 // nesta etapa; a sincronização com o Supabase é a Fase 3.
 // Marcador de build: permite confirmar qual versão está publicada.
 // Aparece no console ao abrir e em window.DOS_BUILD.
-const DOS_BUILD = '2026-12-21-cadastro-clientes';   // base: 2026-12-20-visao-executiva-encerramento-beta + Cadastro de clientes
+const DOS_BUILD = '2026-12-21-regra-unica-situacao';   // base: 2026-12-21-cadastro-clientes + regra única de Crítico/Atenção
 try { console.log('%cDOS build: ' + DOS_BUILD, 'color:#2e6ef7;font-weight:bold'); } catch(e) {}
 window.DOS_BUILD = DOS_BUILD;
 
@@ -2934,42 +2934,45 @@ function calculateProjectTimeline(project) {
 }
 
 // ── Situação executiva (calculada, nunca salva) ──
+// Regra ÚNICA de situação (21/12/2026) — vale para Dashboard, Visão executiva e modal do cliente.
+// Crítico: impeditivo de Go-live EM ABERTO · Go-live vencido sem confirmação · 20 p.p. ou mais atrás do esperado.
+// Atenção: impeditivo EM MONITORAMENTO (há plano sendo acompanhado) · 10 a 19 p.p. atrás · macro atrasada há mais
+// de 7 dias · tarefa bloqueada com Go-live em até 30 dias. Concluído: encerrado pelo gestor ou 100% das tarefas.
+function situacaoProjeto(p) {
+  const pr = calculateProjectProgress(p);
+  if (projetoEncerrado(p) || (pr.totalTasks > 0 && pr.percent === 100)) return { key: 'completed', crit: [], aten: [], pr };
+  const crit = [], aten = [];
+  const imp = getProjectRisks(p).filter(r => r.goLiveBlocker === true && (r.status === 'aberto' || r.status === 'monitoramento'));
+  const impA = imp.filter(r => r.status === 'aberto'), impM = imp.filter(r => r.status === 'monitoramento');
+  if (impA.length) crit.push(`${impA.length} impeditivo(s) de Go-live em aberto: ${impA[0].title}`);
+  if (impM.length) aten.push(`${impM.length} impeditivo(s) de Go-live em monitoramento: ${impM[0].title}`);
+  const dl = p && p.goLive ? daysLeft(p.goLive) : null;
+  if (dl != null && dl < 0 && !isGoLiveConfirmado(p)) crit.push(`Go-live vencido há ${-dl}d sem confirmação`);
+  let tl = null; try { tl = calculateProjectTimeline(p); } catch (e) {}
+  const v = tl && tl.status !== 'sem-dados' ? tl.variance : null;
+  const base = tl && tl.basis === 'calendario' ? ' (estimado pelo calendário)' : '';
+  if (v != null && v <= -20) crit.push(`${-v} p.p. atrás do esperado${base}`);
+  else if (v != null && v <= -10) aten.push(`${-v} p.p. atrás do esperado${base}`);
+  try {
+    const res = resumoPorMacro(p, p.macroActivities || [], mapaMacroTarefas(p));
+    const atr = Object.values(res).filter(r => r.status.key === 'atrasada' && r.macroActivity && r.macroActivity.endDate && -daysLeft(r.macroActivity.endDate) > 7);
+    if (atr.length) aten.push(`${atr.length} macro(s) atrasada(s) há mais de 7 dias${atr.length === 1 ? ': ' + atr[0].macroActivity.name : ''}`);
+  } catch (e) { /* projeto sem cronograma */ }
+  if (pr.blockedTasks > 0 && dl != null && dl >= 0 && dl <= 30) aten.push(`${pr.blockedTasks} tarefa(s) bloqueada(s) com Go-live em ${dl} dia(s)`);
+  if (crit.length) return { key: 'critical', crit, aten, pr };
+  if (aten.length) return { key: 'attention', crit, aten, pr };
+  const inicioFuturo = p && p.dataInicio && daysLeft(p.dataInicio) > 0;
+  if (inicioFuturo && pr.completedTasks === 0 && pr.inProgressTasks === 0) return { key: 'planned', crit, aten, pr };
+  return { key: 'on-track', crit, aten, pr };
+}
 function getProjectExecutiveStatus(project) {
-  // Encerrado pelo gestor = concluído (as tarefas abertas seguem como pendências pós-encerramento)
-  if (projetoEncerrado(project)) return { key:'completed', label:'Encerrado', badgeClass:'badge-green', reasons:['Projeto encerrado em ' + fmt(project.encerradoEm)] };
-  const prog = calculateProjectProgress(project);
-  const reasons = [];
-  const blockers = getActiveGoLiveBlockers(project);
-  const dlGoLive = project?.goLive ? daysLeft(project.goLive) : null;
-  // Vencido só quando a virada NÃO foi confirmada pela tarefa-marco de Go-live
-  const goLiveVencido = isGoLiveVencido(project);
-  const concluido = prog.totalTasks > 0 && prog.percent === 100;
-  const timeline = calculateProjectTimeline(project);
-  const risks = getProjectRisks(project);
-  const altoAberto = risks.filter(r => r.impact === 'alto' && (r.status === 'aberto' || r.status === 'monitoramento'));
-
-  // CRÍTICO
-  if (blockers.length > 0) reasons.push(`${blockers.length} risco(s) impeditivo(s) aberto(s)`);
-  if (goLiveVencido && !concluido) reasons.push(`Go-live vencido há ${Math.abs(dlGoLive)} dia(s)`);
-  const bloqComGoLiveProx = prog.blockedTasks > 0 && dlGoLive != null && dlGoLive >= 0 && dlGoLive <= 30;
-  if (bloqComGoLiveProx) reasons.push(`${prog.blockedTasks} tarefa(s) bloqueada(s) com Go-live em ${dlGoLive} dia(s)`);
-  if (blockers.length > 0 || (goLiveVencido && !concluido) || bloqComGoLiveProx) {
-    return { key:'critical', label:'Crítico', badgeClass:'badge-red', reasons };
-  }
-  // CONCLUÍDO
-  if (concluido) return { key:'completed', label:'Concluído', badgeClass:'badge-green', reasons:['100% das tarefas concluídas'] };
-  // ATENÇÃO
-  const rAtencao = [];
-  if (altoAberto.length > 0) rAtencao.push(`${altoAberto.length} risco(s) de impacto alto aberto(s)`);
-  if (prog.overdueTasks > 0) rAtencao.push(`${prog.overdueTasks} tarefa(s) atrasada(s)`);
-  if (prog.blockedTasks > 0) rAtencao.push(`${prog.blockedTasks} tarefa(s) bloqueada(s)`);
-  if (timeline.status === 'critico' || timeline.status === 'atencao') rAtencao.push(`Progresso ${timeline.variance} p.p. abaixo do esperado`);
-  if (rAtencao.length > 0) return { key:'attention', label:'Atenção', badgeClass:'badge-warn', reasons:rAtencao };
-  // PLANEJADO
-  const inicioFuturo = project?.dataInicio && daysLeft(project.dataInicio) > 0;
-  const nenhumaIniciada = prog.completedTasks === 0 && prog.inProgressTasks === 0;
-  if (inicioFuturo && nenhumaIniciada) return { key:'planned', label:'Planejado', badgeClass:'badge-gray', reasons:['Início ainda não chegou'] };
-  // EM ANDAMENTO
+  const s = situacaoProjeto(project);
+  if (s.key === 'completed') return projetoEncerrado(project)
+    ? { key:'completed', label:'Encerrado', badgeClass:'badge-green', reasons:['Projeto encerrado em ' + fmt(project.encerradoEm)] }
+    : { key:'completed', label:'Concluído', badgeClass:'badge-green', reasons:['100% das tarefas concluídas'] };
+  if (s.key === 'critical') return { key:'critical', label:'Crítico', badgeClass:'badge-red', reasons: s.crit.concat(s.aten) };
+  if (s.key === 'attention') return { key:'attention', label:'Atenção', badgeClass:'badge-warn', reasons: s.aten };
+  if (s.key === 'planned') return { key:'planned', label:'Planejado', badgeClass:'badge-gray', reasons:['Início ainda não chegou'] };
   return { key:'on-track', label:'Em andamento', badgeClass:'badge-blue', reasons:['Projeto ativo sem alertas'] };
 }
 
@@ -12271,35 +12274,20 @@ window.pvDataGoLiveRealizado = function(p) {
   return null;
 };
 window.pvClassificar = function(p) {
-  const pr = calculateProjectProgress(p);
-  const base = getProjectExecutiveStatus(p);
-  // Concluído = encerrado pelo gestor ou 100% das tarefas. Go-live confirmado com tarefa aberta aguarda o encerramento.
-  if (projetoEncerrado(p)) return { sit: 'concl', pr, enc: true };
-  if (pr.totalTasks > 0 && pr.percent === 100) return { sit: 'concl', pr };
+  // Mesma regra do Dashboard (situacaoProjeto); aqui só entram "Para finalizar" e o corte dos 10%.
+  const s = situacaoProjeto(p), pr = s.pr;
+  if (s.key === 'completed') return { sit: 'concl', pr, enc: projetoEncerrado(p) };
   if (pvConf(p)) return { sit: 'fin', pr, motivos: [`Go-live confirmado · ${pr.totalTasks - pr.completedTasks} tarefa(s) aberta(s) — aguardando encerramento`] };
   if (pr.percent >= PV_CORTE) return { sit: 'fin', pr, motivos: [`${100 - pr.percent}% pendente (${pr.totalTasks - pr.completedTasks} tarefa(s))`] };
-  let tl = null; try { tl = calculateProjectTimeline(p); } catch (e) {}
-  const desv = tl && tl.status !== 'sem-dados' ? tl.variance : null;
-  const crit = [], aten = [];
-  let imp = []; try { imp = getActiveGoLiveBlockers(p) || []; } catch (e) {}
-  if (imp.length) crit.push(`${imp.length} impeditivo(s) de Go-live${imp[0].title ? ': ' + imp[0].title : ''}`);
-  if (p.goLive && daysLeft(p.goLive) < 0) crit.push(`Go-live vencido há ${-daysLeft(p.goLive)}d sem confirmação`);
-  if (desv != null && desv <= -20) crit.push(`${-desv} p.p. atrás do esperado`);
-  else if (desv != null && desv <= -10) aten.push(`${-desv} p.p. atrás do esperado`);
-  try {
-    const res = resumoPorMacro(p, p.macroActivities || [], mapaMacroTarefas(p));
-    const atr = Object.values(res).filter(r => r.status.key === 'atrasada' && r.macroActivity && r.macroActivity.endDate && -daysLeft(r.macroActivity.endDate) > 7);
-    if (atr.length) aten.push(`${atr.length} macro(s) atrasada(s) há mais de 7 dias${atr.length === 1 ? ': ' + atr[0].macroActivity.name : ''}`);
-  } catch (e) {}
-  if (crit.length) return { sit: 'crit', pr, motivos: crit.concat(aten) };
-  if (aten.length) return { sit: 'aten', pr, motivos: aten };
-  if (base.key === 'planned') return { sit: 'plan', pr, motivos: ['Início ainda não chegou'] };
+  if (s.key === 'critical') return { sit: 'crit', pr, motivos: s.crit.concat(s.aten) };
+  if (s.key === 'attention') return { sit: 'aten', pr, motivos: s.aten };
+  if (s.key === 'planned') return { sit: 'plan', pr, motivos: ['Início ainda não chegou'] };
   return { sit: 'ok', pr, motivos: [] };
 };
 
 window.pvSel = window.pvSel || null;
 window.pvIr = () => nav('visao-exec');
-window.pvEscolher = s => { pvSel = pvSel === s ? null : s; pvIr(); setTimeout(() => document.getElementById('pv-lista')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); };
+window.pvEscolher = s => { pvSel = pvSel === s ? null : s; pvIr(); setTimeout(() => (e => e && e.scrollIntoView && e.scrollIntoView({ behavior: 'smooth', block: 'start' }))(document.getElementById('pv-lista')), 60); };
 
 window.pvDados = function() {
   const todos = (typeof projetosVisiveis === 'function' ? projetosVisiveis() : state.projetos);
@@ -12382,7 +12370,7 @@ window.pvLinhaCliente = function(c, xs, clicavel) {
     <td>${tl}</td>
     <td><div style="font-size:14px;font-weight:800;color:var(--accent)">${pct}%</div><div style="font-size:10px;color:var(--gray-400)">${conc}/${tot}</div></td>
     <td><div style="font-size:12px;font-weight:600">${fmt(c.principal.goLive)}</div><div style="font-size:10px;color:${dl != null && dl < 0 ? 'var(--danger)' : 'var(--gray-400)'}">${dl == null ? '' : dl < 0 ? -dl + 'd vencido' : dl + 'd'}</div></td>
-    <td><span class="pv-st ${sit}">${PV_SIT[sit] ? PV_SIT[sit][0] : ''}</span>${piorX.c.motivos && piorX.c.motivos.length ? `<div class="pv-mot"><b>${piorX.tema}:</b> ${piorX.c.motivos[0]}</div>` : ''}</td>
+    <td><span class="pv-st ${sit}">${PV_SIT[sit] ? PV_SIT[sit][0] : ''}</span>${piorX.c.motivos && piorX.c.motivos.length ? `<div class="pv-mot"><b>${encEsc(nomeProjeto(piorX.p))}</b> (${piorX.tema}): ${piorX.c.motivos[0]}${(() => { const n = base.filter(x => x.c.sit === sit).length - 1; return n > 0 ? `<div style="margin-top:2px;color:var(--gray-500)">+${n} projeto(s) ${PV_SIT[sit][0].toLowerCase()}</div>` : ''; })()}</div>` : ''}</td>
     <td>${riscos ? `<div style="font-size:11px;color:var(--gray-600)">${riscos} aberto(s)</div>` : '<span style="font-size:11px;color:var(--gray-400)">Sem riscos</span>'}${imp ? `<div style="font-size:11px;color:var(--danger);font-weight:600">${imp} impeditivo(s)</div>` : ''}</td>
     <td>${temas.map(t => `<span class="pv-tag" style="background:${PV_COR[t]}">${t}</span>`).join('')}</td></tr>`;
 };
