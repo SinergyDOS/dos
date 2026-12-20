@@ -1286,7 +1286,7 @@ const DEFAULT_DEPARA_RH_AD = [
 // nesta etapa; a sincronização com o Supabase é a Fase 3.
 // Marcador de build: permite confirmar qual versão está publicada.
 // Aparece no console ao abrir e em window.DOS_BUILD.
-const DOS_BUILD = '2026-12-21-regra-unica-situacao';   // base: 2026-12-21-cadastro-clientes + regra única de Crítico/Atenção
+const DOS_BUILD = '2026-12-21-cliente-projetos-recentes';   // base: 2026-12-21-regra-unica-situacao + modal do cliente só com projetos recentes
 try { console.log('%cDOS build: ' + DOS_BUILD, 'color:#2e6ef7;font-weight:bold'); } catch(e) {}
 window.DOS_BUILD = DOS_BUILD;
 
@@ -12401,11 +12401,28 @@ window.pvDetalhe = function(id) {
   document.querySelectorAll('#pv-mod tr.pv-filho').forEach(tr => tr.classList.toggle('pv-ativo', tr.dataset.pid === id));
 };
 window.pvDetFechar = function() { const det = document.getElementById('pv-det'); if (det) det.innerHTML = ''; document.querySelectorAll('#pv-mod tr.pv-ativo').forEach(tr => tr.classList.remove('pv-ativo')); };
+// Modal do cliente: só projetos em aberto e concluídos/encerrados nos últimos 45 dias (21/12/2026).
+// Término = encerramento; senão o Go-live realizado (marco concluído); senão o Go-live planejado.
+window.PV_DIAS_RECENTES = 45;
+window.pvMostrarAntigos = window.pvMostrarAntigos || {};
+window.pvDataFim = function(p) {
+  if (p.encerradoEm) return String(p.encerradoEm).slice(0, 10);
+  const m = (p.tasks || []).find(t => isGoLiveMarkerTask(t) && t.status === 'concluida' && t.concluidaEm);
+  if (m) return String(m.concluidaEm).slice(0, 10);
+  return p.goLive || null;
+};
+window.pvRecente = function(x) {
+  if (x.c.sit !== 'concl') return true;
+  const f = pvDataFim(x.p); return !!f && -daysLeft(f) <= PV_DIAS_RECENTES;
+};
+window.pvAlternarAntigos = function(k) { pvMostrarAntigos[k] = !pvMostrarAntigos[k]; pvAbrir(k); };
 window.pvAbrir = function(k) {
   const c = pvDados().clientes.find(x => x.k === k); if (!c) return;
   const ord = ['Folha', 'Ponto', 'RH', 'Outro'];
-  const xs = c.xs.slice().sort((a, b) => String(a.p.goLive || '9999').localeCompare(String(b.p.goLive || '9999')) || ord.indexOf(a.tema) - ord.indexOf(b.tema));
-  const filhos = xs.map(x => pvLinhaProjeto(x.p).replace('<tr', `<tr class="pv-filho" data-pid="${x.p.id}"`)
+  const antigos = c.xs.filter(x => !pvRecente(x)), mostrarAntigos = !!pvMostrarAntigos[k];
+  const kEsc = k.replace(/'/g, "\\'");
+  const xs = c.xs.filter(x => mostrarAntigos || pvRecente(x)).sort((a, b) => String(a.p.goLive || '9999').localeCompare(String(b.p.goLive || '9999')) || ord.indexOf(a.tema) - ord.indexOf(b.tema));
+  const filhos = xs.map(x => pvLinhaProjeto(x.p).replace('<tr', `<tr class="pv-filho" data-pid="${x.p.id}"${pvRecente(x) ? '' : ' style="opacity:.6"'}`)
     .replace(/(<td[^>]*>\s*<div[^>]*>)/, `$1<span class="pv-tag" style="background:${PV_COR[x.tema]}">${x.tema}</span>`)
     .replace(/onclick="showProjectExecutiveSummary\(/g, 'onclick="event.stopPropagation();pvDetalhe(')).join('');
   const tabela = pvBaseTabela([]).replace(/<div class="card-header"[\s\S]*?<\/div>\s*<\/div>/, '')
@@ -12417,7 +12434,7 @@ window.pvAbrir = function(k) {
   m.innerHTML = `<div class="in"><div class="hd"><div><div style="font-size:18px;font-weight:800;color:var(--gray-800)">${c.nome}</div>
       <div style="font-size:12px;color:var(--gray-500);margin-top:2px">${xs.length} projeto(s) · Go-live principal ${fmt(c.principal.goLive)} (${pvTema(c.principal)})${dl == null ? '' : dl < 0 ? ` · <b style="color:var(--danger)">vencido há ${-dl}d</b>` : ` · em ${dl} dias`} · <span class="pv-st ${c.pior}">${PV_SIT[c.pior] ? PV_SIT[c.pior][0] : 'Concluído'}</span></div></div>
       <button class="btn btn-secondary btn-sm" onclick="pvFechar()">Fechar</button></div>${tabela}
-      <div style="padding:8px 20px 12px;font-size:11px;color:var(--gray-400)">Clique no nome do projeto para abri-lo · clique em Situação ou Riscos para ver os riscos do projeto aqui embaixo.</div>
+      <div style="padding:8px 20px 12px;font-size:11px;color:var(--gray-400)">${antigos.length ? `<div style="margin-bottom:4px">${mostrarAntigos ? `Mostrando também ${antigos.length} projeto(s) concluído(s) ou encerrado(s) há mais de ${PV_DIAS_RECENTES} dias.` : `${antigos.length} projeto(s) concluído(s) ou encerrado(s) há mais de ${PV_DIAS_RECENTES} dias não aparecem.`} <a href="#" onclick="event.preventDefault();pvAlternarAntigos('${kEsc}')">${mostrarAntigos ? 'Ocultar' : 'Mostrar'}</a></div>` : ''}Clique no nome do projeto para abri-lo · clique em Situação ou Riscos para ver os riscos do projeto aqui embaixo.</div>
       <div id="pv-det"></div></div>`;
   m.style.display = 'flex'; m.scrollTop = 0;
 };
