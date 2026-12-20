@@ -522,6 +522,23 @@ tr.tk-nova-linha>td{background:#eff6ff;vertical-align:top}
 .ctl .leg-aviso{margin:8px 14px 0;padding:8px 10px;border-radius:7px;background:#fffbeb;border:1px solid #fde68a;font-size:12px;color:#92400e;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .ctl .leg-aviso button{margin-left:auto}
 .ctl .nova-f select[data-f=tar]{max-width:220px}
+/* ===== Tour guiado (primeiro acesso) ===== */
+.tour-bloq{position:fixed;inset:0;z-index:100000;background:transparent}
+.tour-luz{position:fixed;z-index:100001;border-radius:10px;box-shadow:0 0 0 9999px rgba(15,32,68,.58);pointer-events:none;transition:all .25s ease;border:2px solid #60a5fa}
+.tour-luz.centro{top:50%;left:50%;width:0;height:0;border:0}
+.tour-card{position:fixed;z-index:100002;width:340px;max-width:calc(100vw - 24px);background:#fff;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.28);padding:16px 18px 14px;font-family:inherit;transition:top .25s ease,left .25s ease}
+.tour-card .tp{font-size:11px;color:#64748b;font-weight:600;letter-spacing:.3px;text-transform:uppercase;margin-bottom:4px}
+.tour-card h4{font-size:15px;color:#0f2044;margin:0 0 6px;line-height:1.3}
+.tour-card p{font-size:13px;color:#334155;line-height:1.5;margin:0}
+.tour-card ul{margin:6px 0 0 18px;padding:0;font-size:13px;color:#334155;line-height:1.5}
+.tour-card .tb{display:flex;gap:8px;align-items:center;margin-top:14px}
+.tour-card .tb .pular{background:none;border:0;color:#64748b;font-size:12px;cursor:pointer;padding:4px 0;margin-right:auto}
+.tour-card .tb button.v,.tour-card .tb button.n{font:inherit;font-size:12.5px;font-weight:600;border-radius:7px;padding:7px 13px;cursor:pointer}
+.tour-card .tb button.v{background:#fff;border:1px solid #cbd5e1;color:#334155}
+.tour-card .tb button.n{background:#2563eb;border:1px solid #2563eb;color:#fff}
+.tour-card .pts{display:flex;gap:4px;margin-top:10px}
+.tour-card .pts i{width:6px;height:6px;border-radius:50%;background:#cbd5e1}
+.tour-card .pts i.on{background:#2563eb}
 .sb-badge.sb-beta{background:#f59e0b;color:#fff;font-size:9px;letter-spacing:.2px;padding:1px 5px;min-width:0;flex-shrink:0}
 #nav-central-tl{gap:8px}
 #nav-central-tl .sb-txt{min-width:0;overflow:hidden;text-overflow:ellipsis}
@@ -1286,7 +1303,7 @@ const DEFAULT_DEPARA_RH_AD = [
 // nesta etapa; a sincronização com o Supabase é a Fase 3.
 // Marcador de build: permite confirmar qual versão está publicada.
 // Aparece no console ao abrir e em window.DOS_BUILD.
-const DOS_BUILD = '2026-12-21-cliente-projetos-recentes';   // base: 2026-12-21-regra-unica-situacao + modal do cliente só com projetos recentes
+const DOS_BUILD = '2026-12-21-tour-primeiro-acesso-2';   // base: 2026-12-21-cliente-projetos-recentes + tour guiado (primeiro acesso)
 try { console.log('%cDOS build: ' + DOS_BUILD, 'color:#2e6ef7;font-weight:bold'); } catch(e) {}
 window.DOS_BUILD = DOS_BUILD;
 
@@ -2635,6 +2652,7 @@ function nav(page) {
     checklists: renderChecklists, usuarios: renderUsuarios
   };
   (pages[page] || renderDashboard)();
+  if (typeof Tour !== 'undefined') Tour.aoAbrir(page);
 }
 
 // ==================== COLORS & HELPERS ====================
@@ -6575,6 +6593,135 @@ function _prazoPelasTarefas(ts, tipo) {
     .map(t => tipo === 'bloqueio' ? (t.bloqueioAcaoPrazo || t.prazo) : t.prazo).filter(Boolean).sort();
   return ds.length ? { prox: ds[0], ult: ds[ds.length - 1], atr: ds.filter(d => daysLeft(d) < 0).length } : null;
 }
+// ── Tour guiado: aparece no primeiro acesso de cada tela (guardado no navegador) e pode ser revisto pelo botão ──
+const Tour = (() => {
+  let ATUAL = null, IDX = 0, TIMER = null;
+  const chave = id => 'dos_tour_v1_' + id + '_' + normalizePersonName(state.currentUser?.name || 'anon').replace(/\s+/g, '_');
+  const jaViu = id => { try { return localStorage.getItem(chave(id)) === '1'; } catch (e) { return true; } };
+  const marcar = id => { try { localStorage.setItem(chave(id), '1'); } catch (e) {} };
+  const visivel = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+  const TOURS = {
+    central: [
+      { titulo: 'Bem-vindo à Central de Gestão', texto: '<p>Aqui o gestor e o tech lead acompanham as pendências dos projetos, montam a <b>missão da semana</b> na reunião de sexta e acompanham essa missão durante a semana.</p><p style="margin-top:6px">O tour leva cerca de 2 minutos. Para rever depois, use o botão <b>Ver tour da tela</b>, no topo.</p>' },
+      { sel: '#ctl .toolbar', titulo: 'Filtros', texto: '<p>Escolha tech lead, PMO, módulo ou pessoa, ou busque por projeto, cliente, macro ou tarefa. Se você é tech lead, a tela já abre com os seus projetos.</p><p style="margin-top:6px"><b>Limpar</b> volta tudo ao padrão.</p>' },
+      { sel: '#ctl [data-cmd="daily"]', titulo: 'Pauta da daily', texto: '<p>Gera um texto pronto para colar no Teams com o que precisa ser falado na daily, já com os filtros escolhidos.</p>' },
+      { sel: '#ctl .abas-t', titulo: 'As cinco abas', texto: '<ul><li><b>Pendências</b>: o que está parado ou atrasado</li><li><b>Missão da semana</b>: acompanhamento do que foi combinado</li><li><b>Pauta de sexta</b>: onde a missão é montada</li><li><b>Qualidade do registro</b>: o que falta no cadastro</li><li><b>Pós-encerramento</b>: o que ficou pendente de projetos encerrados</li></ul><p style="margin-top:6px">O número em cada aba mostra o que pede atenção.</p>', antes: () => CentralTL._aba('monitor') },
+      { sel: '#ctl-monitor', titulo: 'Contadores', texto: '<p>Mostram quantas tarefas estão bloqueadas, atrasadas e paradas. Clique em um contador para filtrar a lista abaixo.</p>', antes: () => CentralTL._aba('monitor') },
+      { sel: '#ctl-tbl', titulo: 'Lista de pendências', texto: '<p>Veja por <b>macro</b> ou por <b>tarefa</b>. Clique em uma linha para abrir o painel com os detalhes, atualizar a tarefa ou registrar o bloqueio de várias tarefas de uma vez.</p><p style="margin-top:6px">Todo bloqueio pede <b>origem, motivo, próxima ação, responsável e prazo</b>.</p>', antes: () => CentralTL._aba('monitor') },
+      { sel: '#ctl-abaPauta .pt-top', titulo: 'Pauta de sexta: o conceito', texto: '<p>Na reunião de sexta (90 minutos), gestor, tech lead e PMO definem a <b>missão da semana</b> de cada projeto, que vale até a sexta seguinte.</p><p style="margin-top:6px">No topo: data da reunião, quantos projetos entram, tempo estimado contra os 90 minutos e quantas missões já foram confirmadas pelo TL e pela PMO. Em <b>Frente</b> você escolhe o módulo (padrão: Folha).</p>', antes: () => { CentralTL._tourFecharCartao(); CentralTL._aba('pauta'); } },
+      { sel: '#ctl-abaPauta .pt-crono', titulo: 'Cronômetro da reunião', texto: '<p>Use <b>Começar a reunião</b> e <b>Próximo projeto</b>: o portal abre o cartão do próximo projeto e conta o tempo dele. Cada cartão também tem o próprio relógio (amarelo no último minuto, vermelho quando passa).</p>', antes: () => CentralTL._aba('pauta') },
+      { sel: '#ctl-abaPauta .pt-sec', titulo: 'Como a pauta se organiza', texto: '<ul><li><b>Discutir</b> (7 min): projetos com bloqueio, atraso ou missão anterior não cumprida</li><li><b>Leitura rápida</b> (1 min): sem bloqueio e com a missão anterior em dia</li><li><b>Encerramento</b> (2 min): uma decisão por projeto</li><li><b>Fora da pauta</b>: falta cadastro (tech lead, PMO…)</li></ul>', antes: () => CentralTL._aba('pauta') },
+      { sel: '#ctl-abaPauta .pt-card.aberto .pt-c1', titulo: 'Semana anterior e bloqueios', texto: '<p>Ao abrir o projeto, a coluna da esquerda mostra o que foi <b>cumprido da missão anterior</b> (✓ / ✗) e os <b>bloqueios</b> por macro, com quantos estão sem próxima ação.</p><p style="margin-top:6px">É o roteiro da conversa: semana anterior → bloqueios → missão proposta → aprovar.</p>', antes: () => CentralTL._tourAbrirCartao() },
+      { sel: '#ctl-abaPauta .pt-card.aberto .pt-c2', titulo: 'A missão proposta vem das tarefas', texto: '<p>O portal monta o rascunho pelo cronograma:</p><ul><li><b>Bloqueios a destravar</b>, agrupados por origem e motivo</li><li><b>Macros com entrega até a próxima sexta</b>, com as datas das tarefas</li></ul><p style="margin-top:6px">Desmarque o que não entra. <b>Tarefas (n)</b> mostra as tarefas de cada item e permite atualizá-las ali mesmo.</p>', antes: () => CentralTL._tourAbrirCartao() },
+      { sel: '#ctl-abaPauta .pt-card.aberto .nova-f', titulo: 'Compromisso: só o que está fora do cronograma', texto: '<p>Para o que não é tarefa do cronograma (uma decisão, uma ação do cliente), inclua um <b>compromisso</b> com responsável e prazo. Dá para ligá-lo a uma tarefa: assim ele aparece no Foco da semana de quem é responsável por ela.</p>', antes: () => CentralTL._tourAbrirCartao() },
+      { sel: '#ctl-abaPauta .pt-card.aberto .pt-f', titulo: 'Confirmar e aprovar', texto: '<p><b>Salvar rascunho</b> guarda a proposta. Depois, <b>Tech lead confirmou</b> e <b>PMO validou</b> (fica registrado quem e quando). Com os dois, <b>Aprovar missão</b>.</p><p style="margin-top:6px">A missão aprovada vira a <b>Missão da semana</b> e aparece no Foco da semana do time. Se precisar ajustar, use <b>Reabrir</b>.</p>', antes: () => CentralTL._tourAbrirCartao() },
+      { sel: '#ctl-abaPauta .pt-card.enc', titulo: 'Encerramento', texto: '<p>Projetos no fim da implantação recebem uma decisão: <b>Confirmar Go-live e fechar pendências</b>, <b>Replanejar data</b> ou <b>Encerrar projeto</b>. A decisão fica registrada na missão.</p>',
+        semAlvo: '<p>Quando houver projetos no fim da implantação, eles aparecem no bloco <b>Encerramento</b>, com uma decisão por projeto: <b>Confirmar Go-live e fechar pendências</b>, <b>Replanejar data</b> ou <b>Encerrar projeto</b>.</p>', antes: () => { CentralTL._tourFecharCartao(); CentralTL._aba('pauta'); } },
+      { sel: '#ctl-abaMis', titulo: 'Missão da semana', texto: '<p>Acompanhe durante a semana o que foi aprovado na sexta. Macro e bloqueio se atualizam sozinhos pelas tarefas: o item fica <b>Atrasado</b> quando uma tarefa passa da data do cronograma.</p><p style="margin-top:6px">Use <b>Atrasados e em risco</b> para ver só o que precisa de ação.</p>', antes: () => { CentralTL._tourFecharCartao(); CentralTL._aba('missao'); } },
+      { sel: '#ctl-abaQual', titulo: 'Qualidade do registro', texto: '<p>Lista o que falta no cadastro para a Central funcionar bem: bloqueio sem motivo, tarefa sem prazo, projeto sem tech lead e outros.</p>', antes: () => CentralTL._aba('qualidade') },
+      { sel: '#ctl-abaPos', titulo: 'Pós-encerramento', texto: '<p>Quando o gestor encerra um projeto, as tarefas que ainda faltavam viram <b>pendências pós-encerramento</b>. Elas continuam com quem está no projeto e aparecem aqui, com prazo, dias em aberto e o botão <b>Concluir</b>.</p><p style="margin-top:6px">O projeto encerrado sai de Pendências, Missão e Pauta.</p>', antes: () => CentralTL._aba('pos') },
+      { sel: '#nav-meu-dia', titulo: 'O que o time vê', texto: '<p>Consultores e analistas veem no <b>Meu dia</b> o bloco <b>Foco da semana</b>, só com o que é deles na missão.</p><p style="margin-top:6px">Para ver o foco de uma pessoa, abra o <b>Dia da equipe</b> e filtre pelo consultor ou analista.</p>', antes: () => CentralTL._aba('monitor') }
+    ],
+    visaoexec: [
+      { titulo: 'Bem-vindo à Visão executiva', texto: '<p>A posição dos projetos de <b>Folha, Ponto e RH</b> por cliente, para o reporte à presidência. Projetos só de Customização não entram.</p><p style="margin-top:6px">Para rever depois, use o botão <b>Ver tour da tela</b>, no topo.</p>' },
+      { sel: '#page-content .pv-g', titulo: 'Go-lives', texto: '<p>À esquerda, os Go-lives confirmados nos últimos 12 meses, uma linha por tema. À direita, os próximos Go-lives.</p>' },
+      { sel: '#page-content .pv-cards', titulo: 'Situação dos clientes', texto: '<p>Clique em um cartão para ver a lista de clientes logo abaixo. A situação segue a mesma regra do Dashboard:</p><ul><li><b>Crítico</b>: impeditivo de Go-live em aberto, Go-live vencido sem confirmação ou 20 p.p. ou mais atrás</li><li><b>Atenção</b>: impeditivo em monitoramento, 10 a 19 p.p. atrás, macro atrasada há mais de 7 dias ou bloqueio perto do Go-live</li></ul>' },
+      { sel: '#page-content .pv-c.fin', titulo: 'Para finalizar', texto: '<p>Projetos com Go-live confirmado que ainda têm tarefas abertas. Encerre o projeto: o que faltar vira pendência pós-encerramento, e ele sai do reporte.</p>' },
+      { titulo: 'Modal do cliente', texto: '<p>Na lista, clique no cliente para ver os projetos dele em ordem de Go-live, os riscos e o botão de <b>exportar o status report</b>.</p><p style="margin-top:6px">Aparecem os projetos em aberto e os concluídos ou encerrados nos últimos 45 dias. Os mais antigos ficam ocultos, com o link <b>Mostrar</b>.</p>' }
+    ],
+    meudia: [
+      { titulo: 'Novidade: Foco da semana', texto: '<p>Toda sexta, o gestor e o tech lead combinam a <b>missão da semana</b> de cada projeto, a partir das tarefas do cronograma.</p><p style="margin-top:6px">Este tour mostra onde ver o que é seu nessa missão.</p>' },
+      { sel: '#md-foco', titulo: 'Onde focar na semana', texto: '<p>Aqui aparece só o que depende de você:</p><ul><li>suas tarefas nas macros da missão</li><li>bloqueios em que você é responsável pela próxima ação</li><li>compromissos seus</li></ul><p style="margin-top:6px">A data é a do cronograma. Em vermelho, já está atrasado.</p>',
+        semAlvo: '<p>Quando houver missão aprovada com itens seus, o bloco <b>Foco da semana</b> aparece no topo do Meu dia, só com o que depende de você: suas tarefas nas macros da missão, bloqueios em que você é responsável pela próxima ação e compromissos seus.</p>' },
+      { sel: '#nav-minhas-tarefas', titulo: 'Minhas tarefas', texto: '<p>As tarefas que fazem parte da missão ganham o selo <b>Missão</b>, e o filtro <b>Só missão da semana</b> mostra só elas.</p><p style="margin-top:6px">O selo <b>Pós-encerramento</b> marca o que ficou pendente de um projeto já encerrado: continua com você até ser concluído.</p>' },
+      { titulo: 'Mantenha as tarefas em dia', texto: '<p>O andamento da missão é calculado pelas próprias tarefas. Atualize o status e, se a tarefa travar, marque como <b>Bloqueada</b> com o motivo e a próxima ação.</p><p style="margin-top:6px">Para rever este tour, use <b>Como funciona</b> no Foco da semana.</p>' }
+    ],
+    tarefas: [
+      { sel: '#mt-so-missao', titulo: 'Só missão da semana', texto: '<p>Mostra só as tarefas que entraram na missão combinada na sexta. Clique de novo para voltar a ver todas.</p>' },
+      { sel: '#page-content .selo-missao', titulo: 'Selo Missão', texto: '<p>Marca as tarefas que fazem parte da missão da semana. Comece por elas.</p>',
+        semAlvo: '<p>As tarefas que fazem parte da missão da semana aparecem com o selo <b>Missão</b>. Comece por elas.</p>' },
+      { sel: '#page-content .enc-pos', titulo: 'Selo Pós-encerramento', texto: '<p>Tarefa que ficou pendente quando o projeto foi encerrado. Ela continua com você até ser concluída.</p>',
+        semAlvo: '<p>Quando um projeto é encerrado com tarefas faltando, elas aparecem aqui com o selo <b>Pós-encerramento</b> e continuam com você até serem concluídas.</p>' }
+    ]
+  };
+  function fechar(concluiu){
+    if (ATUAL && concluiu !== null) marcar(ATUAL.id);
+    clearInterval(TIMER); TIMER = null;
+    document.removeEventListener('keydown', teclado, true);
+    window.removeEventListener('resize', posicionar);
+    ['tour-bloq', 'tour-luz', 'tour-card'].forEach(id => document.getElementById(id)?.remove());
+    const fim = ATUAL && ATUAL.aoFim, eraCentral = ATUAL && ATUAL.id === 'central'; ATUAL = null;
+    if (eraCentral) try { CentralTL._tourFecharCartao(); } catch (e) {}
+    if (fim) try { fim(); } catch (e) {}
+  }
+  function teclado(e){
+    if (!ATUAL) return;
+    if (e.key === 'Escape'){ e.stopPropagation(); fechar(true); }
+    else if (e.key === 'ArrowRight' || e.key === 'Enter'){ e.preventDefault(); ir(IDX + 1); }
+    else if (e.key === 'ArrowLeft'){ e.preventDefault(); ir(IDX - 1); }
+  }
+  function alvo(){ const p = ATUAL && ATUAL.passos[IDX]; if (!p || !p.sel) return null; const el = document.querySelector(p.sel); return visivel(el) ? el : null; }
+  function posicionar(){
+    if (!ATUAL) return;
+    const luz = document.getElementById('tour-luz'), card = document.getElementById('tour-card'); if (!luz || !card) return;
+    const el = alvo(), vw = window.innerWidth, vh = window.innerHeight, cw = card.offsetWidth, ch = card.offsetHeight, m = 12;
+    if (!el){ luz.className = 'tour-luz centro'; luz.style.cssText = ''; card.style.left = Math.max(m, (vw - cw) / 2) + 'px'; card.style.top = Math.max(m, (vh - ch) / 2) + 'px'; return; }
+    const r = el.getBoundingClientRect(), pad = 6;
+    const top = Math.max(4, r.top - pad), left = Math.max(4, r.left - pad);
+    const w = Math.min(vw - 8, r.width + pad * 2), h = Math.min(vh - top - 4, r.height + pad * 2);
+    luz.className = 'tour-luz'; Object.assign(luz.style, { top: top + 'px', left: left + 'px', width: w + 'px', height: Math.max(h, 20) + 'px' });
+    let cy, cx;
+    if (top + h + m + ch <= vh) cy = top + h + m;                  // embaixo
+    else if (top - m - ch >= 0) cy = top - m - ch;                 // em cima
+    else cy = Math.min(vh - ch - m, Math.max(m, r.top));           // ao lado
+    if (cy === top + h + m || cy === top - m - ch) cx = Math.min(vw - cw - m, Math.max(m, r.left));
+    else cx = (r.right + m + cw <= vw) ? r.right + m : Math.max(m, r.left - m - cw);
+    card.style.top = cy + 'px'; card.style.left = cx + 'px';
+  }
+  function ir(i, dir){
+    if (!ATUAL) return;
+    if (i < 0) return;
+    dir = dir || (i >= IDX ? 1 : -1);
+    if (i >= ATUAL.passos.length){ fechar(true); return; }
+    IDX = i; const p = ATUAL.passos[i];
+    try { p.antes && p.antes(); } catch (e) {}
+    setTimeout(() => {
+      if (!ATUAL) return;
+      let el = p.sel ? document.querySelector(p.sel) : null;
+      if (p.sel && !visivel(el) && !p.semAlvo){ ir(i + dir < 0 ? i + 1 : i + dir, i + dir < 0 ? 1 : dir); return; }   // sem o elemento e sem texto alternativo: pula
+      if (el && visivel(el) && el.scrollIntoView){ const r = el.getBoundingClientRect(); if (r.top < 60 || r.bottom > window.innerHeight - 40) el.scrollIntoView({ block: r.height > window.innerHeight * .6 ? 'start' : 'center' }); }
+      const n = ATUAL.passos.length, ultimo = i === n - 1;
+      const card = document.getElementById('tour-card');
+      card.innerHTML = `<div class="tp">Passo ${i + 1} de ${n}</div><h4>${p.titulo}</h4>${(p.sel && !visivel(el) && p.semAlvo) ? p.semAlvo : p.texto}
+        <div class="pts">${ATUAL.passos.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>
+        <div class="tb">${ultimo ? '' : '<button type="button" class="pular" data-t="pular">Pular tour</button>'}
+          ${i > 0 ? '<button type="button" class="v" data-t="voltar">Voltar</button>' : (ultimo ? '<span style="margin-right:auto"></span>' : '')}
+          <button type="button" class="n" data-t="prox">${ultimo ? 'Concluir' : (i === 0 ? 'Começar' : 'Próximo')}</button></div>`;
+      posicionar(); setTimeout(posicionar, 60);
+      card.querySelector('[data-t="prox"]')?.focus();
+    }, p.antes ? 180 : 0);
+  }
+  function iniciar(id, opts = {}){
+    const passos = TOURS[id]; if (!passos || ATUAL) return;
+    ATUAL = { id, passos, aoFim: opts.aoFim || null }; IDX = 0;
+    const bloq = document.createElement('div'); bloq.id = 'tour-bloq'; bloq.className = 'tour-bloq';
+    const luz = document.createElement('div'); luz.id = 'tour-luz'; luz.className = 'tour-luz centro';
+    const card = document.createElement('div'); card.id = 'tour-card'; card.className = 'tour-card'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Tour da tela');
+    card.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; const t = b.dataset.t; if (t === 'prox') ir(IDX + 1); else if (t === 'voltar') ir(IDX - 1); else fechar(true); });
+    document.body.append(bloq, luz, card);
+    document.addEventListener('keydown', teclado, true); window.addEventListener('resize', posicionar);
+    TIMER = setInterval(posicionar, 400);    // a tela se redesenha sozinha (sincronização); reposiciona o foco
+    ir(0);
+  }
+  // chamado depois de abrir uma página: inicia o tour no primeiro acesso
+  function aoAbrir(page){
+    const id = page === 'central-tl' ? 'central' : page === 'visao-exec' ? 'visaoexec' : (page === 'meu-dia' && !isGestor()) ? 'meudia' : (page === 'minhas-tarefas' && !isGestor()) ? 'tarefas' : null;
+    if (!id || jaViu(id) || ATUAL) return;
+    setTimeout(() => { if (state.currentPage === page && !jaViu(id) && !ATUAL && !document.querySelector('#modal-overlay:not(.hidden)')) iniciar(id); }, 700);
+  }
+  return { iniciar, aoAbrir, fechar, jaViu, ativo: () => !!ATUAL, TOURS };
+})();
+
 // ── Foco da semana: o que da missão vigente é desta pessoa (Meu dia / Dia da equipe filtrado) ──
 function _tarefaNaMissao(p, t) {
   const m = missaoDaSemana(p, _ultimaSexta());
@@ -6635,13 +6782,14 @@ function _focoBloco(itens, nome, deOutro) {
     </div>`;
   };
   const atras = itens.filter(x => x.dl !== null && x.dl < 0).length;
-  return `<div class="card" style="margin-bottom:14px;padding:0;overflow:hidden;border:1px solid #bfdbfe">
+  return `<div class="card" id="md-foco" style="margin-bottom:14px;padding:0;overflow:hidden;border:1px solid #bfdbfe">
     <div style="display:flex;align-items:center;gap:9px;padding:11px 14px;background:linear-gradient(90deg,#eff6ff,#f5f9ff);border-bottom:1px solid #dbeafe;flex-wrap:wrap">
       <i class="ti ti-target-arrow" style="color:#2563eb;font-size:16px"></i>
       <span style="font-size:13.5px;font-weight:700;color:var(--gray-800)">Foco da semana${deOutro ? ' · ' + String(nome).replace(/</g,'&lt;') : ''}</span>
       <span class="badge" style="background:#dbeafe;color:#1e40af;font-size:10px">${itens.length} ${itens.length === 1 ? 'item' : 'itens'}</span>
       ${atras ? `<span class="badge" style="background:#fee2e2;color:#b91c1c;font-size:10px">${atras} atrasado${atras > 1 ? 's' : ''}</span>` : ''}
       <span style="font-size:11px;color:var(--gray-500)">o que foi combinado na sexta (${fmt(_ultimaSexta())}) e depende ${deOutro ? 'desta pessoa' : 'de você'}</span>
+      ${deOutro ? '' : `<button class="btn btn-ghost btn-sm" style="margin-left:auto;padding:2px 8px;font-size:11px" onclick="Tour.iniciar('meudia')"><i class="ti ti-help-circle"></i> Como funciona</button>`}
     </div>
     <div style="padding:10px 14px">${itens.map(linha).join('')}</div>
   </div>`;
@@ -9655,7 +9803,7 @@ function _mdLinha(item, modo) {
     ? `<div class="md-obs">${t.bloqueioObs}</div>` : '';
   return `<div class="md-r${feita?' md-done':''}" onclick="abrirTarefa('${p.id}','${t.id}')">
     <input type="checkbox" ${feita?'checked':''} onclick="event.stopPropagation();toggleTaskMeuDia('${p.id}','${t.id}',this.checked)">
-    <div style="min-width:0"><div class="md-tt">${t.tarefa}${_tarefaNaMissao(p, t) ? ' <span class="badge" style="background:#dbeafe;color:#1e40af;font-size:9.5px;vertical-align:1px" title="Faz parte da missão da semana">Missão</span>' : ''}${seloPosEnc(t)}</div>${sub}${obs}</div>
+    <div style="min-width:0"><div class="md-tt">${t.tarefa}${_tarefaNaMissao(p, t) ? ' <span class="badge selo-missao" style="background:#dbeafe;color:#1e40af;font-size:9.5px;vertical-align:1px" title="Faz parte da missão da semana">Missão</span>' : ''}${seloPosEnc(t)}</div>${sub}${obs}</div>
     <div class="md-u"><div class="md-un" style="color:${u.cor}">${u.num}</div>${u.lbl?`<div class="md-ul">${u.lbl}</div>`:''}</div>
   </div>`;
 }
@@ -9940,7 +10088,7 @@ function renderMinhasTarefasHierarquia(tabsHTML) {
           onchange="toggleTaskMT('${t._pId}','${t.id}',this.checked)">
         <div style="cursor:pointer;min-width:0" onclick="abrirTarefa('${t._pId}','${t.id}')">
           <div style="font-size:13px;font-weight:600;color:var(--gray-900);${t.status==='concluida'?'text-decoration:line-through;color:var(--gray-400)':''};margin-bottom:4px;line-height:1.35">
-            ${t.tarefa} ${helpIconHTML(t)}${(() => { const pp = state.projetos.find(x => x.id === t._pId); return pp && _tarefaNaMissao(pp, t) ? ' <span class="badge" style="background:#dbeafe;color:#1e40af;font-size:9.5px" title="Faz parte da missão da semana">Missão</span>' : ''; })()}${seloPosEnc(t)}
+            ${t.tarefa} ${helpIconHTML(t)}${(() => { const pp = state.projetos.find(x => x.id === t._pId); return pp && _tarefaNaMissao(pp, t) ? ' <span class="badge selo-missao" style="background:#dbeafe;color:#1e40af;font-size:9.5px" title="Faz parte da missão da semana">Missão</span>' : ''; })()}${seloPosEnc(t)}
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
             <span class="badge" style="background:${tc}18;color:${tc};font-size:10px">${t.tema}</span>
@@ -10119,7 +10267,8 @@ function renderMinhasTarefasHierarquia(tabsHTML) {
         <option value="">Todas as fases</option>
         ${fasesGlobais.map(f=>`<option value="${f}" ${fFase===f?'selected':''}>${f}</option>`).join('')}
       </select>
-      <button class="btn ${state.mtSoMissao ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="state.mtSoMissao=!state.mtSoMissao;renderMinhasTarefas()"><i class="ti ti-target"></i> Só missão da semana</button>
+      <button id="mt-so-missao" class="btn ${state.mtSoMissao ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="state.mtSoMissao=!state.mtSoMissao;renderMinhasTarefas()"><i class="ti ti-target"></i> Só missão da semana</button>
+      <button class="btn btn-ghost btn-sm" onclick="Tour.iniciar('tarefas')" title="Ver o tour da missão da semana"><i class="ti ti-help-circle"></i> Como funciona</button>
       ${(fStatus||fFase||state.mtSoMissao) ? `<button class="btn btn-ghost btn-sm" onclick="state.mtFiltroStatus='';state.mtFiltroFase='';state.mtSoMissao=false;renderMinhasTarefas()"><i class="ti ti-x"></i> Limpar filtros</button>` : ''}
       <div style="flex:1"></div>
       <span style="font-size:12px;color:var(--gray-500)">Agrupar por:</span>
@@ -12459,7 +12608,7 @@ window.pvRender = function() {
     lista = `<div id="pv-lista" style="margin-top:16px">${pvTabela(titulo, sel.map(c => pvLinhaCliente(c, c.vivos.filter(filtro).length ? c.vivos : c.xs, true)).join(''), sel.length)}</div>`;
   }
   return `<div class="pv-top"><div><h2>Visão executiva <span class="pv-beta" style="font-size:10px;vertical-align:4px">BETA</span></h2><p>Posição em ${new Date().toLocaleDateString('pt-BR')} · Folha, Ponto e RH (projetos só de Customização não entram)</p></div>
-      <span class="pv-beta">BETA · em avaliação pelo time</span></div>
+      <span class="pv-beta">BETA · em avaliação pelo time</span> <button class="btn btn-secondary btn-sm" style="margin-left:8px" onclick="Tour.iniciar('visaoexec')"><i class="ti ti-help-circle"></i> Ver tour da tela</button></div>
     <div class="pv-g">${pvGrafico(todos)}${pvProximos(ps)}</div>
     <div class="pv-cards">
       ${card('and', 'and', 'Em andamento', and.length, `projetos · ${cliDe(x => ['crit', 'aten', 'ok', 'plan'].includes(x.c.sit)).length} clientes`)}
@@ -14025,7 +14174,7 @@ function montarPagina(){
   const op = opcoesFiltros();
   const seg = (id, lst, atual) => `<div class="seg" id="ctl-${id}">${lst.map(([v, t]) => `<button type="button" data-${id}="${v}" class="${atual === v ? 'on' : ''}">${t}</button>`).join('')}</div>`;
   pc.innerHTML = `<div class="ctl" id="ctl">
-    <div class="beta-aviso"><b class="selo">BETA</b><span>Tela nova: pendências por macro, Pauta de sexta com a missão ligada às tarefas e qualidade do registro. As alterações feitas aqui gravam no DOS.</span></div>
+    <div class="beta-aviso"><b class="selo">BETA</b><span>Tela nova: pendências por macro, Pauta de sexta com a missão ligada às tarefas e qualidade do registro. As alterações feitas aqui gravam no DOS.</span><button type="button" class="sm" data-cmd="tour" style="margin-left:auto">Ver tour da tela</button></div>
     <div class="monitor" id="ctl-monitor"></div>
     <div class="toolbar">
       <span class="rot">Tech lead</span><select id="ctl-fTL" data-f="tl">${op.tl}</select>
@@ -14105,6 +14254,7 @@ function aoClicar(e){
   if ((el = c('[data-cmd]'))){
     if (el.dataset.cmd === 'limpar'){ Object.assign(F, { tl: '', pmo: '', mod: '', pessoa: '', busca: '', atrasos: true }); FILTRO = 'todas'; SORT = { k: 'sev', dir: -1 }; montarPagina(); }
     else if (el.dataset.cmd === 'daily') gerarPautaDaily();
+    else if (el.dataset.cmd === 'tour') Tour.iniciar('central', { aoFim: () => irAba('monitor') });
     return;
   }
   if ((el = c('tr.lin'))){ PAINEL = { tipo: 'linha', k: el.dataset.linha }; render(); }
@@ -14119,7 +14269,18 @@ function abrirPauta(pid){
   Object.assign(F, { tl: '', pmo: '', mod: '', pessoa: '', busca: '' });
   nav('central-tl');
 }
-return { pagina: montarPagina, render, abrirPauta, ajustarBloq, salvarAtualizar, abrirCompleta, copiarPauta, fecharPainel,
+// cartão da Pauta aberto pelo tour (fecha de novo ao sair da explicação)
+let TOUR_PT = null;
+function tourAbrirCartao(){
+  irAba('pauta');
+  if (document.querySelector('#ctl-abaPauta .pt-card.aberto .pt-c2')) return;
+  const h = document.querySelector('#ctl-abaPauta .pt-card:not(.enc) [data-act="abrir"][data-pid]'); if (!h) return;
+  TOUR_PT = h.dataset.pid; PT_OPEN.add(TOUR_PT); render();
+}
+function tourFecharCartao(){ if (TOUR_PT){ PT_OPEN.delete(TOUR_PT); TOUR_PT = null; if (ABA === 'pauta') render(); } }
+// troca de aba usada pelo tour guiado
+function irAba(a){ if (ABA === a) return; const b = document.querySelector(`#ctl [data-aba="${a}"]`); if (b) b.click(); else { ABA = a; render(); } }
+return { _aba: irAba, _tourAbrirCartao: tourAbrirCartao, _tourFecharCartao: tourFecharCartao, pagina: montarPagina, render, abrirPauta, ajustarBloq, salvarAtualizar, abrirCompleta, copiarPauta, fecharPainel,
   _t: { D, F, sugestoes, linhasRascunho, itensParaGravar, sextaReuniao, fimMissao, itemFeito, missaoSalva, carregar } };
 })();
 function renderCentralTL() { CentralTL.pagina(); }
