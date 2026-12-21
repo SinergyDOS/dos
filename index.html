@@ -1303,7 +1303,7 @@ const DEFAULT_DEPARA_RH_AD = [
 // nesta etapa; a sincronização com o Supabase é a Fase 3.
 // Marcador de build: permite confirmar qual versão está publicada.
 // Aparece no console ao abrir e em window.DOS_BUILD.
-const DOS_BUILD = '2026-12-21-grafico-golives-previstos';   // base: 2026-12-21-tour-primeiro-acesso-2 + gráfico de Go-lives em barras com previstos
+const DOS_BUILD = '2026-12-21-observacao-no-modal';   // base: 2026-12-21-grafico-golives-previstos + motivo da situação só no modal do cliente
 try { console.log('%cDOS build: ' + DOS_BUILD, 'color:#2e6ef7;font-weight:bold'); } catch(e) {}
 window.DOS_BUILD = DOS_BUILD;
 
@@ -12539,7 +12539,7 @@ window.pvLinhaCliente = function(c, xs, clicavel) {
     <td>${tl}</td>
     <td><div style="font-size:14px;font-weight:800;color:var(--accent)">${pct}%</div><div style="font-size:10px;color:var(--gray-400)">${conc}/${tot}</div></td>
     <td><div style="font-size:12px;font-weight:600">${fmt(c.principal.goLive)}</div><div style="font-size:10px;color:${dl != null && dl < 0 ? 'var(--danger)' : 'var(--gray-400)'}">${dl == null ? '' : dl < 0 ? -dl + 'd vencido' : dl + 'd'}</div></td>
-    <td><span class="pv-st ${sit}">${PV_SIT[sit] ? PV_SIT[sit][0] : ''}</span>${piorX.c.motivos && piorX.c.motivos.length ? `<div class="pv-mot"><b>${encEsc(nomeProjeto(piorX.p))}</b> (${piorX.tema}): ${piorX.c.motivos[0]}${(() => { const n = base.filter(x => x.c.sit === sit).length - 1; return n > 0 ? `<div style="margin-top:2px;color:var(--gray-500)">+${n} projeto(s) ${PV_SIT[sit][0].toLowerCase()}</div>` : ''; })()}</div>` : ''}</td>
+    <td><span class="pv-st ${sit}">${PV_SIT[sit] ? PV_SIT[sit][0] : ''}</span></td>
     <td>${riscos ? `<div style="font-size:11px;color:var(--gray-600)">${riscos} aberto(s)</div>` : '<span style="font-size:11px;color:var(--gray-400)">Sem riscos</span>'}${imp ? `<div style="font-size:11px;color:var(--danger);font-weight:600">${imp} impeditivo(s)</div>` : ''}</td>
     <td>${temas.map(t => `<span class="pv-tag" style="background:${PV_COR[t]}">${t}</span>`).join('')}</td></tr>`;
 };
@@ -12742,6 +12742,17 @@ window.pvAbrir = function(k) {
   pvAbrirBase(k);
   // 20/12: sem a coluna Módulos no modal (o tema já aparece na 1ª coluna)
   document.querySelectorAll('#pv-mod table').forEach(tb => { const ths = [...tb.querySelectorAll('thead th')]; const ix = ths.findIndex(t => t.textContent.trim() === 'Módulos'); if (ix < 0) return; ths[ix].remove(); tb.querySelectorAll('tbody tr').forEach(tr => { if (tr.children.length > ix && !tr.classList.contains('pv-nome')) tr.children[ix].remove(); }); const nm = tb.querySelector('tr.pv-nome td'); if (nm) nm.colSpan = ths.length - 1; });
+  // 21/12: coluna Observação logo depois de Situação, com o motivo da situação de cada projeto (mesma regra do selo)
+  document.querySelectorAll('#pv-mod table').forEach(tb => {
+    const ths = [...tb.querySelectorAll('thead th')], ix = ths.findIndex(t => t.textContent.trim() === 'Situação'); if (ix < 0) return;
+    ths[ix].insertAdjacentHTML('afterend', '<th style="min-width:220px">Observação</th>');
+    tb.querySelectorAll('tr.pv-filho').forEach(tr => {
+      const p = state.projetos.find(x => x.id === tr.dataset.pid), td = tr.children[ix]; if (!p || !td) return;
+      const st = getProjectExecutiveStatus(p), txt = st.key === 'on-track' ? '' : (st.reasons || []).join(' · ');
+      td.insertAdjacentHTML('afterend', `<td style="font-size:11px;color:var(--gray-600);line-height:1.4;max-width:300px">${txt ? encEsc(txt) : '<span style="color:var(--gray-400)">—</span>'}</td>`);
+    });
+    const nm = tb.querySelector('tr.pv-nome td'); if (nm) nm.colSpan = nm.colSpan + 1;
+  });
   const hd = document.querySelector('#pv-mod .hd > button');
   if (hd) hd.insertAdjacentHTML('beforebegin', `<button class="btn btn-primary btn-sm" style="margin-right:6px" onclick="pvExportar('${k.replace(/'/g, "\\'")}')">Exportar status report</button>`);
   const wrap = document.querySelector('#pv-mod .hd'); if (wrap) { const btns = [...wrap.querySelectorAll(':scope > button')]; if (btns.length === 2) { const box = document.createElement('div'); box.style.display = 'flex'; btns.forEach(b => box.appendChild(b)); wrap.appendChild(box); } }
