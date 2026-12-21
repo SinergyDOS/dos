@@ -1303,7 +1303,7 @@ const DEFAULT_DEPARA_RH_AD = [
 // nesta etapa; a sincronização com o Supabase é a Fase 3.
 // Marcador de build: permite confirmar qual versão está publicada.
 // Aparece no console ao abrir e em window.DOS_BUILD.
-const DOS_BUILD = '2026-12-21-tour-primeiro-acesso-2';   // base: 2026-12-21-cliente-projetos-recentes + tour guiado (primeiro acesso)
+const DOS_BUILD = '2026-12-21-grafico-golives-previstos';   // base: 2026-12-21-tour-primeiro-acesso-2 + gráfico de Go-lives em barras com previstos
 try { console.log('%cDOS build: ' + DOS_BUILD, 'color:#2e6ef7;font-weight:bold'); } catch(e) {}
 window.DOS_BUILD = DOS_BUILD;
 
@@ -6624,7 +6624,7 @@ const Tour = (() => {
     ],
     visaoexec: [
       { titulo: 'Bem-vindo à Visão executiva', texto: '<p>A posição dos projetos de <b>Folha, Ponto e RH</b> por cliente, para o reporte à presidência. Projetos só de Customização não entram.</p><p style="margin-top:6px">Para rever depois, use o botão <b>Ver tour da tela</b>, no topo.</p>' },
-      { sel: '#page-content .pv-g', titulo: 'Go-lives', texto: '<p>À esquerda, os Go-lives confirmados nos últimos 12 meses, uma linha por tema. À direita, os próximos Go-lives.</p>' },
+      { sel: '#page-content .pv-g', titulo: 'Go-lives', texto: '<p>À esquerda, os Go-lives por mês, uma barra por tema: os confirmados nos últimos 9 meses (barra cheia) e os previstos para os próximos 3 (barra clara hachurada). À direita, os próximos Go-lives.</p>' },
       { sel: '#page-content .pv-cards', titulo: 'Situação dos clientes', texto: '<p>Clique em um cartão para ver a lista de clientes logo abaixo. A situação segue a mesma regra do Dashboard:</p><ul><li><b>Crítico</b>: impeditivo de Go-live em aberto, Go-live vencido sem confirmação ou 20 p.p. ou mais atrás</li><li><b>Atenção</b>: impeditivo em monitoramento, 10 a 19 p.p. atrás, macro atrasada há mais de 7 dias ou bloqueio perto do Go-live</li></ul>' },
       { sel: '#page-content .pv-c.fin', titulo: 'Para finalizar', texto: '<p>Projetos com Go-live confirmado que ainda têm tarefas abertas. Encerre o projeto: o que faltar vira pendência pós-encerramento, e ele sai do reporte.</p>' },
       { titulo: 'Modal do cliente', texto: '<p>Na lista, clique no cliente para ver os projetos dele em ordem de Go-live, os riscos e o botão de <b>exportar o status report</b>.</p><p style="margin-top:6px">Aparecem os projetos em aberto e os concluídos ou encerrados nos últimos 45 dias. Os mais antigos ficam ocultos, com o link <b>Mostrar</b>.</p>' }
@@ -12452,40 +12452,60 @@ window.pvDados = function() {
   return { todos, ps, clientes };
 };
 
-// ── 1. Gráfico: Go-lives realizados por mês (12 meses), uma linha por tema ──
+// ── 1. Gráfico de Go-lives em BARRAS (21/12/2026): 9 meses realizados + 3 meses previstos ──
+// Realizado = marco de Go-live concluído no mês (barra cheia). Previsto = Go-live planejado de projeto ainda não
+// confirmado, de hoje em diante (barra clara hachurada). Go-live vencido sem confirmação não entra (já é Crítico).
+// No mês atual, o previsto empilha sobre o realizado. Uma barra por tema (Folha, Ponto, RH).
+window.PV_MESES_REAIS = 9;        // inclui o mês atual
+window.PV_MESES_PREVISTOS = 3;
 window.pvGrafico = function(todos) {
-  const hoje = new Date(); const meses = [];
-  for (let i = 11; i >= 0; i--) { const d = new Date(hoje.getFullYear(), hoje.getMonth() - i, 1); meses.push({ k: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'), l: d.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', ''), a: d.getFullYear() }); }
-  const serie = {}; PV_TEMAS.forEach(t => serie[t] = meses.map(() => []));
-  todos.forEach(p => { const t = pvTema(p); if (!serie[t]) return; const d = pvDataGoLiveRealizado(p); if (!d) return; const i = meses.findIndex(m => m.k === d.slice(0, 7)); if (i >= 0) serie[t][i].push(p.cliente || p.nome); });
-  window.PV_SERIE = { meses, serie };
-  const max = Math.max(2, ...PV_TEMAS.flatMap(t => serie[t].map(a => a.length)));
-  const W = 640, H = 210, L = 30, R = 46, T = 14, B = 26, pw = W - L - R, ph = H - T - B;
-  const x = i => L + i * pw / 11, y = v => T + ph - v / max * ph;
-  let s = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" onmouseleave="pvTipEsconder()">`;
-  for (let v = 0; v <= max; v += Math.max(1, Math.ceil(max / 4))) s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#e2e8f0" stroke-width="1"/><text x="${L - 6}" y="${y(v) + 3.5}" text-anchor="end" font-size="10" fill="#94a3b8">${v}</text>`;
-  meses.forEach((m, i) => { s += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#64748b">${m.l}${i === 0 || m.l === 'jan' ? `/${String(m.a).slice(2)}` : ''}</text>`; });
-  const marca = (t, cx, cy) => PV_MARCA[t] === 'square' ? `<rect x="${cx - 4}" y="${cy - 4}" width="8" height="8" rx="1.5" fill="${PV_COR[t]}" stroke="#fff" stroke-width="2"/>`
-    : PV_MARCA[t] === 'diamond' ? `<rect x="${cx - 4}" y="${cy - 4}" width="8" height="8" fill="${PV_COR[t]}" stroke="#fff" stroke-width="2" transform="rotate(45 ${cx} ${cy})"/>`
-    : `<circle cx="${cx}" cy="${cy}" r="4.5" fill="${PV_COR[t]}" stroke="#fff" stroke-width="2"/>`;
-  const rot = [];   // rótulos no fim das linhas, afastados quando coincidem
-  PV_TEMAS.forEach(t => {
-    const pts = serie[t].map((a, i) => [x(i), y(a.length)]);
-    s += `<polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="${PV_COR[t]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
-    pts.forEach((p, i) => { if (serie[t][i].length) s += marca(t, p[0], p[1]); });
-    const ult = pts[pts.length - 1];
-    rot.push({ t, x: ult[0] + 8, y: ult[1] + 3.5 });
+  const hoje = new Date(), meses = [], NR = PV_MESES_REAIS, NF = PV_MESES_PREVISTOS;
+  for (let i = NR - 1; i >= -NF; i--) { const d = new Date(hoje.getFullYear(), hoje.getMonth() - i, 1); meses.push({ k: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'), l: d.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', ''), a: d.getFullYear(), fut: i < 0, atual: i === 0 }); }
+  const IA = NR - 1, N = meses.length;
+  const serie = {}, prev = {}; PV_TEMAS.forEach(t => { serie[t] = meses.map(() => []); prev[t] = meses.map(() => []); });
+  const hojeISO = hoje.getFullYear() + '-' + String(hoje.getMonth() + 1).padStart(2, '0') + '-' + String(hoje.getDate()).padStart(2, '0');
+  todos.forEach(p => {
+    const t = pvTema(p); if (!serie[t]) return;
+    const nome = (typeof nomeClienteDe === 'function' ? nomeClienteDe(p) : '') || p.cliente || p.nome;
+    const d = pvDataGoLiveRealizado(p);
+    if (d) { const i = meses.findIndex(m => m.k === d.slice(0, 7)); if (i >= 0 && i <= IA) serie[t][i].push(nome); return; }
+    if (projetoEncerrado(p) || !p.goLive || p.goLive < hojeISO) return;
+    const i = meses.findIndex(m => m.k === p.goLive.slice(0, 7)); if (i >= IA) prev[t][i].push(nome);
   });
-  rot.sort((a, b) => b.y - a.y).forEach((r, i, arr) => { if (i && arr[i - 1].y - r.y < 12) r.y = arr[i - 1].y - 12; s += `<text x="${r.x}" y="${r.y}" font-size="10.5" font-weight="600" fill="#334155">${r.t}</text>`; });
-  meses.forEach((m, i) => { s += `<rect x="${x(i) - pw / 22}" y="${T}" width="${pw / 11}" height="${ph}" fill="transparent" onmousemove="pvTip(event,${i})"/>`; });
+  window.PV_SERIE = { meses, serie, prev };
+  const max = Math.max(2, ...PV_TEMAS.flatMap(t => meses.map((m, i) => serie[t][i].length + prev[t][i].length)));
+  const W = 640, H = 210, L = 30, R = 10, T = 14, B = 26, pw = W - L - R, ph = H - T - B, slot = pw / N, bw = Math.min(12, (slot - 8) / 3);
+  const y = v => T + ph - v / max * ph;
+  let s = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" onmouseleave="pvTipEsconder()">`;
+  s += `<defs><pattern id="pvHach" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="#fff" stroke-width="1.6" opacity=".7"/></pattern></defs>`;
+  const xf = L + (IA + 1) * slot;
+  s += `<rect x="${xf}" y="${T}" width="${W - R - xf}" height="${ph}" fill="#f1f5f9" opacity=".7"/><text x="${(xf + W - R) / 2}" y="${T + 10}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8" letter-spacing=".5">PREVISTO</text>`;
+  for (let v = 0; v <= max; v += Math.max(1, Math.ceil(max / 4))) s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#e2e8f0" stroke-width="1"/><text x="${L - 6}" y="${y(v) + 3.5}" text-anchor="end" font-size="10" fill="#94a3b8">${v}</text>`;
+  meses.forEach((m, i) => {
+    const cx = L + i * slot + slot / 2;
+    s += `<text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="10" fill="${m.fut ? '#94a3b8' : '#64748b'}" ${m.atual ? 'font-weight="700"' : ''}>${m.l}${i === 0 || m.l === 'jan' ? `/${String(m.a).slice(2)}` : ''}</text>`;
+    PV_TEMAS.forEach((t, k) => {
+      const x0 = cx - 1.5 * bw - 2 + k * (bw + 2), r = serie[t][i].length, p = prev[t][i].length;
+      if (r) s += `<rect x="${x0}" y="${y(r)}" width="${bw}" height="${y(0) - y(r)}" rx="2" fill="${PV_COR[t]}"/>`;
+      if (p) { const yb = y(r), yt = y(r + p); s += `<rect x="${x0}" y="${yt}" width="${bw}" height="${yb - yt}" rx="2" fill="${PV_COR[t]}" fill-opacity=".35" stroke="${PV_COR[t]}" stroke-opacity=".7" stroke-dasharray="3 2"/><rect x="${x0}" y="${yt}" width="${bw}" height="${yb - yt}" rx="2" fill="url(#pvHach)"/>`; }
+    });
+    s += `<rect x="${L + i * slot}" y="${T}" width="${slot}" height="${ph}" fill="transparent" onmousemove="pvTip(event,${i})"/>`;
+  });
   s += '</svg>';
-  const tot = PV_TEMAS.reduce((a, t) => a + serie[t].reduce((b, v) => b + v.length, 0), 0);
-  return `<div class="pv-box"><h3>Go-lives realizados — últimos 12 meses</h3><div class="sub">${tot} Go-lives confirmados · passe o mouse num mês para ver os clientes</div>
-    ${s}<div class="pv-leg">${PV_TEMAS.map(t => `<span><svg width="14" height="10">${marca(t, 7, 5).replace(/stroke="#fff" stroke-width="2"/, '')}</svg>${t} (${serie[t].reduce((b, v) => b + v.length, 0)})</span>`).join('')}</div></div>`;
+  const soma = o => PV_TEMAS.reduce((a, t) => a + o[t].reduce((b, v) => b + v.length, 0), 0);
+  const ultM = meses[N - 1];
+  return `<div class="pv-box"><h3>Go-lives — ${NR} meses realizados e ${NF} previstos (até ${ultM.l}/${String(ultM.a).slice(2)})</h3><div class="sub">${soma(serie)} Go-lives confirmados · ${soma(prev)} previstos (barras claras hachuradas) · passe o mouse num mês para ver os clientes</div>
+    ${s}<div class="pv-leg">${PV_TEMAS.map(t => `<span><svg width="12" height="10"><rect width="10" height="10" rx="2" fill="${PV_COR[t]}"/></svg>${t} (${serie[t].reduce((b, v) => b + v.length, 0)} + ${prev[t].reduce((b, v) => b + v.length, 0)} previstos)</span>`).join('')}
+    <span><svg width="12" height="10"><rect width="10" height="10" rx="2" fill="#64748b" fill-opacity=".35" stroke="#64748b" stroke-dasharray="3 2"/></svg>Previsto</span></div></div>`;
 };
 window.pvTip = function(ev, i) {
-  const t = document.getElementById('pv-tip'), { meses, serie } = PV_SERIE;
-  t.innerHTML = `<b>${meses[i].l}/${meses[i].a}</b><br>` + PV_TEMAS.map(tm => `<span style="color:${PV_COR[tm]}">■</span> ${tm}: <b>${serie[tm][i].length}</b>${serie[tm][i].length ? ` <span style="opacity:.75">(${serie[tm][i].slice(0, 4).join(', ')}${serie[tm][i].length > 4 ? '…' : ''})</span>` : ''}`).join('<br>');
+  const t = document.getElementById('pv-tip'), { meses, serie, prev } = PV_SERIE;
+  const lista = a => a.length ? ` <span style="opacity:.75">(${a.slice(0, 4).join(', ')}${a.length > 4 ? '…' : ''})</span>` : '';
+  const m = meses[i];
+  let h = `<b>${m.l}/${m.a}</b>${m.fut ? ' · previsto' : m.atual ? ' · mês atual' : ''}<br>`;
+  if (!m.fut) h += PV_TEMAS.map(tm => `<span style="color:${PV_COR[tm]}">■</span> ${tm}: <b>${serie[tm][i].length}</b>${lista(serie[tm][i])}`).join('<br>');
+  if (m.fut || m.atual) h += (m.atual ? '<br><span style="opacity:.75">Ainda previstos no mês:</span><br>' : '') + PV_TEMAS.map(tm => `<span style="color:${PV_COR[tm]};opacity:.6">□</span> ${tm}: <b>${prev[tm][i].length}</b>${lista(prev[tm][i])}`).join('<br>');
+  t.innerHTML = h;
   t.style.display = 'block'; t.style.left = (ev.clientX + 14) + 'px'; t.style.top = (ev.clientY + 10) + 'px';
 };
 window.pvTipEsconder = () => { const t = document.getElementById('pv-tip'); if (t) t.style.display = 'none'; };
