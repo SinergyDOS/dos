@@ -1303,7 +1303,7 @@ const DEFAULT_DEPARA_RH_AD = [
 // nesta etapa; a sincronização com o Supabase é a Fase 3.
 // Marcador de build: permite confirmar qual versão está publicada.
 // Aparece no console ao abrir e em window.DOS_BUILD.
-const DOS_BUILD = '2026-12-21-observacao-no-modal';   // base: 2026-12-21-grafico-golives-previstos + motivo da situação só no modal do cliente
+const DOS_BUILD = '2026-12-21-cartoes-por-cliente';   // base: 2026-12-21-observacao-no-modal + cartões da Visão executiva por cliente (um cartão por cliente) e linha só com projetos em aberto
 try { console.log('%cDOS build: ' + DOS_BUILD, 'color:#2e6ef7;font-weight:bold'); } catch(e) {}
 window.DOS_BUILD = DOS_BUILD;
 
@@ -12532,9 +12532,9 @@ window.pvLinhaCliente = function(c, xs, clicavel) {
   const riscos = base.reduce((a, x) => { const r = calculateProjectRiskSummary(x.p); return a + r.open + r.monitoring; }, 0);
   const imp = base.reduce((a, x) => a + calculateProjectRiskSummary(x.p).activeBlockers, 0);
   const piorX = base.reduce((a, x) => (PV_SIT[x.c.sit] ? PV_SIT[x.c.sit][1] : -1) > (PV_SIT[a.c.sit] ? PV_SIT[a.c.sit][1] : -1) ? x : a, base[0]);
-  const sit = piorX.c.sit, temas = [...new Set(c.xs.map(x => x.tema))];
+  const sit = piorX.c.sit, temas = [...new Set(base.map(x => x.tema))];   // 21/12: só os projetos em aberto da linha
   return `<tr class="${clicavel ? 'pv-cli' : 'pv-pai'}" style="--c:${PV_SIT[sit] ? PV_SIT[sit][2] : 'var(--gray-300)'}" ${clicavel ? `onclick="pvAbrir('${c.k.replace(/'/g, "\\'")}')"` : ''}>
-    <td><div style="font-size:13px;font-weight:700;color:var(--gray-800)">${c.nome}</div><div style="font-size:11px;color:var(--gray-400)">${c.xs.length} projeto(s)${clicavel ? ' · clique para abrir' : ''}</div></td>
+    <td><div style="font-size:13px;font-weight:700;color:var(--gray-800)">${c.nome}</div><div style="font-size:11px;color:var(--gray-400)">${base.length} projeto(s)${clicavel ? ' · clique para abrir' : ''}</div></td>
     <td>${fase.notStarted ? '<span class="badge badge-gray" style="font-size:10px">Não iniciada</span>' : faseBadge(fase.name)}<div style="font-size:10px;color:var(--gray-400);margin-top:2px">projeto principal (${pvTema(c.principal)})</div></td>
     <td>${tl}</td>
     <td><div style="font-size:14px;font-weight:800;color:var(--accent)">${pct}%</div><div style="font-size:10px;color:var(--gray-400)">${conc}/${tot}</div></td>
@@ -12615,32 +12615,37 @@ window.pvRender = function() {
   const and = ps.filter(x => ['crit', 'aten', 'ok', 'plan'].includes(x.c.sit));
   const fin = ps.filter(x => x.c.sit === 'fin');
   const cliDe = f => clientes.filter(c => c.vivos.some(f));
-  const nC = s => clientes.filter(c => c.pior === s).length, nP = s => ps.filter(x => x.c.sit === s).length;
+  // 21/12: cada cliente em um cartão só, pela pior situação entre os projetos em andamento dele (Planejado conta em Em dia);
+  // número grande = clientes (linhas da lista), embaixo = projetos em andamento desses clientes. Críticos + Atenção + Em dia = Em andamento.
+  const PV_AND = ['crit', 'aten', 'ok', 'plan'], emAnd = x => PV_AND.includes(x.c.sit);
+  const andC = cliDe(emAnd);
+  const piorAnd = c => { const xs = c.vivos.filter(emAnd); return xs.some(x => x.c.sit === 'crit') ? 'crit' : xs.some(x => x.c.sit === 'aten') ? 'aten' : 'ok'; };
+  const cliK = k => andC.filter(c => piorAnd(c) === k), prjK = k => cliK(k).reduce((n, c) => n + c.vivos.filter(emAnd).length, 0);
   const card = (id, cls, l, v, s) => `<div class="pv-c ${cls} ${pvSel === id ? 'sel' : ''}" onclick="pvEscolher('${id}')"><span class="ver">${pvSel === id ? 'fechar' : 'ver ›'}</span><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
   let lista = '';
   if (pvSel) {
     let titulo, sel, filtro;
-    if (pvSel === 'and') { titulo = 'Clientes com projetos em andamento'; filtro = x => ['crit', 'aten', 'ok', 'plan'].includes(x.c.sit); }
-    else if (pvSel === 'fin') { titulo = 'Clientes com projetos para finalizar (aguardando encerramento)'; filtro = x => x.c.sit === 'fin'; }
-    else { titulo = { crit: 'Clientes críticos', aten: 'Clientes em atenção', ok: 'Clientes em dia' }[pvSel]; filtro = x => x.c.sit === pvSel; }
-    sel = pvSel === 'fin' || pvSel === 'and' ? cliDe(filtro) : clientes.filter(c => c.pior === pvSel);
+    if (pvSel === 'and') { titulo = 'Clientes com projetos em andamento'; filtro = emAnd; sel = andC; }
+    else if (pvSel === 'fin') { titulo = 'Clientes com projetos para finalizar (aguardando encerramento)'; filtro = x => x.c.sit === 'fin'; sel = cliDe(filtro); }
+    else { titulo = { crit: 'Clientes críticos', aten: 'Clientes em atenção', ok: 'Clientes em dia' }[pvSel]; filtro = emAnd; sel = cliK(pvSel); }
+    sel = sel.slice();
     sel.sort((a, b) => String(a.principal.goLive || '9').localeCompare(String(b.principal.goLive || '9')));
-    lista = `<div id="pv-lista" style="margin-top:16px">${pvTabela(titulo, sel.map(c => pvLinhaCliente(c, c.vivos.filter(filtro).length ? c.vivos : c.xs, true)).join(''), sel.length)}</div>`;
+    lista = `<div id="pv-lista" style="margin-top:16px">${pvTabela(titulo, sel.map(c => pvLinhaCliente(c, c.vivos.filter(filtro), true)).join(''), sel.length)}</div>`;
   }
   return `<div class="pv-top"><div><h2>Visão executiva <span class="pv-beta" style="font-size:10px;vertical-align:4px">BETA</span></h2><p>Posição em ${new Date().toLocaleDateString('pt-BR')} · Folha, Ponto e RH (projetos só de Customização não entram)</p></div>
       <span class="pv-beta">BETA · em avaliação pelo time</span> <button class="btn btn-secondary btn-sm" style="margin-left:8px" onclick="Tour.iniciar('visaoexec')"><i class="ti ti-help-circle"></i> Ver tour da tela</button></div>
     <div class="pv-g">${pvGrafico(todos)}${pvProximos(ps)}</div>
     <div class="pv-cards">
-      ${card('and', 'and', 'Em andamento', and.length, `projetos · ${cliDe(x => ['crit', 'aten', 'ok', 'plan'].includes(x.c.sit)).length} clientes`)}
-      ${card('crit', 'crit', 'Críticos', nC('crit'), `clientes · ${nP('crit')} projetos`)}
-      ${card('aten', 'aten', 'Atenção', nC('aten'), `clientes · ${nP('aten')} projetos`)}
-      ${card('ok', 'ok', 'Em dia', nC('ok'), `clientes · ${nP('ok')} projetos`)}
-      ${card('fin', 'fin', 'Para finalizar', fin.length, 'Go-live confirmado ou até 10% pendente')}
+      ${card('and', 'and', 'Em andamento', andC.length, `clientes · ${and.length} projetos`)}
+      ${card('crit', 'crit', 'Críticos', cliK('crit').length, `clientes · ${prjK('crit')} projetos`)}
+      ${card('aten', 'aten', 'Atenção', cliK('aten').length, `clientes · ${prjK('aten')} projetos`)}
+      ${card('ok', 'ok', 'Em dia', cliK('ok').length, `clientes · ${prjK('ok')} projetos`)}
+      ${card('fin', 'fin', 'Para finalizar', cliDe(x => x.c.sit === 'fin').length, `clientes · ${fin.length} projetos · fora do Em andamento`)}
     </div>
     ${lista}
-    <div class="pv-nota"><b>Regras:</b> "Em andamento" considera só projetos com mais de 10% pendente; os demais, e os que já tiveram o Go-live confirmado, ficam em <b>Para finalizar</b> até o gestor <b>encerrar o projeto</b>. Encerrado = concluído.
+    <div class="pv-nota"><b>Leitura dos cartões:</b> o número grande é de <b>clientes</b> (as linhas da lista); embaixo, os projetos em andamento desses clientes. Cada cliente aparece em <b>um cartão só</b>, pela pior situação entre os projetos em andamento dele (os ainda não iniciados contam como em dia). Críticos + Atenção + Em dia = Em andamento, em clientes e em projetos. <b>Regras:</b> "Em andamento" considera só projetos com mais de 10% pendente; os demais, e os que já tiveram o Go-live confirmado, ficam em <b>Para finalizar</b> até o gestor <b>encerrar o projeto</b>. Encerrado = concluído.
       <b style="color:var(--danger)">Crítico</b> = impeditivo de Go-live, Go-live vencido sem confirmação ou 20 p.p. ou mais atrás do esperado. <b style="color:var(--warn)">Atenção</b> = 10 p.p. ou mais atrás, ou macro atrasada há mais de 7 dias.
-      Cliente assume a pior situação entre os projetos. Cliente = agrupamento pelo nome digitado no projeto.</div>`;
+      Na linha do cliente, a contagem e os módulos consideram só os projetos em aberto daquele cartão.</div>`;
 };
 
 
